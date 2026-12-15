@@ -15,7 +15,7 @@
  * ========================================================================== */
 
 const WEB3FORMS_ACCESS_KEY = '9e0122d0-526c-4631-bb70-b3cfe8d96fc0'
-const FALLBACK_EMAIL = 'codewithtamara@gmail.com'
+const FALLBACK_EMAIL = 'welcomebook@nosastra.co'
 
 export const formDelivery = {
   /** Web3Forms access key; empty string ⇒ use the mailto fallback. */

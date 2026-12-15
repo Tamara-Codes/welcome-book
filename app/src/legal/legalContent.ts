@@ -130,10 +130,11 @@ export const terms: LegalDoc = {
     {
       title: 'Trajanje i obnova',
       bullets: [
-        'Usluga traje godinu dana od dana kad Vaš vodič postane dostupan.',
+        'Vodič prvo izradite i pregledate besplatno. Dok ga ne objavite, vidite ga samo Vi i QR kod ne radi.',
+        'Kad kliknete "Objavi" i platite, vodič postaje dostupan gostima. Usluga traje godinu dana od dana objave.',
         'Usluga se ne obnavlja automatski i ništa ne trebate otkazivati. Prije isteka poslat ćemo Vam podsjetnik e-mailom. Ako želite nastaviti, jednostavno je kupite ponovno za iduću godinu.',
         'Ako je ne kupite ponovno, vodič se nakon isteka isključuje.',
-        '[POVRAT NOVCA: npr. ako nismo izradili Vaš vodič u roku od 14 dana od uplate, vraćamo cijeli iznos. Nakon što vodič postane dostupan, uplata se ne vraća.]',
+        'Budući da vodič prije plaćanja vidite u cijelosti, uplata se nakon objave ne vraća. [PROVJERITI: pravo na odustanak potrošača]',
       ],
     },
     {

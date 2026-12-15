@@ -19,22 +19,6 @@ const httpUrl = z
   .refine((u) => /^https:\/\//i.test(u) || /^http:\/\//i.test(u), 'must be an http(s) link')
 const time = z.string().trim().regex(/^([01]?\d|2[0-3]):[0-5]\d$/).or(z.literal(''))
 
-const apartment = z.object({
-  id: text(40).min(1),
-  name: z.union([text(80), localized(80)]),
-  capacity: z.number().int().min(1).max(50),
-  bedrooms: z.number().int().min(0).max(20),
-  amenities: z.array(text(40)).max(30),
-  description: localized(1200),
-  prices: z
-    .array(z.object({ season: z.enum(['mayJune', 'julyAugust', 'september']), pricePerNight: z.number().min(0).max(100000) }))
-    .max(3),
-  priceFrom: z.number().min(0).max(100000).optional(),
-  cleaningFee: z.number().min(0).max(100000),
-  image: httpUrl.optional(),
-  gradient: text(80),
-})
-
 export const PropertyInput = z.object({
   island: z.string().refine((id) => TOWNS.some((t) => t.id === id), 'unknown town'),
   property: z.object({
@@ -60,7 +44,8 @@ export const PropertyInput = z.object({
     quietHours: localized(300).optional(),
     houseRules: z.array(localized(500)).max(40),
   }),
-  apartments: z.array(apartment).max(30),
+  /** The guide has no apartments page; always stored empty. */
+  apartments: z.array(z.unknown()).max(50).default([]).transform(() => [] as never[]),
   reviews: z.array(z.object({ id: text(40), label: text(40), url: httpUrl })).max(6).optional(),
   hiddenSections: z.array(z.enum(['restaurants', 'beaches', 'activities', 'shops', 'ferry'])).optional(),
   exclude: z.array(text(80)).max(500).optional(),

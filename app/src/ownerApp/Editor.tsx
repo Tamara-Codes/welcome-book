@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { upload } from '@vercel/blob/client'
 import {
   islands,
   OPTIONAL_SECTIONS,
-  type Apartment,
   type Contact,
   type OptionalSection,
   type PlaceCard,
   type Property,
 } from '../data/content'
-import { LANGUAGES, LANGUAGE_LABELS, tx, type Lang, type Localized } from '../i18n/types'
+import { LANGUAGES, LANGUAGE_LABELS, tx, type Lang } from '../i18n/types'
 import { guideUrl } from '../product'
 import { api, type OwnerPropertyDetail } from './api'
 import { asLocalized, LocalizedField, TextField, type LocalizedDraft } from './fields'
@@ -17,24 +15,22 @@ import { navigate } from './nav'
 import { StatusPanel } from './StatusPanel'
 import { QrDownloads } from './QrDownloads'
 import { CardRequest } from './CardRequest'
-import { ErrorNote, Field, Shell } from './Shell'
+import { ErrorNote, Shell } from './Shell'
 import { t, type StringKey } from './i18n'
 
 /* ============================================================================
  *  ✏️  GUIDE EDITOR — /app/guide/<id>
- *  Four tabs over one draft `Property`. Save sends the whole object; the
+ *  Three tabs over one draft `Property`. Save sends the whole object; the
  *  server validates, auto-translates and (if live) republishes it.
  * ========================================================================== */
 
-type Tab = 'basics' | 'info' | 'apartments' | 'sections'
+type Tab = 'basics' | 'info' | 'sections'
 const TABS: { key: Tab; label: StringKey }[] = [
   { key: 'basics', label: 'tabBasics' },
   { key: 'info', label: 'tabInfo' },
-  { key: 'apartments', label: 'tabApartments' },
   { key: 'sections', label: 'tabSections' },
 ]
 
-const GRADIENTS = ['from-sea-400 to-sea-600', 'from-sea-300 to-sea-500', 'from-sea-500 to-sea-700', 'from-sand-300 to-sea-400']
 
 export function Editor({ id }: { id: string }) {
   const [row, setRow] = useState<OwnerPropertyDetail | null>(null)
@@ -145,7 +141,6 @@ export function Editor({ id }: { id: string }) {
       <div className="card mt-4 space-y-4 p-5 pb-6">
         {tab === 'basics' && <Basics data={data} edit={edit} source={source} />}
         {tab === 'info' && <Info data={data} edit={edit} source={source} />}
-        {tab === 'apartments' && <Apartments data={data} edit={edit} source={source} />}
         {tab === 'sections' && <Sections data={data} edit={edit} />}
       </div>
 
@@ -210,83 +205,6 @@ function Info({ data, edit, source }: EditProps) {
       ))}
       <button type="button" className="btn-soft" onClick={() => edit((d) => { d.apartmentInfo.houseRules.push(asLocalized({ [source]: '' })) })}>
         {t('addRule')}
-      </button>
-    </>
-  )
-}
-
-function Apartments({ data, edit, source }: EditProps) {
-  const [uploading, setUploading] = useState<number | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const num = (v: string) => (v === '' ? 0 : Math.max(0, Number(v) || 0))
-
-  async function uploadPhoto(i: number, file: File) {
-    setUploading(i)
-    setError(null)
-    try {
-      const blob = await upload(`apartments/${file.name}`, file, { access: 'public', handleUploadUrl: '/api/upload' })
-      edit((d) => { d.apartments[i].image = blob.url })
-    } catch {
-      setError(t('genericError'))
-    } finally {
-      setUploading(null)
-    }
-  }
-
-  return (
-    <>
-      {data.apartments.length === 0 && <p className="text-sm text-slate-500">{t('noApartmentsHelp')}</p>}
-      {data.apartments.map((apt, i) => (
-        <div key={apt.id} className="space-y-3 rounded-xl border border-sand-100 p-4">
-          <TextField
-            label={t('aptName')}
-            value={typeof apt.name === 'string' ? apt.name : tx(apt.name, source)}
-            onChange={(v) => edit((d) => { d.apartments[i].name = v })}
-          />
-          <div className="grid grid-cols-2 gap-3">
-            <TextField label={t('aptCapacity')} type="number" value={apt.capacity} onChange={(v) => edit((d) => { d.apartments[i].capacity = Math.max(1, num(v)) })} />
-            <TextField label={t('aptBedrooms')} type="number" value={apt.bedrooms} onChange={(v) => edit((d) => { d.apartments[i].bedrooms = num(v) })} />
-            <TextField label={t('aptPriceFrom')} type="number" value={apt.priceFrom ?? ''} onChange={(v) => edit((d) => { if (v === '') delete d.apartments[i].priceFrom; else d.apartments[i].priceFrom = num(v) })} />
-            <TextField label={t('aptCleaning')} type="number" value={apt.cleaningFee} onChange={(v) => edit((d) => { d.apartments[i].cleaningFee = num(v) })} />
-          </div>
-          <LocalizedField label={t('aptDescription')} source={source} multiline value={apt.description} onChange={(v) => edit((d) => { d.apartments[i].description = asLocalized(v) })} />
-          <Field label={t('aptPhoto')}>
-            <div className="flex items-center gap-3">
-              {apt.image && <img src={apt.image} alt="" className="h-16 w-24 rounded-lg object-cover" />}
-              <label className="btn-sand cursor-pointer">
-                {uploading === i ? t('aptPhotoUploading') : t('aptPhotoUpload')}
-                <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => e.target.files?.[0] && uploadPhoto(i, e.target.files[0])} />
-              </label>
-            </div>
-          </Field>
-          <button type="button" className="text-xs font-semibold text-red-600 hover:underline" onClick={() => edit((d) => { d.apartments.splice(i, 1) })}>
-            {t('remove')}
-          </button>
-        </div>
-      ))}
-      <ErrorNote text={error} />
-      <button
-        type="button"
-        className="btn-soft"
-        onClick={() =>
-          edit((d) => {
-            const n = d.apartments.length + 1
-            const apt: Apartment = {
-              id: `a${Date.now().toString(36)}`,
-              name: source === 'hr' ? `Apartman ${n}` : `Apartment ${n}`,
-              capacity: 4,
-              bedrooms: 1,
-              amenities: ['wifi', 'ac', 'kitchen'],
-              description: { [source]: '' } as Localized,
-              prices: [],
-              cleaningFee: 0,
-              gradient: GRADIENTS[n % GRADIENTS.length],
-            }
-            d.apartments.push(apt)
-          })
-        }
-      >
-        {t('addApartment')}
       </button>
     </>
   )

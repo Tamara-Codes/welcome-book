@@ -6,7 +6,6 @@ import { Header } from './components/Header'
 import { BottomNav } from './components/BottomNav'
 import { Home } from './views/Home'
 import { ApartmentInfo } from './views/ApartmentInfo'
-import { Apartments } from './views/Apartments'
 import { Explore } from './views/Explore'
 import { Restaurants } from './views/Restaurants'
 import { Beaches } from './views/Beaches'
@@ -18,7 +17,6 @@ import { Ferry } from './views/Ferry'
 const VIEWS: Record<View, () => JSX.Element> = {
   home: Home,
   info: ApartmentInfo,
-  apartments: Apartments,
   explore: Explore,
   restaurants: Restaurants,
   beaches: Beaches,
@@ -42,9 +40,8 @@ export default function App() {
     document.title = property.name
   }, [property.name])
 
-  // A view that this property doesn't offer (no apartments listed, or a
-  // section the owner switched off) should fall back to home.
-  const shownKey = [content.apartments.length > 0, ...(content.hiddenSections ?? [])].join(',')
+  // A section the owner switched off should fall back to home.
+  const shownKey = (content.hiddenSections ?? []).join(',')
 
   // Lightweight hash routing so back/forward and deep links work
   // (e.g. scanning a QR that points to .../#beaches opens that section).

@@ -15,7 +15,6 @@ interface QuickButton {
 const QUICK_BUTTONS: QuickButton[] = [
   { view: 'info', labelKey: 'quick.wifi', icon: 'wifi', section: 'info-wifi' },
   { view: 'info', labelKey: 'quick.houseRules', icon: 'rules', section: 'info-houseRules' },
-  { view: 'apartments', labelKey: 'quick.prices', icon: 'bed' },
   { view: 'beaches', labelKey: 'quick.beaches', icon: 'beach' },
   { view: 'restaurants', labelKey: 'quick.restaurants', icon: 'restaurant' },
   { view: 'activities', labelKey: 'quick.activities', icon: 'bike' },
@@ -30,8 +29,7 @@ export function Home() {
   const content = useProperty()
   const { property, reviews } = content
 
-  // Drop tiles for sections this guide doesn't show (no apartments listed,
-  // or switched off by the owner).
+  // Drop tiles for sections the owner switched off.
   const quickButtons = QUICK_BUTTONS.filter((b) => isViewShown(content, b.view))
 
   function open(b: QuickButton) {

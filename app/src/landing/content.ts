@@ -286,22 +286,6 @@ export const demoCta = {
   button: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
 }
 
-/* ---------- Gallery (real demo photography) ---------- */
-
-export const gallery = {
-  eyebrow: { en: 'Real apartments, real guide', hr: 'Pravi apartmani, pravi vodič' } as LText,
-  title: { en: 'Your photos, presented the way they deserve.', hr: 'Vaše fotografije, predstavljene kako zaslužuju.' } as LText,
-  intro: {
-    en: "The guide isn't a dry list — your space and surroundings look inviting, just as guests remember them.",
-    hr: 'Vodič nije suhi popis — vaš prostor i okolica izgledaju primamljivo, baš onako kako ih gosti pamte.',
-  } as LText,
-  images: [
-    { src: '/properties/mila/apartment-a.png', caption: { en: 'Terrace with a sea view', hr: 'Terasa s pogledom na more' } as LText },
-    { src: '/properties/mila/apartment-b.png', caption: { en: 'Living room and kitchen', hr: 'Dnevni boravak i kuhinja' } as LText },
-    { src: '/properties/mila/apartment-c.png', caption: { en: 'Open-plan space by the coast', hr: 'Otvoreni prostor uz obalu' } as LText },
-  ],
-}
-
 /* ---------- 5. Pricing ---------- */
 
 export const pricing = {

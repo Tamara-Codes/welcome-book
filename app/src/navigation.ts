@@ -4,7 +4,6 @@ import { createContext, useContext } from 'react'
 export type View =
   | 'home'
   | 'info'
-  | 'apartments'
   | 'explore'
   | 'restaurants'
   | 'beaches'

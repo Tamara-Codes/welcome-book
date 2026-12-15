@@ -10,7 +10,6 @@ import {
   value,
   howItWorks,
   demoCta,
-  gallery,
   pricing,
   reviewFeature,
   contact,
@@ -125,7 +124,6 @@ function LandingPage() {
         <ValueSection />
         <HowItWorks />
         <DemoBand />
-        <Gallery />
         <Pricing />
         <ReviewBand />
         <Contact />
@@ -416,45 +414,6 @@ function DemoBand() {
             </div>
           </div>
         </Reveal>
-      </Container>
-    </section>
-  )
-}
-
-/* ---------- Gallery ---------- */
-
-function Gallery() {
-  const { t } = useLandingLang()
-  return (
-    <section className="py-20 sm:py-28">
-      <Container>
-        <Reveal className="max-w-2xl">
-          <Eyebrow>{t(gallery.eyebrow)}</Eyebrow>
-          <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]">
-            {t(gallery.title)}
-          </h2>
-          <p className="mt-4 font-hanken text-lg leading-relaxed text-ink/70">{t(gallery.intro)}</p>
-        </Reveal>
-
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {gallery.images.map((img, i) => (
-            <Reveal
-              key={img.src}
-              delay={i * 90}
-              className={`group relative overflow-hidden rounded-2xl ${i === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
-            >
-              <img
-                src={img.src}
-                alt={t(img.caption)}
-                className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent" />
-              <span className="absolute bottom-4 left-4 font-hanken text-sm font-semibold text-shell">
-                {t(img.caption)}
-              </span>
-            </Reveal>
-          ))}
-        </div>
       </Container>
     </section>
   )

@@ -103,7 +103,6 @@ const strings = {
   // Editor
   tabBasics: { hr: 'Osnovno', en: 'Basics' },
   tabInfo: { hr: 'Wi-Fi i pravila', en: 'Wi-Fi & rules' },
-  tabApartments: { hr: 'Apartmani', en: 'Apartments' },
   tabSections: { hr: 'Sekcije', en: 'Sections' },
   save: { hr: 'Spremi', en: 'Save' },
   saving: { hr: 'Spremam i prevodim…', en: 'Saving and translating…' },
@@ -145,20 +144,6 @@ const strings = {
   addRule: { hr: '+ Dodaj pravilo', en: '+ Add rule' },
   remove: { hr: 'Ukloni', en: 'Remove' },
   optionalHide: { hr: 'Ostavite prazno da se ne prikazuje.', en: 'Leave empty to hide it.' },
-  aptName: { hr: 'Naziv apartmana', en: 'Apartment name' },
-  aptCapacity: { hr: 'Broj gostiju', en: 'Guests' },
-  aptBedrooms: { hr: 'Spavaće sobe', en: 'Bedrooms' },
-  aptDescription: { hr: 'Opis', en: 'Description' },
-  aptPriceFrom: { hr: 'Cijena od (€ / noć)', en: 'Price from (€ / night)' },
-  aptCleaning: { hr: 'Završno čišćenje (€)', en: 'Final cleaning (€)' },
-  aptPhoto: { hr: 'Fotografija', en: 'Photo' },
-  aptPhotoUpload: { hr: 'Učitaj fotografiju', en: 'Upload photo' },
-  aptPhotoUploading: { hr: 'Učitavanje…', en: 'Uploading…' },
-  addApartment: { hr: '+ Dodaj apartman', en: '+ Add apartment' },
-  noApartmentsHelp: {
-    hr: 'Bez apartmana stranica s cijenama se ne prikazuje.',
-    en: 'With no apartments, the prices page is hidden.',
-  },
   sectionsHelp: {
     hr: 'Odaberite što gosti vide. Isključite cijelu sekciju ili pojedina mjesta.',
     en: 'Choose what guests see. Switch off a whole section or single places.',

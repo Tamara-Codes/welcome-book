@@ -47,18 +47,7 @@ export function starterProperty(input: { name: string; island: string; hostName:
       ac: TBC,
       houseRules: [],
     },
-    apartments: [
-      {
-        id: 'a1',
-        name: 'Apartman 1',
-        capacity: 4,
-        bedrooms: 1,
-        amenities: ['wifi', 'ac', 'kitchen'],
-        description: L('', '', '', '', '', '', '', '', ''),
-        prices: [],
-        cleaningFee: 0,
-        gradient: 'from-sea-400 to-sea-600',
-      },
-    ],
+    // The guide has no apartments/prices page; kept empty for the shared Property type.
+    apartments: [],
   }
 }

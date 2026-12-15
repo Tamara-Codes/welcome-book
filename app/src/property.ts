@@ -18,6 +18,5 @@ export function useProperty(): PropertyContent {
 
 /** False when the owner switched this view's section off (see Property.hiddenSections). */
 export function isViewShown(content: PropertyContent, view: View): boolean {
-  if (view === 'apartments') return content.apartments.length > 0
   return !(content.hiddenSections as string[] | undefined)?.includes(view)
 }

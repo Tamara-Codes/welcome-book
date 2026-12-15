@@ -146,86 +146,8 @@ export const adria: Property = {
   },
 
   /* ---------- Apartments & prices (mid-market Crikvenica) ---------- */
-  apartments: [
-    {
-      id: 'murva',
-      name: 'Murva',
-      capacity: 2,
-      bedrooms: 1,
-      amenities: ['wifi', 'ac', 'terrace', 'kitchen', 'parking', 'tv'],
-      description: {
-        en: 'A cosy one-bedroom apartment for two with a sunny terrace, a short walk from the seafront promenade — perfect for couples.',
-        hr: 'Ugodan jednosobni apartman za dvoje sa sunčanom terasom, na kratkoj šetnji od obalne rive — savršen za parove.',
-        de: 'Ein gemütliches Apartment mit einem Schlafzimmer für zwei mit sonniger Terrasse, nur einen kurzen Spaziergang von der Strandpromenade — ideal für Paare.',
-        hu: 'Hangulatos, egy hálószobás apartman két fő számára, napos terasszal, néhány perces sétára a tengerparti sétánytól — tökéletes pároknak.',
-        sk: 'Útulný jednoizbový apartmán pre dvoch so slnečnou terasou, na krátkej prechádzke od pobrežnej promenády — ideálny pre páry.',
-        it: 'Un accogliente monolocale per due con una terrazza soleggiata, a pochi passi dalla passeggiata sul lungomare — perfetto per le coppie.',
-        sl: 'Prijeten enosobni apartma za dve osebi s sončno teraso, le nekaj minut hoje od obalne promenade — popoln za pare.',
-        pl: 'Przytulny jednopokojowy apartament dla dwojga ze słonecznym tarasem, tuż obok nadmorskiej promenady — idealny dla par.',
-        cs: 'Útulný jednopokojový apartmán pro dva se slunnou terasou, jen kousek od přímořské promenády — ideální pro páry.',
-      },
-      prices: [
-        { season: 'mayJune', pricePerNight: 60 },
-        { season: 'julyAugust', pricePerNight: 95 },
-        { season: 'september', pricePerNight: 70 },
-      ],
-      cleaningFee: 35,
-      image: '/properties/mila/apartment-a.png',
-      gradient: 'from-sea-300 to-sea-500',
-    },
-    {
-      id: 'borik',
-      name: 'Borik',
-      capacity: 4,
-      bedrooms: 2,
-      amenities: ['wifi', 'ac', 'seaView', 'terrace', 'kitchen', 'parking', 'tv', 'washingMachine'],
-      description: {
-        en: 'A comfortable two-bedroom apartment for families or small groups, with a sea-view terrace and a fully equipped kitchen.',
-        hr: 'Udoban dvosobni apartman za obitelji ili manje grupe, s terasom s pogledom na more i potpuno opremljenom kuhinjom.',
-        de: 'Ein komfortables Apartment mit zwei Schlafzimmern für Familien oder kleine Gruppen, mit Terrasse und Meerblick und voll ausgestatteter Küche.',
-        hu: 'Kényelmes, két hálószobás apartman családok vagy kisebb csoportok számára, tengerre néző terasszal és teljesen felszerelt konyhával.',
-        sk: 'Pohodlný dvojizbový apartmán pre rodiny alebo menšie skupiny, s terasou s výhľadom na more a plne vybavenou kuchyňou.',
-        it: 'Un comodo appartamento con due camere da letto per famiglie o piccoli gruppi, con terrazza vista mare e cucina completamente attrezzata.',
-        sl: 'Udoben dvosobni apartma za družine ali manjše skupine, s teraso s pogledom na morje in popolnoma opremljeno kuhinjo.',
-        pl: 'Komfortowy apartament z dwiema sypialniami dla rodzin lub małych grup, z tarasem z widokiem na morze i w pełni wyposażoną kuchnią.',
-        cs: 'Pohodlný apartmán se dvěma ložnicemi pro rodiny nebo menší skupiny, s terasou s výhledem na moře a plně vybavenou kuchyní.',
-      },
-      prices: [
-        { season: 'mayJune', pricePerNight: 80 },
-        { season: 'julyAugust', pricePerNight: 120 },
-        { season: 'september', pricePerNight: 90 },
-      ],
-      cleaningFee: 45,
-      image: '/properties/mila/apartment-b.png',
-      gradient: 'from-sea-400 to-sea-600',
-    },
-    {
-      id: 'galeb',
-      name: 'Galeb',
-      capacity: 6,
-      bedrooms: 3,
-      amenities: ['wifi', 'ac', 'seaView', 'balcony', 'kitchen', 'parking', 'tv', 'washingMachine', 'dishwasher'],
-      description: {
-        en: 'Our largest apartment with three bedrooms and a balcony overlooking the sea — plenty of room for the whole family.',
-        hr: 'Naš najveći apartman s tri spavaće sobe i balkonom s pogledom na more — dovoljno prostora za cijelu obitelj.',
-        de: 'Unser größtes Apartment mit drei Schlafzimmern und Balkon mit Meerblick — viel Platz für die ganze Familie.',
-        hu: 'Legnagyobb apartmanunk három hálószobával és tengerre néző erkéllyel — bőséges hely az egész családnak.',
-        sk: 'Náš najväčší apartmán s tromi spálňami a balkónom s výhľadom na more — dostatok priestoru pre celú rodinu.',
-        it: 'Il nostro appartamento più grande con tre camere da letto e un balcone affacciato sul mare — tanto spazio per tutta la famiglia.',
-        sl: 'Naš največji apartma s tremi spalnicami in balkonom s pogledom na morje — dovolj prostora za vso družino.',
-        pl: 'Nasz największy apartament z trzema sypialniami i balkonem z widokiem na morze — mnóstwo miejsca dla całej rodziny.',
-        cs: 'Náš největší apartmán se třemi ložnicemi a balkonem s výhledem na moře — dostatek prostoru pro celou rodinu.',
-      },
-      prices: [
-        { season: 'mayJune', pricePerNight: 100 },
-        { season: 'julyAugust', pricePerNight: 130 },
-        { season: 'september', pricePerNight: 110 },
-      ],
-      cleaningFee: 55,
-      image: '/properties/mila/apartment-c.png',
-      gradient: 'from-sea-500 to-sea-700',
-    },
-  ],
+  // Demo: no apartments/prices page in the guide.
+  apartments: [],
 
   /* ---------- Review links ---------- */
   reviews: [

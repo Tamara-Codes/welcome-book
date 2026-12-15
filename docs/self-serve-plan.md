@@ -14,7 +14,7 @@ Owner flow:
 2. Signs up at `/app`, picks their town from a drop-down (the 4 towns with content
    today: Krk, Crikvenica, Selce, Ždrelac) and a web address (slug).
 3. Fills in settings: which sections to show, host contact, Wi-Fi, check-in/out, house
-   rules, apartments and photos. Sees a **private preview** of their real guide.
+   rules. Sees a **private preview** of their real guide.
 4. Clicks **Pay and go live** → Stripe Checkout, 49 EUR/year, no trial.
 5. Payment confirmed by Stripe's webhook → the guide is public at `/<slug>`, the owner
    downloads a printable QR PDF, and can optionally order a printed card.
@@ -34,7 +34,7 @@ Hard constraints:
 
 The guide is a Vite + React SPA on Vercel. `src/data/content.ts` holds the `Property`
 type and a `properties` registry; `resolveProperty(slug)` merges a property with its
-island and applies `exclude` / `override` / `extra`. Photo uploads to Vercel Blob
+island and applies `exclude` / `override` / `extra`. The legacy picker uploads photos to Vercel Blob
 (`api/upload.ts`), Gemini (`api/_lib/gemini.ts`) and Telegram (`api/_lib/telegram.ts`)
 already exist.
 
@@ -144,9 +144,14 @@ Neon branch for preview data. Nothing reaches production until it's approved.
 |---|---|---|
 | **M1** | **Cached guide loading** | The guide loads `guides/<slug>.json` from Blob and falls back to the files; a script publishes one test guide; existing guides look identical; no DB on the guest path. |
 | M2 | Sign-in + draft | Neon, Drizzle, Better Auth at `/app`; owner picks town and slug and gets a draft with private preview. |
-| M3 | Settings editor | Sections, host, Wi-Fi, check-in/out, house rules, apartments, photos; auto-translate on save. |
+| M3 | Settings editor | Sections, host, Wi-Fi, check-in/out, house rules; auto-translate on save. |
 | M4 | Stripe | Checkout, webhook, portal; payment publishes the guide; pause on cancel/failure. |
 | M5 | Admin + QR | `/admin` owner list and statuses, manual go-live, printed-card queue; owner QR PDF. Then launch. |
 
 Neon note: guests are on the CDN, so the DB only wakes for owner sessions and the
-admin page. That's well inside the free tier; photos live in Blob.
+admin page. That is well inside the free tier.
+
+The guest guide has no apartments/prices page: guests are already in the
+apartment, so the guide covers the stay (Wi-Fi, rules, contacts, surroundings).
+`Property.apartments` stays in the type for the legacy picker and is always
+empty for self-serve guides.

@@ -131,8 +131,8 @@ export const howItWorks = {
       icon: 'chat' as IconName,
       title: { en: 'You pick what goes in', hr: 'Odaberete što ide u vodič' } as LText,
       body: {
-        en: 'You get a personal link to a simple form: check the boxes for what you want in your guide (Wi-Fi, house rules, beaches, restaurants…), add anything of your own, and upload your photos.',
-        hr: 'Dobijete osobni link na jednostavan obrazac: označite što želite u vodiču (Wi-Fi, kućni red, plaže, restorani…), dodate svoje stavke i učitate fotografije.',
+        en: 'You get a personal link to a simple form: check the boxes for what you want in your guide (Wi-Fi, house rules, beaches, restaurants…) and add anything of your own.',
+        hr: 'Dobijete osobni link na jednostavan obrazac: označite što želite u vodiču (Wi-Fi, kućni red, plaže, restorani…) i dodate svoje stavke.',
       } as LText,
     },
     {
@@ -163,8 +163,8 @@ export const demoGuide = {
   eyebrow: { en: 'Sample guide', hr: 'Primjer vodiča' } as LText,
   sectionTitle: { en: "This is how your guests see the guide", hr: 'Ovako vaši gosti vide vodič' } as LText,
   sectionIntro: {
-    en: 'This is a sample guide for "Apartmani Mila" in Njivice on Krk. Yours is built from your details, photos and recommendations — this is just an illustration.',
-    hr: 'Ovo je primjer vodiča za „Apartmani Mila“ u Njivicama na Krku. Vaš radim s vašim podacima, fotografijama i preporukama — ovo je samo prikaz.',
+    en: 'This is a sample guide for "Apartmani Mila" in Njivice on Krk. Yours is built from your details and recommendations — this is just an illustration.',
+    hr: 'Ovo je primjer vodiča za „Apartmani Mila“ u Njivicama na Krku. Vaš radim s vašim podacima i preporukama — ovo je samo prikaz.',
   } as LText,
   /** Short bullets shown beside the phone preview. */
   highlights: [
@@ -285,22 +285,6 @@ export const demoCta = {
     hr: 'Otvorite primjer vodiča za „Apartmani Mila“ na Krku i pogledajte točno ono što bi vidjeli vaši gosti.',
   } as LText,
   button: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
-}
-
-/* ---------- Gallery (real demo photography) ---------- */
-
-export const gallery = {
-  eyebrow: { en: 'Real apartments, real guide', hr: 'Pravi apartmani, pravi vodič' } as LText,
-  title: { en: 'Your photos, presented the way they deserve.', hr: 'Vaše fotografije, predstavljene kako zaslužuju.' } as LText,
-  intro: {
-    en: "The guide isn't a dry list — your space and surroundings look inviting, just as guests remember them.",
-    hr: 'Vodič nije suhi popis — vaš prostor i okolica izgledaju primamljivo, baš onako kako ih gosti pamte.',
-  } as LText,
-  images: [
-    { src: '/properties/mila/apartment-a.png', caption: { en: 'Terrace with a sea view', hr: 'Terasa s pogledom na more' } as LText },
-    { src: '/properties/mila/apartment-b.png', caption: { en: 'Living room and kitchen', hr: 'Dnevni boravak i kuhinja' } as LText },
-    { src: '/properties/mila/apartment-c.png', caption: { en: 'Open-plan space by the coast', hr: 'Otvoreni prostor uz obalu' } as LText },
-  ],
 }
 
 /* ---------- 5. Pricing ----------

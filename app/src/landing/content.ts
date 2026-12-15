@@ -133,18 +133,18 @@ export const guideContents = {
 
 export const howItWorks = {
   eyebrow: 'Kako funkcionira',
-  title: 'Od Vaših podataka do gotovog vodiča u tri koraka.',
-  ctaNote: 'Gotovo za par minuta, 55 € godišnje za sve Vaše apartmane.',
+  title: 'Izradite, pogledajte, pa tek onda platite.',
+  ctaNote: 'Izrada i pregled su besplatni. Plaćate tek kad objavite: 55 € godišnje za sve Vaše apartmane.',
   steps: [
     {
       icon: 'wifi' as IconName,
-      title: 'Upišete svoju Wi-Fi lozinku',
-      body: 'Plaže, restorani, trgovine i korisni kontakti već su ispunjeni za Vas. Promijenite samo ono što želite.',
+      title: 'Izradite vodič besplatno',
+      body: 'Upišete Wi-Fi lozinku i kućni red. Plaže, restorani, trgovine i korisni kontakti već su ispunjeni za Vas, promijenite samo ono što želite.',
     },
     {
-      icon: 'globe' as IconName,
-      title: 'Vaš vodič je odmah gotov, na 9 jezika',
-      body: 'QR kod možete sami ispisati, a magnete za hladnjak s QR kodom dostavljamo Vam besplatno, jedan za svaki apartman, u BOX NOW paketomat.',
+      icon: 'check' as IconName,
+      title: 'Pogledajte ga, pa objavite',
+      body: 'Vodič odmah vidite na mobitelu, na 9 jezika. Kad ste zadovoljni, objavite ga i platite. Tada proradi QR kod, a magnete za hladnjak dostavljamo besplatno, jedan za svaki apartman, u BOX NOW paketomat.',
     },
     {
       icon: 'qr' as IconName,

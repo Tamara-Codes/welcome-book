@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { guideUrl } from '../product'
 import { api, type OwnerPropertyDetail } from './api'
+import { useIsTemporary } from './authClient'
+import { navigate } from './nav'
 import { ErrorNote } from './Shell'
 import { ownerLang, t } from './i18n'
 
@@ -20,6 +22,7 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
   /** Extra content for live guides (QR downloads). */
   children?: React.ReactNode
 }) {
+  const temporary = useIsTemporary()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // After paying, wait until the webhook has published the guide (or added the year).
@@ -84,6 +87,19 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
   }
 
   const paused = row.status === 'paused'
+  if (temporary) {
+    return (
+      <div className="card mt-4 space-y-3 p-5">
+        <h2 className="font-display text-lg font-bold text-sea-800">{t('payTitle')}</h2>
+        <p className="text-sm text-slate-600">{t('payLead')}</p>
+        <p className="rounded-lg bg-sand-100 p-3 text-sm text-slate-700">{t('tempBanner')}</p>
+        <button className="btn-primary w-full" onClick={() => navigate(`save?back=${encodeURIComponent(window.location.pathname)}`)}>
+          {t('saveAccount')}
+        </button>
+        <p className="text-xs text-slate-500">{t('claimToPublish')}</p>
+      </div>
+    )
+  }
   return (
     <div className={`card mt-4 space-y-3 p-5 ${paused ? 'border-amber-200' : ''}`}>
       <h2 className="font-display text-lg font-bold text-sea-800">{paused ? t('pausedTitle') : t('payTitle')}</h2>

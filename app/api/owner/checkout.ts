@@ -22,6 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .where(and(eq(schema.property.id, parsed.data.id), eq(schema.property.ownerId, user.id)))
     .limit(1)
   if (!row) return res.status(404).json({ error: 'not_found' })
+  if (user.isAnonymous) return res.status(403).json({ error: 'account_required' })
   if (!paymentsEnabled()) return res.status(503).json({ error: 'payments_disabled' })
   if (!canPay(row.paidUntil)) return res.status(409).json({ error: 'already_paid' })
 

@@ -1,5 +1,6 @@
 import { useLang } from '../i18n/LanguageContext'
 import { useNav } from '../navigation'
+import { track } from '../lib/analytics'
 import { ownerCopy } from '../owner/ownerContent'
 import { useProperty } from '../property'
 import { Icon } from './Icon'
@@ -30,7 +31,8 @@ export function Header() {
                 {ownerCopy.demoTag}
               </span>
               <a
-                href="/#kontakt"
+                href={ownerCopy.cta.href}
+                onClick={() => track('buy_clicked', { location: 'demo_header' })}
                 className="ml-auto flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-sea-700 shadow-sm active:scale-95"
               >
                 <Icon name="sparkles" className="h-4 w-4" /> {ownerCopy.cta.primary}

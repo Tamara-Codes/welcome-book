@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { and, eq, isNotNull, lte } from 'drizzle-orm'
+import { and, eq, isNotNull, lt, lte } from 'drizzle-orm'
 import { db, schema } from '../_lib/db.js'
 import { sendEmail } from '../_lib/email.js'
 import { pause } from '../_lib/golive.js'
@@ -14,6 +14,8 @@ import { originOf } from '../_lib/stripe.js'
  *      pay for the next year;
  *    - pauses the guide when the year has ended, and emails the owner.
  *  Each email is sent once per paid year (property.reminder_sent).
+ *  It also deletes temporary (never signed-up) accounts older than 14 days,
+ *  with their drafts, so unused web addresses free up.
  *  Safe to run more than once a day. If CRON_SECRET is set, Vercel sends it
  *  as a Bearer token and anything without it is refused.
  * ========================================================================== */
@@ -56,7 +58,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       console.error('expiry run failed for', row.slug, err)
     }
   }
-  return res.status(200).json({ ok: true, done })
+  const stale = new Date(now.getTime() - 14 * DAY)
+  const removed = await db
+    .delete(schema.user)
+    .where(and(eq(schema.user.isAnonymous, true), lt(schema.user.createdAt, stale)))
+    .returning({ id: schema.user.id })
+  return res.status(200).json({ ok: true, done, removedTemporary: removed.length })
 }
 
 /** Subject and body, Croatian first then English. */

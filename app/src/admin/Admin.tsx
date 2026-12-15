@@ -28,6 +28,7 @@ interface AdminRow {
   publishedAt: string | null
   ownerName: string
   ownerEmail: string
+  ownerTemporary: boolean | null
 }
 
 type Filter = 'all' | 'cards' | 'live' | 'draft' | 'renewal'
@@ -100,7 +101,9 @@ export default function Admin() {
             <div className="min-w-0">
               <div className="font-bold text-slate-800">{r.name}</div>
               <a className="break-all font-mono text-xs text-sea-700 underline" href={guideUrl(r.slug)} target="_blank" rel="noreferrer">/{r.slug}</a>
-              <div className="mt-1 text-sm text-slate-600">{r.ownerName} · <a className="underline" href={`mailto:${r.ownerEmail}`}>{r.ownerEmail}</a></div>
+              <div className="mt-1 text-sm text-slate-600">
+                {r.ownerTemporary ? <span className="italic">Temporary account (not signed up yet)</span> : <>{r.ownerName} · <a className="underline" href={`mailto:${r.ownerEmail}`}>{r.ownerEmail}</a></>}
+              </div>
               <div className="text-xs text-slate-500">{r.island} · signed up {date(r.createdAt)}</div>
             </div>
             <div className="text-sm">

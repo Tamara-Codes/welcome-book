@@ -1,4 +1,5 @@
-import { useSession } from './authClient'
+import { useEffect, useRef, useState } from 'react'
+import { signIn, useIsTemporary, useSession } from './authClient'
 import { AuthScreen, ResetPassword } from './AuthScreens'
 import { Dashboard } from './Dashboard'
 import { NewGuide } from './NewGuide'
@@ -18,15 +19,32 @@ import { t } from './i18n'
  *    /app/new              new guide
  *    /app/guide/<id>       guide editor
  *    /app/preview/<id>     the draft, rendered as guests will see it
+ *    /app/save             sign up / sign in to keep a guide made on a temporary account
  *    /app/reset-password   landing page of the reset email
+ *
+ *  Signed-out visitors on /app/new (the landing page's "Izradite svoj vodič")
+ *  get a temporary account at once and start building; they sign up later
+ *  to save or publish.
  * ========================================================================== */
 export default function OwnerApp() {
   const path = useAppPath()
   const { data: session, isPending } = useSession()
+  const temporary = useIsTemporary()
+  const [startFailed, setStartFailed] = useState(false)
+  const started = useRef(false)
+
+  // Start building straight away: temporary account for signed-out visitors on /app/new.
+  const autoStart = path === 'new' && !isPending && !session && !startFailed
+  useEffect(() => {
+    if (!autoStart || started.current) return
+    started.current = true
+    signIn.anonymous().then(({ error }) => error && setStartFailed(true)).catch(() => setStartFailed(true))
+  }, [autoStart])
 
   if (path === 'reset-password') return <ResetPassword />
-  if (isPending) return <Shell><p className="text-sm text-slate-500">{t('loading')}</p></Shell>
+  if (isPending || autoStart) return <Shell><p className="text-sm text-slate-500">{autoStart ? t('starting') : t('loading')}</p></Shell>
   if (!session) return <AuthScreen initial={path === 'login' ? 'signin' : 'signup'} />
+  if (path.startsWith('save')) return temporary ? <AuthScreen initial="signup" claim /> : <Dashboard />
 
   if (path === 'new') return <NewGuide />
   const [section, id] = path.split('/')

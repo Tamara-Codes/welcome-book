@@ -1,6 +1,8 @@
 import { betterAuth } from 'better-auth'
 import { createHash } from 'node:crypto'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { anonymous } from 'better-auth/plugins'
+import { eq, sql } from 'drizzle-orm'
 import { db, schema } from './db.js'
 import { sendEmail } from './email.js'
 
@@ -10,6 +12,11 @@ import { sendEmail } from './email.js'
  *  Email + password, plus "Continue with Google" when GOOGLE_CLIENT_ID /
  *  GOOGLE_CLIENT_SECRET are set. Users and sessions live in our own Neon DB.
  *  Mounted at /api/auth/* (see api/auth.ts).
+ *
+ *  Temporary (anonymous) accounts: "Izradite svoj vodič" starts building
+ *  straight away under a temporary account. When the owner later signs up or
+ *  signs in, their drafts move to the real account (onLinkAccount) and the
+ *  temporary one is deleted. Abandoned ones are removed by api/cron/expiry.ts.
  * ========================================================================== */
 
 const google =
@@ -62,6 +69,28 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 30,
     cookieCache: { enabled: true, maxAge: 5 * 60 },
   },
+  plugins: [
+    anonymous({
+      emailDomainName: 'temp.invalid',
+      generateName: () => '',
+      onLinkAccount: async ({ anonymousUser, newUser }) => {
+        const from = anonymousUser.user.id
+        const to = newUser.user.id
+        if (from === to) return
+        // Drafts follow the owner; fill the guide's host contact if it was left empty.
+        await db
+          .update(schema.property)
+          .set({
+            ownerId: to,
+            data: sql`jsonb_set(jsonb_set(${schema.property.data}, '{host,name}',
+              to_jsonb(coalesce(nullif(${schema.property.data}->'host'->>'name', ''), ${newUser.user.name}::text))),
+              '{host,email}', to_jsonb(coalesce(nullif(${schema.property.data}->'host'->>'email', ''), ${newUser.user.email}::text)))`,
+            updatedAt: new Date(),
+          })
+          .where(eq(schema.property.ownerId, from))
+      },
+    }),
+  ],
 })
 
 export type Session = typeof auth.$Infer.Session

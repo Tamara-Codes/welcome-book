@@ -41,6 +41,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         data: schema.property.data,
         ownerName: schema.user.name,
         ownerEmail: schema.user.email,
+        ownerTemporary: schema.user.isAnonymous,
       })
       .from(schema.property)
       .innerJoin(schema.user, eq(schema.user.id, schema.property.ownerId))

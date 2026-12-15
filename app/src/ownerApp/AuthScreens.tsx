@@ -9,8 +9,16 @@ type Mode = 'signin' | 'signup' | 'forgot'
 /** Show "Continue with Google" only once Google sign-in is configured on the server. */
 const GOOGLE_ENABLED = import.meta.env.VITE_GOOGLE_SIGNIN === '1'
 
-/** Sign in / sign up / forgot password, all on /app while signed out. */
-export function AuthScreen({ initial = 'signup' }: { initial?: Mode }) {
+/** Where to return after saving a temporary guide (/app/save?back=/app/guide/…). */
+function claimBack(): string | null {
+  const back = new URLSearchParams(window.location.search).get('back')
+  return back && back.startsWith('/app/') ? back : null
+}
+
+/** Sign in / sign up / forgot password, all on /app while signed out. With
+ *  `claim`, the owner is on a temporary account and this saves their guide
+ *  to a real one (Better Auth links the accounts; drafts move over). */
+export function AuthScreen({ initial = 'signup', claim = false }: { initial?: Mode; claim?: boolean }) {
   const [mode, setMode] = useState<Mode>(initial)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -27,9 +35,11 @@ export function AuthScreen({ initial = 'signup' }: { initial?: Mode }) {
       if (mode === 'signup') {
         const { error } = await signUp.email({ name, email, password })
         if (error) setError(error.code === 'USER_ALREADY_EXISTS' || error.status === 422 ? t('emailTaken') : t('genericError'))
+        else if (claim) returnAfterClaim()
       } else if (mode === 'signin') {
         const { error } = await signIn.email({ email, password })
         if (error) setError(error.status === 401 ? t('badLogin') : t('genericError'))
+        else if (claim) returnAfterClaim()
       } else {
         await authClient.requestPasswordReset({ email, redirectTo: '/app/reset-password' })
         setSent(true)
@@ -41,20 +51,25 @@ export function AuthScreen({ initial = 'signup' }: { initial?: Mode }) {
     }
   }
 
-  const title = mode === 'signup' ? t('signUpTitle') : mode === 'signin' ? t('signInTitle') : t('forgotTitle')
+  function returnAfterClaim() {
+    const back = claimBack()
+    navigate(back ? back.replace(/^\/app\/?/, '') : '')
+  }
+
+  const title = claim && mode === 'signup' ? t('claimTitle') : mode === 'signup' ? t('signUpTitle') : mode === 'signin' ? t('signInTitle') : t('forgotTitle')
 
   return (
     <Shell>
       <div className="card p-6">
         <h1 className="section-title">{title}</h1>
-        {mode === 'signup' && <p className="mt-2 text-sm text-slate-600">{t('signUpLead')}</p>}
+        {mode === 'signup' && <p className="mt-2 text-sm text-slate-600">{claim ? t('claimLead') : t('signUpLead')}</p>}
 
         {mode !== 'forgot' && GOOGLE_ENABLED && (
           <>
             <button
               type="button"
               className="btn-sand mt-5 w-full"
-              onClick={() => signIn.social({ provider: 'google', callbackURL: '/app' })}
+              onClick={() => signIn.social({ provider: 'google', callbackURL: claimBack() ?? '/app' })}
             >
               {t('google')}
             </button>

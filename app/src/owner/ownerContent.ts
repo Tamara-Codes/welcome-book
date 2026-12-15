@@ -24,6 +24,8 @@ export const ownerCopy = {
   demoTag: 'Demo',
   cta: {
     primary: 'Želim ovakav vodič',
+    /** Where the demo's CTA goes: the guide builder (temporary account, no sign-up first). */
+    href: '/app/new',
   },
   form: {
     title: 'Upit za QR vodič',

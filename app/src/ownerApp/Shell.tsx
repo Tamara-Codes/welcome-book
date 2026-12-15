@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import { PRODUCT_NAME } from '../product'
 import { navigate } from './nav'
-import { signOut } from './authClient'
+import { signOut, useIsTemporary } from './authClient'
 import { t } from './i18n'
 
 /** Page frame for the owner app: brand bar + centred column. */
 export function Shell({ children, signedIn = false, wide = false }: { children: ReactNode; signedIn?: boolean; wide?: boolean }) {
+  const temporary = useIsTemporary()
   return (
     <div className="min-h-screen bg-sand-50">
       <header className="border-b border-sand-200 bg-white">
@@ -13,7 +14,12 @@ export function Shell({ children, signedIn = false, wide = false }: { children: 
           <button className="font-display text-lg font-bold text-sea-800" onClick={() => navigate('')}>
             {PRODUCT_NAME}
           </button>
-          {signedIn && (
+          {signedIn && temporary && (
+            <button className="btn-primary px-3 py-2" onClick={() => navigate(`save?back=${encodeURIComponent(window.location.pathname)}`)}>
+              {t('saveAccount')}
+            </button>
+          )}
+          {signedIn && !temporary && (
             <button
               className="text-sm font-semibold text-slate-500 hover:text-slate-800"
               onClick={async () => {

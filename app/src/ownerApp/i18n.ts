@@ -38,6 +38,18 @@ const strings = {
   passwordSaved: { hr: 'Lozinka je spremljena. Prijavite se.', en: 'Password saved. Please sign in.' },
   back: { hr: 'Natrag', en: 'Back' },
   signOut: { hr: 'Odjava', en: 'Sign out' },
+  saveAccount: { hr: 'Spremi vodič', en: 'Save guide' },
+  claimTitle: { hr: 'Spremite svoj vodič', en: 'Save your guide' },
+  claimLead: {
+    hr: 'Ostavite ime, e-mail i lozinku da vodič ne izgubite i da ga možete objaviti. Sve što ste napravili ostaje.',
+    en: 'Leave your name, email and password so you don’t lose your guide and can publish it. Everything you made stays.',
+  },
+  tempBanner: {
+    hr: 'Vodič još nije spremljen na Vaš račun. Napravite račun kad želite, sve ostaje.',
+    en: 'This guide isn’t saved to an account yet. Create one whenever you like; everything stays.',
+  },
+  claimToPublish: { hr: 'Za objavu najprije spremite vodič (e-mail i lozinka).', en: 'To publish, first save the guide (email and password).' },
+  starting: { hr: 'Pripremamo vodič…', en: 'Getting your guide ready…' },
   genericError: { hr: 'Nešto nije u redu. Pokušajte ponovno.', en: 'Something went wrong. Please try again.' },
   badLogin: { hr: 'Pogrešan e-mail ili lozinka.', en: 'Wrong email or password.' },
   emailTaken: { hr: 'Račun s tim e-mailom već postoji.', en: 'An account with this email already exists.' },

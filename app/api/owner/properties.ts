@@ -45,7 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const check = await checkSlug(slug)
     if (check.ok === false) return res.status(409).json({ error: `slug_${check.reason}` })
 
-    const data = starterProperty({ name, island, hostName: user.name, hostEmail: user.email })
+    const data = starterProperty({ name, island, hostName: user.isAnonymous ? '' : user.name, hostEmail: user.isAnonymous ? '' : user.email })
     try {
       const [row] = await db
         .insert(schema.property)

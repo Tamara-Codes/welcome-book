@@ -279,6 +279,8 @@ export const contact = {
   eyebrow: 'Vaša lokacija',
   title: 'Vaše mjesto još nije dostupno?',
   intro: 'Stalno dodajemo nova mjesta. Recite nam gdje su Vaši apartmani i javit ćemo Vam čim Vaša lokacija bude spremna.',
+  /** Shown under the form, followed by the company email. */
+  emailLead: 'Imate pitanje? Pišite nam na',
 }
 
 /* ---------- 8. Tiny inquiry form ---------- */
@@ -338,11 +340,15 @@ export function buildEmailBody(data: InquiryData): string {
 /** The company that owns the product. Shown in the footer and on the legal pages. */
 export const company = {
   name: 'Nos Astra',
-  /** 👉 Fill in before launch (shown in the footer and on the legal pages). Empty = hidden. */
-  legalForm: '', // e.g. 'obrt' or 'd.o.o.'
-  address: '', // e.g. 'Ulica 1, 51000 Rijeka'
-  oib: '',
-  /** Public contact for privacy and legal questions. */
+  /** Short name as registered (Obrtni registar). */
+  shortName: 'Nos Astra, vl. Tamara Martinović',
+  /** Full registered name of the obrt. */
+  fullName: 'Nos Astra, obrt za računalno programiranje i savjetovanje, vl. Tamara Martinović',
+  address: 'Cvjetni trg 3, Njivice',
+  oib: '23795034700',
+  /** Matični broj obrta (Obrtni registar). */
+  registryNumber: '99335433',
+  /** Public contact email, shown in the footer and on the legal pages. */
   email: 'welcomebook@nosastra.co',
 }
 

@@ -610,6 +610,12 @@ function Contact() {
         <Reveal delay={120} className="mx-auto mt-10 max-w-xl rounded-[1.75rem] bg-shell p-7 shadow-soft sm:p-9">
           <InquiryForm />
         </Reveal>
+        <p className="mt-6 text-center font-hanken text-sm text-shell/60">
+          {contact.emailLead}{' '}
+          <a href={`mailto:${company.email}`} className="font-semibold text-shell underline-offset-4 hover:underline">
+            {company.email}
+          </a>
+        </p>
       </Container>
     </section>
   )
@@ -638,12 +644,16 @@ function Footer() {
 
         <div className="mt-10 border-t border-shell/10 pt-6 font-hanken text-xs text-shell/40">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              © {year} {company.name}
-              {company.legalForm ? ` ${company.legalForm}` : ''}
-              {company.address ? `, ${company.address}` : ''}
-              {company.oib ? `, OIB ${company.oib}` : ''}. {footer.copyright}
-            </p>
+            <div className="space-y-1">
+              <p>
+                © {year} {company.shortName}, {company.address}, OIB {company.oib}. {footer.copyright}
+              </p>
+              <p>
+                <a href={`mailto:${company.email}`} className="transition-colors hover:text-shell">
+                  {company.email}
+                </a>
+              </p>
+            </div>
             <nav className="flex gap-5">
               {legalLinks.map((l) => (
                 <a key={l.href} href={l.href} className="transition-colors hover:text-shell">

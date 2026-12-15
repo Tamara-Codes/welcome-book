@@ -9,6 +9,9 @@ import {
   slugFromPath,
 } from './data/content.ts'
 import './index.css'
+import { initAnalytics } from './lib/analytics.ts'
+
+initAnalytics()
 
 // Lazy-loaded so the three audiences never download each other's code:
 //   • owners on "/" get the landing chunk only

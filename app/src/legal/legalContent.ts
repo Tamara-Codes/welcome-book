@@ -2,11 +2,11 @@
  *  ⚖️  LEGAL PAGES — Politika privatnosti (/privatnost) i Uvjeti korištenja (/uvjeti)
  * ----------------------------------------------------------------------------
  *  ⚠️  NACRT. Plain-language drafts written to match how the site actually
- *  works today (no cookies, cookieless Umami stats, Web3Forms form delivery,
- *  Vercel hosting). They are not legal advice: have them checked before launch.
+ *  works today (no cookies, Vercel Web Analytics without cookies, Web3Forms
+ *  form delivery, Vercel hosting). They are not legal advice: have them checked before launch.
  *
- *  Text in [UGLATIM ZAGRADAMA] still needs a real value. Company details
- *  (address, OIB, legal form) come from `company` in ../landing/content.ts.
+ *  Text in [UGLATIM ZAGRADAMA] still needs a decision. Company details come
+ *  from `company` in ../landing/content.ts.
  *  When everything is filled in and checked, set LEGAL_DRAFT to false to hide
  *  the "nacrt" notice on both pages.
  * ========================================================================== */
@@ -30,11 +30,7 @@ export interface LegalDoc {
   sections: LegalSection[]
 }
 
-const companyLine = [
-  company.name + (company.legalForm ? ` ${company.legalForm}` : ''),
-  company.address || '[ADRESA]',
-  `OIB: ${company.oib || '[OIB]'}`,
-].join(', ')
+const companyLine = `${company.fullName}, ${company.address}, OIB: ${company.oib}, matični broj obrta: ${company.registryNumber}, upisan u Obrtni registar`
 
 export const privacy: LegalDoc = {
   path: '/privatnost',
@@ -52,7 +48,7 @@ export const privacy: LegalDoc = {
       title: 'Koje podatke prikupljamo',
       bullets: [
         'Obrazac "Javite nam": ime, e-mail adresa, mjesto Vaših apartmana i poruka, ako je napišete.',
-        'Statistika posjeta: anonimni, zbirni podaci kao što su posjećena stranica, s koje stranice ste došli, vrsta uređaja i preglednika, država te oznaka kampanje (npr. da ste došli preko QR koda s letka). Bilježimo i klikove na gumbe poput "Isprobajte demo" i "Izradite svoj vodič".',
+        'Statistika posjeta: anonimni, zbirni podaci kao što su posjećena stranica, s koje stranice ste došli, vrsta uređaja i preglednika, država te oznaka kampanje (npr. da ste došli preko QR koda s letka). Bilježimo i klikove na gumbe poput "Isprobajte demo" i "Izradite svoj vodič". Za to koristimo Vercel Web Analytics.',
         'Tehnički zapisi poslužitelja: naš pružatelj hostinga kratko bilježi IP adresu i vrijeme zahtjeva radi sigurnosti i rada stranice.',
       ],
     },
@@ -66,7 +62,7 @@ export const privacy: LegalDoc = {
     {
       title: 'Kolačići',
       paragraphs: [
-        'Ova stranica ne koristi kolačiće za praćenje ni oglašavanje, pa Vas zato ne pitamo za privolu za kolačiće. Statistiku posjeta mjerimo alatom koji ne sprema ništa na Vaš uređaj.',
+        'Ova stranica ne koristi kolačiće za praćenje ni oglašavanje, pa Vas zato ne pitamo za privolu za kolačiće. Statistiku posjeta mjerimo alatom Vercel Web Analytics, koji ne sprema ništa na Vaš uređaj i ne prepoznaje Vas između posjeta: posjet se razlikuje samo po privremenoj, šifriranoj oznaci koja se briše svaki dan.',
         'Vodiči za goste pamte samo odabrani jezik u Vašem pregledniku (lokalna pohrana), kako bi se vodič idući put otvorio na istom jeziku. Taj podatak ne napušta Vaš uređaj.',
       ],
     },
@@ -74,11 +70,9 @@ export const privacy: LegalDoc = {
       title: 'Kome prosljeđujemo podatke',
       paragraphs: ['Podatke ne prodajemo i ne dijelimo za oglašavanje. Koristimo ove pružatelje usluga, koji ih obrađuju samo za nas:'],
       bullets: [
-        'Vercel Inc. (hosting stranice i tehnički zapisi)',
+        'Vercel Inc. (hosting stranice, tehnički zapisi i statistika posjeta bez kolačića)',
         'Web3Forms (dostava poruke iz obrasca na naš e-mail)',
         'Google (naš e-mail sandučić u koji poruke stižu)',
-        'Umami (statistika posjeta bez kolačića, na našem vlastitom poslužitelju)',
-        '[XPMETRIC: ukloniti ako se više ne koristi]',
       ],
     },
     {
@@ -115,7 +109,7 @@ export const terms: LegalDoc = {
   sections: [
     {
       title: 'Pružatelj usluge',
-      paragraphs: [`Uslugu pruža ${companyLine}, e-mail: ${company.email}.`],
+      paragraphs: [`Uslugu pruža ${companyLine}. E-mail: ${company.email}.`],
     },
     {
       title: 'Što je usluga',
@@ -127,9 +121,18 @@ export const terms: LegalDoc = {
       title: 'Cijena i plaćanje',
       bullets: [
         `Cijena je ${pricing.offer.price} ${pricing.offer.unit}, ${pricing.offer.forAll}, bez obzira na broj apartmana.`,
+        'Nismo u sustavu PDV-a, pa PDV nije obračunat (čl. 90. Zakona o PDV-u). Za svaku uplatu dobivate račun. [PROVJERITI TOČAN NAVOD NA RAČUNU S KNJIGOVOĐOM]',
+        '[NAČIN PLAĆANJA: npr. uplata na IBAN po računu ili kartično]',
         'Uz uslugu dobivate jedan besplatan magnet za hladnjak s QR kodom po apartmanu. QR kod možete i sami ispisati.',
-        '[NAČIN PLAĆANJA, IZDAVANJE RAČUNA, PDV]',
-        '[OBNOVA PRETPLATE I OTKAZ: npr. pretplata traje godinu dana i ne obnavlja se automatski]',
+      ],
+    },
+    {
+      title: 'Trajanje i obnova',
+      bullets: [
+        'Usluga traje godinu dana od dana kad Vaš vodič postane dostupan.',
+        'Usluga se ne obnavlja automatski i ništa ne trebate otkazivati. Prije isteka poslat ćemo Vam podsjetnik e-mailom. Ako želite nastaviti, jednostavno je kupite ponovno za iduću godinu.',
+        'Ako je ne kupite ponovno, vodič se nakon isteka isključuje.',
+        '[POVRAT NOVCA: npr. ako nismo izradili Vaš vodič u roku od 14 dana od uplate, vraćamo cijeli iznos. Nakon što vodič postane dostupan, uplata se ne vraća.]',
       ],
     },
     {

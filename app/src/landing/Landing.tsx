@@ -480,10 +480,6 @@ function Pricing() {
           </div>
         </Reveal>
 
-        <p className="mx-auto mt-6 flex max-w-md items-start justify-center gap-2 text-center font-hanken text-sm leading-relaxed text-ink/55">
-          <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-clay-500" />
-          {t(pricing.note)}
-        </p>
       </Container>
     </section>
   )

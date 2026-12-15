@@ -313,10 +313,6 @@ export const pricing = {
     ] as LText[],
   },
   cta: { en: 'Get in touch', hr: 'Javite se' } as LText,
-  note: {
-    en: 'Price per property, per year. For agencies managing several properties, pricing is by arrangement.',
-    hr: 'Cijena je po objektu, godišnje. Za agencije s više objekata cijena je po dogovoru.',
-  } as LText,
 }
 
 /* ---------- 6. Review reminder (ethical wording) ---------- */

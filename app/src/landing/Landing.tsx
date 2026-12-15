@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Icon, type IconName } from '../components/Icon'
+import { Icon } from '../components/Icon'
 import { track } from '../lib/analytics'
 import { PhonePreview } from './DemoGuide'
 import { InquiryForm } from './InquiryForm'
@@ -13,8 +13,8 @@ import {
   pricing,
   reviewFeature,
   contact,
-  socials,
   footer,
+  company,
   inquiryConfig,
 } from './content'
 import { LandingLanguageProvider, useLandingLang, type LandingLang } from './i18n'
@@ -443,7 +443,7 @@ function Pricing() {
   return (
     <section ref={ref} id="cijene" className="scroll-mt-24 border-y border-ink/10 bg-shell-100 py-20 sm:py-28">
       <Container>
-        <Reveal className="max-w-2xl">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow>{t(pricing.eyebrow)}</Eyebrow>
           <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]">
             {t(pricing.title)}
@@ -451,39 +451,39 @@ function Pricing() {
           <p className="mt-4 font-hanken text-lg leading-relaxed text-ink/70">{t(pricing.intro)}</p>
         </Reveal>
 
-        <Reveal className="mt-12 max-w-md">
-          <div className="relative flex flex-col overflow-hidden rounded-2xl border border-ink bg-ink p-7 text-shell shadow-[0_28px_48px_-24px_rgba(12,74,110,0.7)]">
-            <div className="mb-5 flex items-start justify-between gap-2">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/12 text-white">
-                <Icon name="home" className="h-6 w-6" />
+        <Reveal className="mx-auto mt-12 max-w-md">
+          <div className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-ink bg-ink px-8 pb-8 pt-10 text-center text-shell shadow-[0_28px_48px_-24px_rgba(12,74,110,0.7)]">
+            <span className="grid h-20 w-20 place-items-center rounded-[1.4rem] bg-gradient-to-br from-sea-400 to-sea-700 text-white shadow-[0_16px_32px_-12px_rgba(14,165,233,0.6)] ring-1 ring-white/20">
+              <Icon name="qr" className="h-10 w-10" />
+            </span>
+            <p className="mt-6 font-hanken text-base font-semibold text-shell/85">{t(pricing.offer.name)}</p>
+            <p className="mt-2 flex items-baseline justify-center gap-2">
+              <span className="font-fraunces text-7xl font-medium leading-none tracking-tight text-shell sm:text-8xl">
+                {pricing.offer.price}
               </span>
-              <span className="rounded-full bg-clay-500 px-2.5 py-1 font-hanken text-[10px] font-bold uppercase tracking-wider text-white">
-                {t(pricing.offer.flatNote)}
-              </span>
-            </div>
-            <p className="font-hanken text-sm font-semibold leading-snug text-shell/80">{t(pricing.offer.name)}</p>
-            <p className="mt-3 flex items-baseline gap-1.5">
-              <span className="font-fraunces text-4xl font-medium text-shell">{pricing.offer.price}</span>
-              <span className="font-hanken text-xs font-medium text-shell/55">{t(pricing.offer.unit)}</span>
+              <span className="font-hanken text-base font-medium text-shell/60">{t(pricing.offer.unit)}</span>
             </p>
-            <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+            <span className="mt-5 rounded-full bg-clay-500 px-3.5 py-1.5 font-hanken text-[11px] font-bold uppercase tracking-wider text-white">
+              {t(pricing.offer.flatNote)}
+            </span>
+            <ul className="mt-7 w-full space-y-3 border-t border-white/10 pt-6 text-left">
               {pricing.offer.included.map((item) => (
-                <li key={item.en} className="flex items-start gap-2.5 font-hanken text-sm text-shell/85">
-                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-clay-400" />
+                <li key={item.en} className="flex items-start gap-3 font-hanken text-[15px] text-shell/85">
+                  <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-clay-400" />
                   {t(item)}
                 </li>
               ))}
             </ul>
             <a
               href="#kontakt"
-              className="mt-7 inline-flex items-center justify-center rounded-xl bg-shell px-6 py-3 font-hanken text-[15px] font-semibold text-ink transition-all hover:bg-white active:scale-[0.99]"
+              className="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-shell px-6 py-3.5 font-hanken text-[15px] font-semibold text-ink transition-all hover:bg-white active:scale-[0.99]"
             >
               {t(pricing.cta)}
             </a>
           </div>
         </Reveal>
 
-        <p className="mt-6 flex items-start gap-2 font-hanken text-sm leading-relaxed text-ink/55">
+        <p className="mx-auto mt-6 flex max-w-md items-start justify-center gap-2 text-center font-hanken text-sm leading-relaxed text-ink/55">
           <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-clay-500" />
           {t(pricing.note)}
         </p>
@@ -517,77 +517,20 @@ function ReviewBand() {
 
 /* ---------- Contact ---------- */
 
-function ContactMethod({
-  icon,
-  label,
-  value,
-  href,
-}: {
-  icon: IconName
-  label: string
-  value: string
-  href: string
-}) {
-  const external = href.startsWith('http')
-  return (
-    <a
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      onClick={() => track('contact_clicked', { label })}
-      className="group flex items-center gap-4 py-3.5"
-    >
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-shell/[0.07] text-clay-400 transition-colors group-hover:bg-clay-500 group-hover:text-white">
-        <Icon name={icon} className="h-[18px] w-[18px]" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-hanken text-[11px] font-semibold uppercase tracking-[0.12em] text-shell/45">
-          {label}
-        </span>
-        <span className="block truncate font-hanken text-[15px] font-medium text-shell transition-colors group-hover:text-clay-300">
-          {value}
-        </span>
-      </span>
-      <Icon
-        name="chevronRight"
-        className="h-4 w-4 shrink-0 text-shell/25 transition-all group-hover:translate-x-0.5 group-hover:text-shell/50"
-      />
-    </a>
-  )
-}
-
 function Contact() {
   const { t } = useLandingLang()
   return (
     <section id="kontakt" className="scroll-mt-24 bg-ink py-20 sm:py-28">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* left: invitation + direct methods */}
-          <Reveal>
-            <Eyebrow light>{t(contact.eyebrow)}</Eyebrow>
-            <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-shell sm:text-[2.7rem]">
-              {t(contact.title)}
-            </h2>
-
-            <div className="mt-8 divide-y divide-shell/10 border-y border-shell/10">
-              {contact.methods.map((m) => (
-                <ContactMethod key={m.label.en} icon={m.icon} label={t(m.label)} value={m.value} href={m.href} />
-              ))}
-              {socials.map((s) => (
-                <ContactMethod key={s.label} icon={s.icon} label={s.label} value={s.value} href={s.href} />
-              ))}
-            </div>
-
-            <div className="mt-8 flex items-center gap-4">
-              <p className="font-fraunces text-lg italic text-shell/75">— {contact.signature}</p>
-              <span className="h-px flex-1 bg-shell/10" />
-            </div>
-          </Reveal>
-
-          {/* right: tiny form */}
-          <Reveal delay={120} className="rounded-[1.75rem] bg-shell p-7 shadow-soft sm:p-9">
-            <InquiryForm />
-          </Reveal>
-        </div>
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <Eyebrow light>{t(contact.eyebrow)}</Eyebrow>
+          <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-shell sm:text-[2.7rem]">
+            {t(contact.title)}
+          </h2>
+        </Reveal>
+        <Reveal delay={120} className="mx-auto mt-10 max-w-xl rounded-[1.75rem] bg-shell p-7 shadow-soft sm:p-9">
+          <InquiryForm />
+        </Reveal>
       </Container>
     </section>
   )
@@ -598,10 +541,6 @@ function Contact() {
 function Footer() {
   const { t } = useLandingLang()
   const year = new Date().getFullYear()
-  const contactIcons = [
-    ...contact.methods.map((m) => ({ icon: m.icon, label: t(m.label), value: m.value, href: m.href })),
-    ...socials.map((s) => ({ icon: s.icon, label: s.label, value: s.value, href: s.href })),
-  ]
   return (
     <footer className="border-t border-shell/10 bg-ink pb-10 pt-12">
       <Container>
@@ -617,29 +556,12 @@ function Footer() {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2.5">
-            {contactIcons.map((c) => {
-              const external = c.href.startsWith('http')
-              return (
-                <a
-                  key={c.label}
-                  href={c.href}
-                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  aria-label={`${c.label}: ${c.value}`}
-                  className="grid h-9 w-9 place-items-center rounded-full bg-shell/[0.06] text-shell/60 transition-all hover:bg-clay-500 hover:text-white"
-                >
-                  <Icon name={c.icon} className="h-4 w-4" />
-                </a>
-              )
-            })}
-          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-shell/10 pt-6 font-hanken text-xs text-shell/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {brand.name}. {t(footer.copyright)}</p>
-          <a href={footer.webHref} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-shell/70">
-            {t(footer.madeBy)} {footer.web}
-          </a>
+        <div className="mt-10 border-t border-shell/10 pt-6 font-hanken text-xs text-shell/40">
+          <p>
+            © {year} {company.name}. {t(footer.copyright)}
+          </p>
         </div>
       </Container>
     </footer>

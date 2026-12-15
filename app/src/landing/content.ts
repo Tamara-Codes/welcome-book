@@ -61,7 +61,7 @@ export const nav: { label: LText; href: string }[] = [
 export const hero = {
   eyebrow: { en: 'Digital guest guide', hr: 'Digitalni vodič za goste' } as LText,
   /** The headline is split so one word can be set in italic serif. */
-  titleLead: { en: 'Everything your guests need,', hr: 'Sve što vaši gosti trebaju,' } as LText,
+  titleLead: { en: 'Everything your guests need,', hr: 'Sve što Vaši gosti trebaju,' } as LText,
   titleEmphasis: { en: 'in one place.', hr: 'na jednom mjestu.' } as LText,
   subtitle: {
     en: 'An elegant digital guide guests open via a link before arrival or by scanning a QR code in the apartment — Wi-Fi, house rules, beaches, restaurants and local tips, plus a gentle nudge to leave a review. No app, no sign-up.',
@@ -140,7 +140,7 @@ export const howItWorks = {
       title: { en: 'The guide is built', hr: 'Izrada vodiča' } as LText,
       body: {
         en: 'Based on your picks, I put together a tidy, clear guide and prepare a QR code for the apartment — a fridge magnet, ready for your guests.',
-        hr: 'Na temelju vašeg odabira slažem uredan, pregledan vodič te pripremam QR kod za apartman — magnet za hladnjak, spreman za vaše goste.',
+        hr: 'Na temelju Vašeg odabira slažem uredan, pregledan vodič te pripremam QR kod za apartman — magnet za hladnjak, spreman za Vaše goste.',
       } as LText,
     },
     {
@@ -161,10 +161,10 @@ export const howItWorks = {
 
 export const demoGuide = {
   eyebrow: { en: 'Sample guide', hr: 'Primjer vodiča' } as LText,
-  sectionTitle: { en: "This is how your guests see the guide", hr: 'Ovako vaši gosti vide vodič' } as LText,
+  sectionTitle: { en: "This is how your guests see the guide", hr: 'Ovako Vaši gosti vide vodič' } as LText,
   sectionIntro: {
     en: 'This is a sample guide for "Apartmani Mila" in Njivice on Krk. Yours is built from your details and recommendations — this is just an illustration.',
-    hr: 'Ovo je primjer vodiča za „Apartmani Mila“ u Njivicama na Krku. Vaš radim s vašim podacima i preporukama — ovo je samo prikaz.',
+    hr: 'Ovo je primjer vodiča za „Apartmani Mila“ u Njivicama na Krku. Vaš radim s Vašim podacima i preporukama — ovo je samo prikaz.',
   } as LText,
   /** Short bullets shown beside the phone preview. */
   highlights: [
@@ -187,7 +187,7 @@ export const demoGuide = {
       title: { en: 'Welcome', hr: 'Dobrodošli' } as LText,
       body: {
         en: "Welcome to Apartmani Mila! We're delighted to have you. All the important information for a pleasant stay is in this guide — feel free to open it whenever you need it.",
-        hr: 'Dobro došli u Apartmani Mila! Drago nam je što ste tu. Sve važne informacije za ugodan boravak nalaze se u ovom vodiču — slobodno ga otvorite kad god vam zatreba.',
+        hr: 'Dobro došli u Apartmani Mila! Drago nam je što ste tu. Sve važne informacije za ugodan boravak nalaze se u ovom vodiču — slobodno ga otvorite kad god Vam zatreba.',
       } as LText,
     },
     {
@@ -203,7 +203,7 @@ export const demoGuide = {
       title: { en: 'Check-in / Check-out', hr: 'Check‑in / Check‑out' } as LText,
       body: {
         en: 'Arrival from 3:00 PM, departure by 10:00 AM. Keys are collected on the ground floor — let us know your approximate arrival time so we can welcome you.',
-        hr: 'Dolazak od 15:00, odlazak do 10:00. Ključeve preuzimate u prizemlju — javite okvirno vrijeme dolaska da vas dočekamo.',
+        hr: 'Dolazak od 15:00, odlazak do 10:00. Ključeve preuzimate u prizemlju — javite okvirno vrijeme dolaska da Vas dočekamo.',
       } as LText,
     },
     {
@@ -267,7 +267,7 @@ export const demoGuide = {
       title: { en: 'A review after your stay', hr: 'Recenzija nakon boravka' } as LText,
       body: {
         en: "If you enjoyed staying with us, we'd be grateful for a few words. Here you'd find a link to Booking, Airbnb or Google — whichever suits you.",
-        hr: 'Ako vam je kod nas bilo lijepo, bit ćemo zahvalni na nekoliko riječi. Ovdje stoji link na Booking, Airbnb ili Google — kako vama odgovara.',
+        hr: 'Ako Vam je kod nas bilo lijepo, bit ćemo zahvalni na nekoliko riječi. Ovdje stoji link na Booking, Airbnb ili Google — kako Vama odgovara.',
       } as LText,
     },
   ],
@@ -282,7 +282,7 @@ export const demoCta = {
   title: { en: 'See a finished guide, live.', hr: 'Pogledajte gotov vodič uživo.' } as LText,
   body: {
     en: 'Open the sample guide for "Apartmani Mila" on Krk and see exactly what your guests would see.',
-    hr: 'Otvorite primjer vodiča za „Apartmani Mila“ na Krku i pogledajte točno ono što bi vidjeli vaši gosti.',
+    hr: 'Otvorite primjer vodiča za „Apartmani Mila“ na Krku i pogledajte točno ono što bi vidjeli Vaši gosti.',
   } as LText,
   button: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
 }
@@ -297,7 +297,7 @@ export const pricing = {
   title: { en: 'One price, no hidden costs.', hr: 'Jedna cijena, bez skrivenih troškova.' } as LText,
   intro: {
     en: 'A flat yearly price for your guide, whether you rent out one apartment or ten.',
-    hr: 'Jedna godišnja cijena za vaš vodič, bez obzira imate li jedan apartman ili deset.',
+    hr: 'Jedna godišnja cijena za Vaš vodič, bez obzira imate li jedan apartman ili deset.',
   } as LText,
   offer: {
     name: { en: 'Digital guest guide', hr: 'Digitalni vodič za goste' } as LText,
@@ -305,8 +305,8 @@ export const pricing = {
     unit: { en: '/ year', hr: '/ godišnje' } as LText,
     flatNote: { en: 'Same price for any number of apartments', hr: 'Ista cijena za bilo koji broj apartmana' } as LText,
     included: [
-      { en: 'All your apartments in one guide', hr: 'Svi vaši apartmani u jednom vodiču' },
-      { en: 'Multiple languages for your guests', hr: 'Više jezika za vaše goste' },
+      { en: 'All your apartments in one guide', hr: 'Svi Vaši apartmani u jednom vodiču' },
+      { en: 'Multiple languages for your guests', hr: 'Više jezika za Vaše goste' },
       { en: 'QR code for the apartment', hr: 'QR kod za apartman' },
       { en: 'Gentle review reminder', hr: 'Nježan podsjetnik za recenziju' },
     ] as LText[],
@@ -332,21 +332,8 @@ export const reviewFeature = {
 
 export const contact = {
   eyebrow: { en: 'Contact', hr: 'Kontakt' } as LText,
-  title: { en: "Let's talk about your guide.", hr: 'Razgovarajmo o vašem vodiču.' } as LText,
-  /** Direct-contact methods. Each renders as a tappable card. */
-  methods: [
-    { icon: 'mail' as IconName, label: { en: 'Email', hr: 'E-mail' } as LText, value: 'codewithtamara@gmail.com', href: 'mailto:codewithtamara@gmail.com' },
-    { icon: 'globe' as IconName, label: { en: 'Website', hr: 'Web' } as LText, value: 'tamara.rocks', href: 'https://tamara.rocks' },
-  ],
-  signature: 'Tamara',
+  title: { en: "Let's talk about your guide.", hr: 'Razgovarajmo o Vašem vodiču.' } as LText,
 }
-
-/** Social profiles — shown as contact rows in the contact section + footer.
- *  `value` is the handle shown under the label, mirroring contact.methods. */
-export const socials: { icon: IconName; label: string; value: string; href: string }[] = [
-  { icon: 'linkedin', label: 'LinkedIn', value: 'tamaracodes', href: 'https://www.linkedin.com/in/tamaracodes' },
-  { icon: 'twitter', label: 'X', value: '@codewithtamara', href: 'https://x.com/codewithtamara' },
-]
 
 /* ---------- 8. Tiny inquiry form ---------- */
 
@@ -354,20 +341,20 @@ export const formCopy = {
   title: { en: 'Send a short message', hr: 'Pošaljite kratku poruku' } as LText,
   description: {
     en: "Just your name, email and a few words about your property is enough. I'll get back to you within 24h.",
-    hr: 'Dovoljno je ime, e-mail i par riječi o vašem objektu. Javit ću vam se kroz 24h.',
+    hr: 'Dovoljno je ime, e-mail i par riječi o Vašem objektu. Javit ću Vam se kroz 24h.',
   } as LText,
   submit: { en: 'Send message', hr: 'Pošalji poruku' } as LText,
   submitting: { en: 'Sending…', hr: 'Šaljem…' } as LText,
-  success: { en: "Thank you! Your message has been sent. I'll get back to you within 24h.", hr: 'Hvala! Poruka je poslana. Javit ću vam se kroz 24h.' } as LText,
+  success: { en: "Thank you! Your message has been sent. I'll get back to you within 24h.", hr: 'Hvala! Poruka je poslana. Javit ću Vam se kroz 24h.' } as LText,
   successMailto: {
     en: "Your email app will open with a pre-filled message — just send it and I'll get back to you within 24h.",
-    hr: 'Otvorit će se vaša aplikacija za e-mail s pripremljenom porukom — samo je pošaljite i javit ću vam se kroz 24h.',
+    hr: 'Otvorit će se Vaša aplikacija za e-mail s pripremljenom porukom — samo je pošaljite i javit ću Vam se kroz 24h.',
   } as LText,
-  error: { en: 'Something went wrong. Please try again or email me directly.', hr: 'Nešto je pošlo po zlu. Pokušajte ponovno ili pišite izravno na e-mail.' } as LText,
+  error: { en: 'Something went wrong. Please try again in a moment.', hr: 'Nešto je pošlo po zlu. Pokušajte ponovno za trenutak.' } as LText,
   requiredHint: { en: 'Fields marked with * are required.', hr: 'Polja označena s * su obavezna.' } as LText,
   namePlaceholder: { en: 'Your name', hr: 'Vaše ime' } as LText,
   emailPlaceholder: { en: 'you@email.com', hr: 'vas@email.com' } as LText,
-  messagePlaceholder: { en: 'A few words about your property and location…', hr: 'Par riječi o vašem objektu i lokaciji…' } as LText,
+  messagePlaceholder: { en: 'A few words about your property and location…', hr: 'Par riječi o Vašem objektu i lokaciji…' } as LText,
 }
 
 export const formLabels = {
@@ -414,14 +401,12 @@ export function buildEmailBody(data: InquiryData, lang: 'en' | 'hr'): string {
 
 /* ---------- 9. Footer ---------- */
 
+/** The company that owns the product. Shown in the footer copyright line. */
+export const company = { name: 'Nos Astra' }
+
 export const footer = {
-  name: brand.name,
   tagline: { en: 'Digital guides for private accommodation.', hr: 'Digitalni vodiči za privatni smještaj.' } as LText,
-  email: 'codewithtamara@gmail.com',
-  web: 'tamara.rocks',
-  webHref: 'https://tamara.rocks',
   copyright: { en: 'All rights reserved.', hr: 'Sva prava pridržana.' } as LText,
-  madeBy: { en: 'Made by Tamara ·', hr: 'Izrađuje Tamara ·' } as LText,
 }
 
 /* ---------- Phone preview (mirrors the real guest app's home screen) ---------- */
@@ -430,7 +415,6 @@ export const phonePreview = {
   tiles: [
     { icon: 'wifi' as IconName, label: { en: 'Wi-Fi', hr: 'Wi-Fi' } as LText },
     { icon: 'rules' as IconName, label: { en: 'House rules', hr: 'Kućni red' } as LText },
-    { icon: 'bed' as IconName, label: { en: 'Apartments', hr: 'Apartmani' } as LText },
     { icon: 'beach' as IconName, label: { en: 'Beaches', hr: 'Plaže' } as LText },
     { icon: 'restaurant' as IconName, label: { en: 'Restaurants', hr: 'Restorani' } as LText },
     { icon: 'shop' as IconName, label: { en: 'Shops', hr: 'Trgovine' } as LText },
@@ -438,7 +422,6 @@ export const phonePreview = {
   nav: [
     { icon: 'home' as IconName, label: { en: 'Home', hr: 'Početna' } as LText, active: true },
     { icon: 'info' as IconName, label: { en: 'Info', hr: 'Info' } as LText },
-    { icon: 'bed' as IconName, label: { en: 'Apartments', hr: 'Apartmani' } as LText },
     { icon: 'compass' as IconName, label: { en: 'Explore', hr: 'Otkrij' } as LText },
     { icon: 'phone' as IconName, label: { en: 'Contact', hr: 'Kontakt' } as LText },
   ] as { icon: IconName; label: LText; active?: boolean }[],
@@ -446,6 +429,6 @@ export const phonePreview = {
   welcomeBold: { en: 'Welcome! ', hr: 'Dobrodošli! ' } as LText,
   welcomeBody: {
     en: 'We are glad you are here. Everything you need for a relaxed stay in Njivice is right here — just tap the button below.',
-    hr: 'Drago nam je što ste tu. Sve što vam treba za opušten boravak u Njivicama nalazi se ovdje — samo dotaknite gumb ispod.',
+    hr: 'Drago nam je što ste tu. Sve što Vam treba za opušten boravak u Njivicama nalazi se ovdje — samo dotaknite gumb ispod.',
   } as LText,
 }

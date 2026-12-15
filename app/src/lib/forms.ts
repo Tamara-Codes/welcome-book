@@ -14,7 +14,7 @@
  *  live there and only allow submitting to your inbox.
  * ========================================================================== */
 
-const WEB3FORMS_ACCESS_KEY = '9e0122d0-526c-4631-bb70-b3cfe8d96fc0'
+const WEB3FORMS_ACCESS_KEY = '56e2304a-f5cb-4b68-8e5b-358c5eb3ef7d'
 const FALLBACK_EMAIL = 'codewithtamara@gmail.com'
 
 export const formDelivery = {

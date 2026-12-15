@@ -112,6 +112,7 @@
     transform: none;
   }
 
+
   /* Slow drift for the hero photo — adds quiet life without distraction */
   .lp-kenburns {
     animation: lp-kenburns 24s ease-in-out infinite alternate;

@@ -16,6 +16,7 @@ import {
   contact,
   footer,
   company,
+  legalLinks,
   inquiryConfig,
 } from './content'
 
@@ -636,9 +637,21 @@ function Footer() {
         </div>
 
         <div className="mt-10 border-t border-shell/10 pt-6 font-hanken text-xs text-shell/40">
-          <p>
-            © {year} {company.name}. {footer.copyright}
-          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {year} {company.name}
+              {company.legalForm ? ` ${company.legalForm}` : ''}
+              {company.address ? `, ${company.address}` : ''}
+              {company.oib ? `, OIB ${company.oib}` : ''}. {footer.copyright}
+            </p>
+            <nav className="flex gap-5">
+              {legalLinks.map((l) => (
+                <a key={l.href} href={l.href} className="transition-colors hover:text-shell">
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          </div>
         </div>
       </Container>
     </footer>

@@ -335,8 +335,22 @@ export function buildEmailBody(data: InquiryData): string {
 
 /* ---------- 9. Footer ---------- */
 
-/** The company that owns the product. Shown in the footer copyright line. */
-export const company = { name: 'Nos Astra' }
+/** The company that owns the product. Shown in the footer and on the legal pages. */
+export const company = {
+  name: 'Nos Astra',
+  /** 👉 Fill in before launch (shown in the footer and on the legal pages). Empty = hidden. */
+  legalForm: '', // e.g. 'obrt' or 'd.o.o.'
+  address: '', // e.g. 'Ulica 1, 51000 Rijeka'
+  oib: '',
+  /** Public contact for privacy and legal questions. */
+  email: 'welcomebook@nosastra.co',
+}
+
+/** Links in the footer's bottom row. Pages live in src/legal. */
+export const legalLinks = [
+  { label: 'Politika privatnosti', href: '/privatnost' },
+  { label: 'Uvjeti korištenja', href: '/uvjeti' },
+]
 
 export const footer = {
   tagline: 'Digitalni vodiči za privatni smještaj.',
@@ -364,5 +378,5 @@ export const phonePreview = {
   ] as { icon: IconName; label: string; active?: boolean }[],
   quickAccess: 'Brzi pristup',
   welcomeBold: 'Dobrodošli! ',
-  welcomeBody: 'Drago nam je što ste tu. Sve što Vam treba za opušten boravak u Njivicama nalazi se ovdje, samo dotaknite gumb ispod.',
+  welcomeBody: 'Drago nam je što ste tu. Sve što Vam treba za opušten boravak u Njivicama nalazi se ovdje.',
 }

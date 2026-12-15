@@ -116,8 +116,8 @@ export const value = {
       icon: 'qr' as IconName,
       text: { en: 'Free QR code magnets', hr: 'Besplatni magneti s QR kodom' } as LText,
       desc: {
-        en: 'One fridge magnet per apartment, delivered free to a BOX NOW parcel locker. You can also print the QR code yourself.',
-        hr: 'Jedan magnet za hladnjak po apartmanu, besplatno u BOX NOW paketomat. QR kod možete i sami ispisati.',
+        en: 'One fridge magnet per apartment, free. You can also print the QR code yourself.',
+        hr: 'Jedan magnet za hladnjak po apartmanu, besplatno. QR kod možete i sami ispisati.',
       } as LText,
     },
   ] as { icon: IconName; text: LText; desc: LText; chips?: string[] }[],

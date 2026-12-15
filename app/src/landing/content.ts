@@ -68,7 +68,7 @@ export const hero = {
     en: 'A digital guide for your apartments. Guests scan a QR code and instantly see Wi-Fi, house rules, beaches, restaurants, shops and useful contacts, in their own language. No app, no sign-up.',
     hr: 'Digitalni vodič za Vaše apartmane. Gosti skeniraju QR kod i odmah vide Wi-Fi, kućni red, plaže, restorane, trgovine i korisne kontakte, na svom jeziku. Bez aplikacije, bez prijave.',
   } as LText,
-  primaryCta: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
+  primaryCta: { en: 'Try the demo', hr: 'Isprobajte demo' } as LText,
   secondaryCta: { en: 'Contact us', hr: 'Javite nam se' } as LText,
   /** `{price}` is filled in from `pricing.offer.price`, so the price lives in one place. */
   trust: {
@@ -307,7 +307,7 @@ export const demoCta = {
     en: 'Open the sample guide for "Apartmani Mila" on Krk and see exactly what your guests would see.',
     hr: 'Otvorite primjer vodiča za „Apartmani Mila“ na Krku i pogledajte točno ono što bi vidjeli Vaši gosti.',
   } as LText,
-  button: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
+  button: { en: 'Try the demo', hr: 'Isprobajte demo' } as LText,
 }
 
 /* ---------- 5. Pricing ----------

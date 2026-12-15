@@ -5,14 +5,15 @@ import { signOut, useIsTemporary } from './authClient'
 import { t } from './i18n'
 
 /** Page frame for the owner app: brand bar + centred column. */
-export function Shell({ children, signedIn = false, wide = false }: { children: ReactNode; signedIn?: boolean; wide?: boolean }) {
+export function Shell({ children, signedIn = false, wide = false }: { children?: ReactNode; signedIn?: boolean; wide?: boolean }) {
   const temporary = useIsTemporary()
   return (
-    <div className="min-h-screen bg-sand-50">
-      <header className="border-b border-sand-200 bg-white">
+    <div className="owner-app min-h-screen bg-shell font-hanken text-ink">
+      <header className="sticky top-0 z-30 border-b border-ink/10 bg-white/90 backdrop-blur-md">
         <div className={`mx-auto flex items-center justify-between px-4 py-3 ${wide ? 'max-w-5xl' : 'max-w-xl'}`}>
-          <button className="font-display text-lg font-bold text-sea-800" onClick={() => navigate('')}>
-            {PRODUCT_NAME}
+          <button className="flex min-w-0 items-center gap-2.5" onClick={() => navigate('')}>
+            <img src="/favicon.svg" alt="" className="h-8 w-8 shrink-0 rounded-xl" />
+            <span className="truncate font-fraunces text-lg font-medium tracking-tight text-ink">{PRODUCT_NAME}</span>
           </button>
           {signedIn && temporary && (
             <button className="btn-primary px-3 py-2" onClick={() => navigate(`save?back=${encodeURIComponent(window.location.pathname)}`)}>

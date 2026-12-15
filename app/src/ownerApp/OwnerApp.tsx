@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { signIn, useIsTemporary, useSession } from './authClient'
+import { startTemporary, useIsTemporary, useSession } from './authClient'
 import { AuthScreen, ResetPassword } from './AuthScreens'
 import { Dashboard } from './Dashboard'
 import { NewGuide } from './NewGuide'
@@ -7,7 +7,6 @@ import { Editor } from './Editor'
 import { Preview } from './Preview'
 import { useAppPath } from './nav'
 import { Shell } from './Shell'
-import { t } from './i18n'
 
 /* ============================================================================
  *  🧑‍💼  OWNER APP — /app/*
@@ -38,11 +37,14 @@ export default function OwnerApp() {
   useEffect(() => {
     if (!autoStart || started.current) return
     started.current = true
-    signIn.anonymous().then(({ error }) => error && setStartFailed(true)).catch(() => setStartFailed(true))
+    startTemporary().then((ok) => !ok && setStartFailed(true))
   }, [autoStart])
 
   if (path === 'reset-password') return <ResetPassword />
-  if (isPending || autoStart) return <Shell><p className="text-sm text-slate-500">{autoStart ? t('starting') : t('loading')}</p></Shell>
+  // No loading text: the new-guide form opens at once (the temporary account is
+  // created in the background); other pages show the empty frame for a moment.
+  if (path === 'new' && (autoStart || (isPending && !started.current))) return <NewGuide />
+  if (isPending) return <Shell />
   if (!session) return <AuthScreen initial={path === 'login' ? 'signin' : 'signup'} />
   if (path.startsWith('save')) return temporary ? <AuthScreen initial="signup" claim /> : <Dashboard />
 

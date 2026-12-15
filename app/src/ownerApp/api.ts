@@ -1,3 +1,4 @@
+import { authReady } from './authClient'
 import type { Property } from '../data/content'
 import type { Lang } from '../i18n/types'
 
@@ -32,6 +33,7 @@ export class ApiError extends Error {
 }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  await authReady()
   const res = await fetch(`/api/${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },

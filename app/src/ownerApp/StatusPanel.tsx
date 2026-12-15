@@ -76,7 +76,7 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
         )}
         {canExtend && (
           <div className="space-y-1">
-            <button className="btn-accent w-full" disabled={busy} onClick={pay}>{t('extendButton')}</button>
+            <button className="btn-ink w-full" disabled={busy} onClick={pay}>{t('extendButton')}</button>
             <p className="text-xs text-slate-500">{t('extendLead')}</p>
           </div>
         )}
@@ -92,7 +92,7 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
       <div className="card mt-4 space-y-3 p-5">
         <h2 className="font-display text-lg font-bold text-sea-800">{t('payTitle')}</h2>
         <p className="text-sm text-slate-600">{t('payLead')}</p>
-        <p className="rounded-lg bg-sand-100 p-3 text-sm text-slate-700">{t('tempBanner')}</p>
+        <p className="rounded-lg bg-shell-100 p-3 text-sm text-slate-700">{t('tempBanner')}</p>
         <button className="btn-primary w-full" onClick={() => navigate(`save?back=${encodeURIComponent(window.location.pathname)}`)}>
           {t('saveAccount')}
         </button>
@@ -104,7 +104,7 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
     <div className={`card mt-4 space-y-3 p-5 ${paused ? 'border-amber-200' : ''}`}>
       <h2 className="font-display text-lg font-bold text-sea-800">{paused ? t('pausedTitle') : t('payTitle')}</h2>
       <p className="text-sm text-slate-600">{paused ? t('pausedLead') : t('payLead')}</p>
-      <button className="btn-accent w-full" disabled={busy || dirty || row.paymentsEnabled === false} onClick={pay}>
+      <button className="btn-ink w-full" disabled={busy || dirty || row.paymentsEnabled === false} onClick={pay}>
         {paused ? t('renewButton') : t('payButton')}
       </button>
       {row.paymentsEnabled === false && <p className="text-xs text-slate-600">{t('paySoon')}</p>}

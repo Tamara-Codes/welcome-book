@@ -7,7 +7,7 @@ import { t } from './i18n'
 
 const statusLabel = { draft: 'statusDraft', live: 'statusLive', paused: 'statusPaused' } as const
 const statusStyle = {
-  draft: 'bg-sand-100 text-slate-600',
+  draft: 'bg-shell-100 text-slate-600',
   live: 'bg-emerald-50 text-emerald-700',
   paused: 'bg-amber-50 text-amber-700',
 } as const

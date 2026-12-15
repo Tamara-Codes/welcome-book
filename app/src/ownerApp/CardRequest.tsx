@@ -15,7 +15,7 @@ export function CardRequest({ row, onDone }: { row: OwnerPropertyDetail; onDone:
   if (row.cardStatus === 'sent') return <p className="text-sm text-emerald-700">✓ {t('cardSent')}</p>
 
   return (
-    <div className="space-y-3 rounded-xl bg-sand-50 p-4">
+    <div className="space-y-3 rounded-xl bg-shell-100 p-4">
       <h3 className="font-semibold text-slate-800">🧲 {t('cardTitle')}</h3>
       <p className="text-sm text-slate-600">{t('cardLead')}</p>
       <Field label={t('cardQuantity')}>

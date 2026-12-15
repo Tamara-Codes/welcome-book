@@ -15,6 +15,7 @@ import { navigate } from './nav'
 import { StatusPanel } from './StatusPanel'
 import { QrDownloads } from './QrDownloads'
 import { CardRequest } from './CardRequest'
+import { Select } from './Select'
 import { ErrorNote, Shell } from './Shell'
 import { t, type StringKey } from './i18n'
 
@@ -120,13 +121,13 @@ export function Editor({ id }: { id: string }) {
 
       <div className="mt-6 flex items-center gap-2 text-sm">
         <span className="text-slate-600">{t('writeIn')}:</span>
-        <select className="rounded-lg border border-sand-200 bg-white px-2 py-1" value={source} onChange={(e) => { setSource(e.target.value as Lang); setDirty(true) }}>
-          {LANGUAGES.map((l) => <option key={l} value={l}>{LANGUAGE_LABELS[l].label}</option>)}
-        </select>
+        <div className="w-44">
+          <Select small value={source} onChange={(v) => { setSource(v as Lang); setDirty(true) }} ariaLabel={t('writeIn')} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_LABELS[l].label }))} />
+        </div>
       </div>
       <p className="mt-1 text-xs text-slate-500">{t('translationsHelp')}</p>
 
-      <nav className="no-scrollbar mt-4 flex gap-1 overflow-x-auto border-b border-sand-200">
+      <nav className="no-scrollbar mt-4 flex gap-1 overflow-x-auto border-b border-slate-200">
         {TABS.map((x) => (
           <button
             key={x.key}
@@ -145,7 +146,7 @@ export function Editor({ id }: { id: string }) {
       </div>
 
       <div className="h-24" />
-      <div className="fixed inset-x-0 bottom-0 border-t border-sand-200 bg-white/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3">
           <span className={`text-sm ${notice?.kind === 'error' ? 'text-red-600' : notice?.kind === 'warn' ? 'text-amber-700' : 'text-slate-500'}`}>
             {saving ? t('saving') : notice ? notice.text : dirty ? t('unsaved') : ''}
@@ -196,7 +197,7 @@ function Info({ data, edit, source }: EditProps) {
 
       <h2 className="pt-2 font-display text-lg font-bold text-sea-800">{t('houseRules')}</h2>
       {info.houseRules.map((rule, i) => (
-        <div key={i} className="rounded-xl border border-sand-100 p-3">
+        <div key={i} className="rounded-xl border border-slate-200 p-3">
           <LocalizedField label={`${i + 1}.`} source={source} value={rule} onChange={(v) => edit((d) => { d.apartmentInfo.houseRules[i] = asLocalized(v) })} />
           <button type="button" className="mt-2 text-xs font-semibold text-red-600 hover:underline" onClick={() => edit((d) => { d.apartmentInfo.houseRules.splice(i, 1) })}>
             {t('remove')}
@@ -256,7 +257,7 @@ function Sections({ data, edit }: Omit<EditProps, 'source'>) {
         const on = key === 'contacts' || !hidden.has(key)
         const kept = cards.filter((c) => !excluded.has(c.id)).length
         return (
-          <details key={key} className="rounded-xl border border-sand-100 p-3">
+          <details key={key} className="rounded-xl border border-slate-200 p-3">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
               <span className="font-semibold text-slate-800">
                 {t(SECTION_LABEL[key])}

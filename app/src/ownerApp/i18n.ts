@@ -77,6 +77,7 @@ const strings = {
     hr: 'Samo mala slova, brojke i crtice (3–40 znakova).',
     en: 'Lowercase letters, numbers and dashes only (3–40 characters).',
   },
+  slugChecking: { hr: 'Provjeravam…', en: 'Checking…' },
   slugOk: { hr: 'Adresa je slobodna.', en: 'Address is available.' },
   create: { hr: 'Napravi vodič', en: 'Create guide' },
   loading: { hr: 'Učitavanje…', en: 'Loading…' },

@@ -45,7 +45,7 @@ export function LocalizedField({
         {open ? '▾' : '▸'} {t('otherLangs')}
       </button>
       {open && (
-        <div className="mt-2 space-y-2 rounded-xl bg-sand-50 p-3">
+        <div className="mt-2 space-y-2 rounded-xl bg-shell-100 p-3">
           <p className="text-xs text-slate-500">{t('otherLangsHelp')}</p>
           {others.map((lang) => (
             <label key={lang} className="flex items-start gap-2">

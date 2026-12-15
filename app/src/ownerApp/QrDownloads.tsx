@@ -25,7 +25,7 @@ export function QrDownloads({ slug, name, compact = false }: { slug: string; nam
   const btn = compact ? 'rounded-lg bg-sea-50 px-2 py-1 text-xs font-semibold text-sea-700 hover:bg-sea-100' : 'btn-soft'
   return (
     <div className={compact ? 'flex flex-wrap gap-1' : 'space-y-3'}>
-      {!compact && preview && <img src={preview} alt="QR" className="h-32 w-32 rounded-lg border border-sand-100" />}
+      {!compact && preview && <img src={preview} alt="QR" className="h-32 w-32 rounded-lg border border-slate-200" />}
       {!compact && <p className="text-sm text-slate-600">{t('qrLead')}</p>}
       <div className="flex flex-wrap gap-2">
         <button className={btn} disabled={busy} onClick={() => run('a4x4')}>{t('qrPdfA4')}</button>

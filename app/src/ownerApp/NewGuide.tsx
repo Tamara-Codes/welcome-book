@@ -5,6 +5,20 @@ import { api, ApiError } from './api'
 import { navigate } from './nav'
 import { ErrorNote, Field, Shell } from './Shell'
 import { t } from './i18n'
+import { Select } from './Select'
+
+/** Same rules as api/_lib/slugs.ts slugify, so the address updates on every keystroke. */
+function slugify(input: string): string {
+  return input
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40)
+    .replace(/-+$/g, '')
+}
 
 /** Towns the owner can pick: one per bundled island file. */
 const TOWNS = Object.entries(islands).map(([id, island]) => ({ id, name: island.name }))
@@ -15,32 +29,35 @@ export function NewGuide() {
   const [island, setIsland] = useState('')
   const [slug, setSlug] = useState('')
   const [slugEdited, setSlugEdited] = useState(false)
-  const [slugState, setSlugState] = useState<'ok' | 'taken' | 'invalid' | null>(null)
+  const [slugState, setSlugState] = useState<'ok' | 'taken' | 'invalid' | 'checking' | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const timer = useRef<number>()
 
-  // Suggest an address from the name until the owner edits it; check availability as they type.
+  // The address follows the name on every keystroke until the owner edits it.
+  const effectiveSlug = slugEdited ? slug : slugify(name)
+  // Availability: checked shortly after typing stops.
   useEffect(() => {
     window.clearTimeout(timer.current)
-    if (!name && !slug) return setSlugState(null)
+    if (!effectiveSlug) return setSlugState(null)
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(effectiveSlug) || effectiveSlug.length < 3) return setSlugState('invalid')
+    setSlugState('checking')
     timer.current = window.setTimeout(async () => {
       try {
-        const r = slugEdited ? await api.checkSlug({ slug }) : await api.checkSlug({ name })
-        if (!slugEdited) setSlug(r.slug)
+        const r = await api.checkSlug({ slug: effectiveSlug })
         setSlugState(r.ok ? 'ok' : (r.reason ?? 'invalid'))
       } catch {
         setSlugState(null)
       }
-    }, 350)
-  }, [name, slug, slugEdited])
+    }, 200)
+  }, [effectiveSlug])
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
     setError(null)
     try {
-      const { id } = await api.createProperty({ name, island, slug })
+      const { id } = await api.createProperty({ name, island, slug: effectiveSlug })
       navigate(`guide/${id}`)
     } catch (err) {
       if (err instanceof ApiError && err.code.startsWith('slug_')) setSlugState(err.code === 'slug_taken' ? 'taken' : 'invalid')
@@ -54,7 +71,8 @@ export function NewGuide() {
   const slugHelp =
     slugState === 'taken' ? <span className="text-red-600">{t('slugTaken')}</span>
     : slugState === 'invalid' ? <span className="text-red-600">{t('slugInvalid')}</span>
-    : slugState === 'ok' ? <span className="text-emerald-700">{t('slugOk')}</span>
+    : slugState === 'ok' ? <span className="text-emerald-700">✓ {t('slugOk')}</span>
+    : slugState === 'checking' ? <span className="text-slate-400">{t('slugChecking')}</span>
     : null
 
   return (
@@ -66,24 +84,26 @@ export function NewGuide() {
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('propNamePh')} required minLength={2} maxLength={80} />
           </Field>
           <Field label={t('town')} help={t('townHelp')}>
-            <select className="input" value={island} onChange={(e) => setIsland(e.target.value)} required>
-              <option value="" disabled>{t('townPick')}</option>
-              {TOWNS.map((town) => <option key={town.id} value={town.id}>{town.name}</option>)}
-            </select>
+            <Select value={island} onChange={setIsland} placeholder={t('townPick')} ariaLabel={t('town')} options={TOWNS.map((town) => ({ value: town.id, label: town.name }))} />
           </Field>
           <Field label={t('address')} help={slugHelp}>
             <div className="flex items-center gap-1">
               <span className="shrink-0 text-sm text-slate-500">{host}/</span>
               <input
                 className="input font-mono"
-                value={slug}
+                value={effectiveSlug}
                 onChange={(e) => {
                   setSlugEdited(true)
-                  setSlug(e.target.value.toLowerCase())
+                  setSlug(e.target.value.toLowerCase().replace(/\s+/g, '-'))
                 }}
                 required
               />
             </div>
+            {effectiveSlug && (
+              <p className="mt-2 break-all rounded-lg bg-shell-100 px-3 py-2 font-mono text-sm text-ink">
+                {host}/<strong>{effectiveSlug}</strong>
+              </p>
+            )}
           </Field>
           <ErrorNote text={error} />
           <button className="btn-primary w-full" disabled={busy || slugState !== 'ok' || !island}>{t('create')}</button>

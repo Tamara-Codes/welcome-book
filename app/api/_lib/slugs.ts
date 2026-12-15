@@ -5,7 +5,7 @@ import { BUNDLED_SLUGS } from './registry.js'
 /** Paths the app itself uses — never available as a guide address. */
 export const RESERVED_SLUGS = [
   'app', 'admin', 'api', 'pick', 'login', 'signup', 'settings', 'pricing', 'demo',
-  'help', 'terms', 'privacy', 'assets', 'guides', 'static', 'www', 'blog',
+  'help', 'terms', 'privacy', 'privatnost', 'uvjeti', 'kontakt', 'assets', 'guides', 'static', 'www', 'blog',
 ]
 
 export type SlugCheck = { ok: true } | { ok: false; reason: 'invalid' | 'taken' }

@@ -141,8 +141,8 @@ export const mila: Property = {
     ] as Localized[],
   },
 
-  /* ---------- Apartments & prices ---------- */
-  // Demo: no apartments/prices page in the guide.
+  /* No apartments list in the demo: guests are already on site, so the
+   *  Apartments tab and its photos are hidden (empty list hides them). */
   apartments: [],
 
   /* ---------- Review links ----------

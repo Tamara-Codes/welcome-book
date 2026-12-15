@@ -12,6 +12,9 @@ import {
 } from './data/content.ts'
 import { loadPublishedGuide, type GuideLoad } from './guideData.ts'
 import './index.css'
+import { initAnalytics } from './lib/analytics.ts'
+
+initAnalytics()
 
 // Lazy-loaded so the three audiences never download each other's code:
 //   • owners on "/" get the landing chunk only
@@ -22,6 +25,7 @@ const Guide = lazy(() => import('./Guide.tsx'))
 const Picker = lazy(() => import('./picker/Picker.tsx').then((m) => ({ default: m.Picker })))
 const OwnerApp = lazy(() => import('./ownerApp/OwnerApp.tsx'))
 const Admin = lazy(() => import('./admin/Admin.tsx'))
+const LegalPage = lazy(() => import('./legal/LegalPage.tsx'))
 
 // Multi-tenant routing from the URL path:
 //   /              → owner-facing landing / demo page
@@ -29,6 +33,7 @@ const Admin = lazy(() => import('./admin/Admin.tsx'))
 //   /pick/<slug>   → owner's content picker for that property
 //   /app/*         → self-serve owner app (sign in, build, pay)
 //   /admin         → admin: owner list, payments, printed cards
+//   /privatnost, /uvjeti → privacy policy and terms of use (Croatian)
 //   /<unknown>     → published guide from the cache (see guideData.ts), else not-found
 const segments = window.location.pathname.split('/').filter(Boolean).map((s) => s.toLowerCase())
 const isPicker = segments[0] === 'pick'
@@ -62,8 +67,13 @@ function PublishedGuide({ slug: guideSlug, backup }: { slug: string; backup?: Pr
   return <PropertyNotFound slug={guideSlug} />
 }
 
+const LEGAL_ROUTES: Record<string, 'privacy' | 'terms'> = { privatnost: 'privacy', uvjeti: 'terms' }
+const legalRoute = segments.length === 1 ? LEGAL_ROUTES[segments[0]] : undefined
+
 let tree: JSX.Element
-if (segments[0] === 'app') {
+if (legalRoute) {
+  tree = <LegalPage which={legalRoute} />
+} else if (segments[0] === 'app') {
   tree = <OwnerApp />
 } else if (segments[0] === 'admin') {
   tree = <Admin />

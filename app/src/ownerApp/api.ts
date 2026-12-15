@@ -8,6 +8,7 @@ export interface OwnerProperty {
   status: 'draft' | 'live' | 'paused'
   subStatus: string
   paidUntil: string | null
+  paymentsEnabled?: boolean
   data: Property
   updatedAt: string
 }

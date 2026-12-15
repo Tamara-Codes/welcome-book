@@ -1,5 +1,5 @@
 /* ============================================================================
- *  🪧  LANDING PAGE — EDIT ALL COPY HERE (English + Croatian)
+ *  🪧  LANDING PAGE — EDIT ALL COPY HERE (Croatian only)
  * ----------------------------------------------------------------------------
  *  This is the single file you edit to change the owner-facing landing page:
  *  the headline, the "how it works" steps, the demo preview ("Apartmani Mila —
@@ -7,14 +7,12 @@
  *  inquiry form.
  *
  *  • Submission settings (where the inquiry goes) live in `inquiryConfig`.
- *  • Every visible string is bilingual: `{ en: '...', hr: '...' }`. The page
- *    picks a language automatically from the visitor's browser/OS locale and
- *    lets them switch via the flag toggle in the header — see `./i18n.tsx`.
+ *  • The landing page is Croatian only: every visible string is a plain
+ *    Croatian string. (The guest guides keep their own 9 languages.)
  * ========================================================================== */
 
 import type { IconName } from '../components/Icon'
 import { formDelivery } from '../lib/forms'
-import type { LText } from './i18n'
 
 /* ---------- Where inquiries are sent ----------
  *
@@ -40,117 +38,119 @@ export const inquiryConfig = {
   /** URL of the live guest guide opened by the "live demo" button. Defaults to
    *  the bundled demo property at /mila; override with VITE_DEMO_URL. */
   demoUrl: (import.meta.env.VITE_DEMO_URL as string | undefined)?.trim() || '/mila',
+  /** Where every "Create your guide" button goes: the owner app's new-guide
+   *  page (sign-up first when signed out). Override with VITE_SIGNUP_URL. */
+  signupUrl: (import.meta.env.VITE_SIGNUP_URL as string | undefined)?.trim() || '/app/new',
 }
+
+/** The buy action, shown on every "Create your guide" button. */
+export const buyCta = 'Izradite svoj vodič'
 
 /* ---------- Brand + top navigation ---------- */
 
 export const brand = {
   name: 'Welcome Book',
-  tagline: { en: 'Digital guides for private accommodation', hr: 'Digitalni vodiči za privatni smještaj' } as LText,
+  tagline: 'Digitalni vodiči za privatni smještaj',
 }
 
-export const nav: { label: LText; href: string }[] = [
-  { label: { en: 'Demo', hr: 'Demo' }, href: '#demo' },
-  { label: { en: 'How it works', hr: 'Kako radi' }, href: '#kako' },
-  { label: { en: 'Pricing', hr: 'Cijene' }, href: '#cijene' },
-  { label: { en: 'Contact', hr: 'Kontakt' }, href: '#kontakt' },
+export const nav: { label: string; href: string }[] = [
+  { label: 'Demo', href: '#demo' },
+  { label: 'Što je u vodiču', href: '#vodic' },
+  { label: 'Kako funkcionira', href: '#kako' },
+  { label: 'Cijena', href: '#cijene' },
+  { label: 'Kontakt', href: '#kontakt' },
 ]
 
 /* ---------- 1. Hero ---------- */
 
 export const hero = {
-  eyebrow: { en: 'Digital guest guide', hr: 'Digitalni vodič za goste' } as LText,
-  /** The headline is split so one word can be set in italic serif. */
-  titleLead: { en: 'Everything your guests need,', hr: 'Sve što vaši gosti trebaju,' } as LText,
-  titleEmphasis: { en: 'in one place.', hr: 'na jednom mjestu.' } as LText,
-  subtitle: {
-    en: 'An elegant digital guide guests open via a link before arrival or by scanning a QR code in the apartment — Wi-Fi, house rules, beaches, restaurants and local tips, plus a gentle nudge to leave a review. No app, no sign-up.',
-    hr: 'Elegantan digitalni vodič koji gosti otvaraju linkom prije dolaska ili skeniranjem QR koda u apartmanu — Wi-Fi, kućni red, plaže, restorani i lokalni savjeti, i nježan podsjetnik gostima da ostave recenziju. Bez aplikacije, bez prijave.',
-  } as LText,
-  primaryCta: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
-  secondaryCta: { en: 'Contact me', hr: 'Kontaktirajte me' } as LText,
-  trust: {
-    en: 'From €99 per season · QR code included · multiple languages',
-    hr: 'Izrada od €99 po sezoni · QR kod uključen · više jezika',
-  } as LText,
+  eyebrow: 'Za iznajmljivače',
+  /** The headline is split so the second sentence can be set in italic serif. */
+  titleLead: 'Manje pitanja od gostiju.',
+  titleEmphasis: 'Više mira za Vas.',
+  subtitle: 'Digitalni vodič za Vaše apartmane. Gosti skeniraju QR kod i odmah vide Wi-Fi, kućni red, plaže, restorane, trgovine i korisne kontakte, na svom jeziku. Bez aplikacije, bez prijave.',
+  primaryCta: 'Isprobajte demo',
+  /** `{price}` is filled in from `pricing.offer.price`, so the price lives in one place. */
+  trust: '{price} godišnje za sve Vaše apartmane · besplatni magneti s QR kodom · 9 jezika',
 }
 
-/* ---------- 2. Value lede ---------- */
+/* ---------- 2. Benefits (same four points as the printed flyer) ---------- */
 
 export const value = {
-  eyebrow: { en: 'Why a guide', hr: 'Zašto vodič' } as LText,
-  title: { en: 'Fewer questions. A better first impression.', hr: 'Manje pitanja. Bolji prvi dojam.' } as LText,
-  intro: {
-    en: 'Instead of messages at all hours and papers scattered in drawers, guests get one tidy link with every answer. You get more time back, and the stay feels considered from the first minute.',
-    hr: 'Umjesto poruka u svako doba i papira po ladicama, gosti dobiju jedan uredan link s odgovorima na sve. Vama ostaje više vremena, a boravak djeluje promišljeno od prve minute.',
-  } as LText,
+  eyebrow: 'Zašto digitalni vodič',
+  title: 'Gosti sami pronađu odgovore.',
+  intro: 'Umjesto poruka u svako doba i papira po ladicama, gosti dobiju jedan uredan vodič sa svime što im treba. Vama ostaje više vremena.',
   points: [
     {
-      icon: 'chat' as IconName,
-      text: { en: 'Fewer repeat questions', hr: 'Manje ponavljanja' } as LText,
-      desc: {
-        en: 'Guests find Wi-Fi, parking and house rules themselves — no messages at all hours of the day and night.',
-        hr: 'Gosti sami nađu Wi-Fi, parking i kućni red — bez poruka u svako doba dana i noći.',
-      } as LText,
-    },
-    {
-      icon: 'sparkles' as IconName,
-      text: { en: 'A more professional impression', hr: 'Profesionalniji dojam' } as LText,
-      desc: {
-        en: 'A tidy, branded guide instead of papers in drawers and PDFs buried in email.',
-        hr: 'Uredan, brendiran vodič umjesto papira po ladicama i PDF-ova u mailu.',
-      } as LText,
+      icon: 'wifi' as IconName,
+      text: 'Sve što gostima treba na jednom mjestu',
+      desc: 'Wi-Fi, kućni red, plaže, restorani, trgovine, korisni kontakti i prijevoz.',
     },
     {
       icon: 'globe' as IconName,
-      text: { en: 'Multiple languages', hr: 'Više jezika' } as LText,
-      desc: {
-        en: 'Foreign guests get the content in their own language — English, German, Italian and others.',
-        hr: 'Strani gosti dobiju sadržaj na svom jeziku — engleski, njemački, talijanski i drugi.',
-      } as LText,
+      text: '9 jezika za Vaše goste',
+      desc: 'Vodič se otvara na jeziku gosta: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački.',
+      chips: ['HR', 'EN', 'DE', 'IT', 'SL', 'PL', 'CS', 'HU', 'SK'],
     },
     {
-      icon: 'star' as IconName,
-      text: { en: 'An easier path to a review', hr: 'Lakši put do recenzije' } as LText,
-      desc: {
-        en: 'A gentle reminder at the end of the stay guides the guest to a review on Booking, Airbnb or Google.',
-        hr: 'Nježan podsjetnik na kraju boravka vodi gosta do recenzije na Booking, Airbnb ili Google.',
-      } as LText,
-    },
-  ] as { icon: IconName; text: LText; desc: LText }[],
-}
-
-/* ---------- 3. How it works ---------- */
-
-export const howItWorks = {
-  eyebrow: { en: 'How it works', hr: 'Kako radi' } as LText,
-  title: { en: 'From your details to a finished guide in three steps.', hr: 'Od podataka do gotovog vodiča u tri koraka.' } as LText,
-  steps: [
-    {
-      icon: 'chat' as IconName,
-      title: { en: 'You pick what goes in', hr: 'Odaberete što ide u vodič' } as LText,
-      body: {
-        en: 'You get a personal link to a simple form: check the boxes for what you want in your guide (Wi-Fi, house rules, beaches, restaurants…), add anything of your own, and upload your photos.',
-        hr: 'Dobijete osobni link na jednostavan obrazac: označite što želite u vodiču (Wi-Fi, kućni red, plaže, restorani…), dodate svoje stavke i učitate fotografije.',
-      } as LText,
-    },
-    {
-      icon: 'sparkles' as IconName,
-      title: { en: 'The guide is built', hr: 'Izrada vodiča' } as LText,
-      body: {
-        en: 'Based on your picks, I put together a tidy, clear guide and prepare a QR code for the apartment — a fridge magnet, ready for your guests.',
-        hr: 'Na temelju vašeg odabira slažem uredan, pregledan vodič te pripremam QR kod za apartman — magnet za hladnjak, spreman za vaše goste.',
-      } as LText,
+      icon: 'phone' as IconName,
+      text: 'Radi na svakom mobitelu, bez aplikacije',
+      desc: 'Gosti skeniraju QR kod i vodič se otvori u pregledniku. Ništa se ne preuzima, nema prijave.',
     },
     {
       icon: 'qr' as IconName,
-      title: { en: 'Guests scan it', hr: 'Gost skenira' } as LText,
-      body: {
-        en: 'Guests open the link or scan the QR code and instantly have everything in front of them — no app, no sign-up.',
-        hr: 'Gosti otvore link ili skeniraju QR kod i odmah imaju sve pred sobom — bez aplikacije i bez prijave.',
-      } as LText,
+      text: 'Besplatni magneti s QR kodom',
+      desc: 'Jedan magnet za hladnjak po apartmanu, besplatno. QR kod možete i sami ispisati.',
     },
-  ] as { icon: IconName; title: LText; body: LText }[],
+    {
+      icon: 'star' as IconName,
+      text: 'Više recenzija, bez pritiska',
+      desc: 'Vodič nježno podsjeti goste da ostave recenziju na Bookingu, Airbnbu ili Googleu.',
+    },
+  ] as { icon: IconName; text: string; desc: string; chips?: string[] }[],
+}
+
+/* ---------- 2b. What's in the guide (the app's real section names) ---------- */
+
+export const guideContents = {
+  eyebrow: 'Što je u vodiču',
+  title: 'Sve što gosta zanima, već je odgovoreno.',
+  intro: 'Plaže, restorani, trgovine i korisni kontakti za Vaše mjesto već su ispunjeni. Vi dodate samo ono što je Vaše, poput Wi-Fi lozinke.',
+  items: [
+    { icon: 'wifi' as IconName, title: 'Wi-Fi', desc: 'Mreža i lozinka, kopiranje jednim dodirom.' },
+    { icon: 'rules' as IconName, title: 'Kućni red', desc: 'Dolazak i odlazak, tišina, odvajanje otpada.' },
+    { icon: 'beach' as IconName, title: 'Plaže', desc: 'Najbliže plaže, s udaljenošću i uputama.' },
+    { icon: 'restaurant' as IconName, title: 'Restorani', desc: 'Restorani, konobe i kafići u blizini.' },
+    { icon: 'bike' as IconName, title: 'Aktivnosti i najam', desc: 'Najam brodica, bicikala i skutera, izleti i aktivnosti.' },
+    { icon: 'shop' as IconName, title: 'Trgovine', desc: 'Trgovine, pekara, ljekarna i bankomat.' },
+    { icon: 'phone' as IconName, title: 'Korisni kontakti', desc: 'Vaš broj, hitne službe, liječnik, taksi.' },
+    { icon: 'ferry' as IconName, title: 'Dolazak i prijevoz', desc: 'Trajekti, autobusi, zračna luka i parking.' },
+  ] as { icon: IconName; title: string; desc: string }[],
+}
+
+/* ---------- 3. How it works (same three steps as the printed flyer) ---------- */
+
+export const howItWorks = {
+  eyebrow: 'Kako funkcionira',
+  title: 'Od Vaših podataka do gotovog vodiča u tri koraka.',
+  ctaNote: 'Gotovo za par minuta, 55 € godišnje za sve Vaše apartmane.',
+  steps: [
+    {
+      icon: 'wifi' as IconName,
+      title: 'Upišete svoju Wi-Fi lozinku',
+      body: 'Plaže, restorani, trgovine i korisni kontakti već su ispunjeni za Vas. Promijenite samo ono što želite.',
+    },
+    {
+      icon: 'globe' as IconName,
+      title: 'Vaš vodič je odmah gotov, na 9 jezika',
+      body: 'QR kod možete sami ispisati, a magnete za hladnjak s QR kodom dostavljamo Vam besplatno, jedan za svaki apartman, u BOX NOW paketomat.',
+    },
+    {
+      icon: 'qr' as IconName,
+      title: 'Gosti skeniraju, a Vi imate mir',
+      body: 'Skeniraju QR kod i vodič se otvori na njihovom jeziku, bez aplikacije i bez prijave. Vodič ih također podsjeti da Vam ostave recenziju.',
+    },
+  ] as { icon: IconName; title: string; body: string }[],
 }
 
 /* ---------- 4. Demo guest guide ("Apartmani Mila — Njivice") ----------
@@ -159,282 +159,229 @@ export const howItWorks = {
  */
 
 export const demoGuide = {
-  eyebrow: { en: 'Sample guide', hr: 'Primjer vodiča' } as LText,
-  sectionTitle: { en: "This is how your guests see the guide", hr: 'Ovako vaši gosti vide vodič' } as LText,
-  sectionIntro: {
-    en: 'This is a sample guide for "Apartmani Mila" in Njivice on Krk. Yours is built from your details, photos and recommendations — this is just an illustration.',
-    hr: 'Ovo je primjer vodiča za „Apartmani Mila“ u Njivicama na Krku. Vaš radim s vašim podacima, fotografijama i preporukama — ovo je samo prikaz.',
-  } as LText,
+  eyebrow: 'Primjer vodiča',
+  sectionTitle: 'Ovako Vaši gosti vide vodič',
+  sectionIntro: 'Ovo je primjer vodiča za „Apartmani Mila“ u Njivicama na Krku. Vaš je napravljen s Vašim podacima i preporukama, ovo je samo prikaz.',
   /** Short bullets shown beside the phone preview. */
   highlights: [
-    { en: 'Welcome and house rules', hr: 'Dobrodošlica i kućni red' },
-    { en: 'Wi-Fi and check-in / check-out', hr: 'Wi-Fi i check-in / check-out' },
-    { en: 'Beaches, restaurants and shops', hr: 'Plaže, restorani i trgovine' },
-    { en: 'Arrival, transport and emergency numbers', hr: 'Dolazak, prijevoz i hitni brojevi' },
-  ] as LText[],
+    'Dobrodošlica i kućni red',
+    'Wi-Fi i check-in / check-out',
+    'Plaže, restorani i trgovine',
+    'Dolazak, prijevoz i hitni brojevi',
+  ] as string[],
   /** Header inside the phone frame. */
   propertyName: 'Apartmani Mila',
-  propertyPlace: { en: 'Njivice, island of Krk', hr: 'Njivice, otok Krk' } as LText,
-  propertyTagline: {
-    en: 'Your home on the Adriatic in Njivice, on the island of Krk.',
-    hr: 'Vaš dom uz Jadran u Njivicama, na otoku Krku.',
-  } as LText,
+  propertyPlace: 'Njivice, otok Krk',
+  propertyTagline: 'Vaš dom uz Jadran u Njivicama, na otoku Krku.',
   /** Each section shown inside the demo guide. `icon` ∈ IconName. */
   sections: [
     {
       icon: 'sun' as IconName,
-      title: { en: 'Welcome', hr: 'Dobrodošli' } as LText,
-      body: {
-        en: "Welcome to Apartmani Mila! We're delighted to have you. All the important information for a pleasant stay is in this guide — feel free to open it whenever you need it.",
-        hr: 'Dobro došli u Apartmani Mila! Drago nam je što ste tu. Sve važne informacije za ugodan boravak nalaze se u ovom vodiču — slobodno ga otvorite kad god vam zatreba.',
-      } as LText,
+      title: 'Dobrodošli',
+      body: 'Dobro došli u Apartmani Mila! Drago nam je što ste tu. Sve važne informacije za ugodan boravak nalaze se u ovom vodiču, slobodno ga otvorite kad god Vam zatreba.',
     },
     {
       icon: 'wifi' as IconName,
-      title: { en: 'Wi-Fi', hr: 'Wi‑Fi' } as LText,
-      body: {
-        en: 'Network: ApartmaniMila · Password: more2026. The signal covers the whole apartment and the terrace.',
-        hr: 'Mreža: ApartmaniMila · Lozinka: more2026. Signal pokriva cijeli apartman i terasu.',
-      } as LText,
+      title: 'Wi‑Fi',
+      body: 'Mreža: ApartmaniMila · Lozinka: more2026. Signal pokriva cijeli apartman i terasu.',
     },
     {
       icon: 'key' as IconName,
-      title: { en: 'Check-in / Check-out', hr: 'Check‑in / Check‑out' } as LText,
-      body: {
-        en: 'Arrival from 3:00 PM, departure by 10:00 AM. Keys are collected on the ground floor — let us know your approximate arrival time so we can welcome you.',
-        hr: 'Dolazak od 15:00, odlazak do 10:00. Ključeve preuzimate u prizemlju — javite okvirno vrijeme dolaska da vas dočekamo.',
-      } as LText,
+      title: 'Check‑in / Check‑out',
+      body: 'Dolazak od 15:00, odlazak do 10:00. Ključeve preuzimate u prizemlju, javite okvirno vrijeme dolaska da Vas dočekamo.',
     },
     {
       icon: 'rules' as IconName,
-      title: { en: 'House rules', hr: 'Kućni red' } as LText,
-      body: {
-        en: 'Quiet hours from 10 PM to 8 AM · Please no smoking indoors · Sort waste according to the labels · Pets by prior arrangement.',
-        hr: 'Tišina od 22:00 do 8:00 · Molimo ne pušiti u zatvorenom · Otpad odvojite prema oznakama · Kućni ljubimci uz prethodni dogovor.',
-      } as LText,
+      title: 'Kućni red',
+      body: 'Tišina od 22:00 do 8:00 · Molimo ne pušiti u zatvorenom · Otpad odvojite prema oznakama · Kućni ljubimci uz prethodni dogovor.',
     },
     {
       icon: 'parking' as IconName,
-      title: { en: 'Parking', hr: 'Parking' } as LText,
-      body: {
-        en: 'Free parking space in front of the house, marked with the number 2. Let us know if you need a second spot.',
-        hr: 'Besplatno parkirno mjesto ispred kuće, označeno brojem 2. Za drugi automobil javite nam se.',
-      } as LText,
+      title: 'Parking',
+      body: 'Besplatno parkirno mjesto ispred kuće, označeno brojem 2. Za drugi automobil javite nam se.',
     },
     {
       icon: 'beach' as IconName,
-      title: { en: 'Nearby beaches', hr: 'Plaže u blizini' } as LText,
-      body: {
-        en: 'Kijac beach — a Blue Flag pebble beach with a shallow entry ideal for kids, a 10-minute walk. Jadran beach along the promenade — 5 minutes.',
-        hr: 'Plaža Kijac — šljunčana plaža s plavom zastavom, plitki ulaz idealan za djecu, 10 min hoda. Plaža Jadran uz šetnicu — 5 min.',
-      } as LText,
+      title: 'Plaže u blizini',
+      body: 'Plaža Kijac: šljunčana plaža s plavom zastavom, plitki ulaz idealan za djecu, 10 min hoda. Plaža Jadran uz šetnicu: 5 min.',
     },
     {
       icon: 'restaurant' as IconName,
-      title: { en: 'Restaurants and cafés', hr: 'Restorani i kafići' } as LText,
-      body: {
-        en: 'Restaurant Rivica — a well-known seafood restaurant on the waterfront. Konoba Njivice — home cooking and šurlice pasta. Beach Bar Insula — cocktails at sunset.',
-        hr: 'Restaurant Rivica — poznati riblji restoran na rivi. Konoba Njivice — domaća kuhinja i šurlice. Beach Bar Insula — koktel uz zalazak sunca.',
-      } as LText,
+      title: 'Restorani i kafići',
+      body: 'Restaurant Rivica: poznati riblji restoran na rivi. Konoba Njivice: domaća kuhinja i šurlice. Beach Bar Insula: koktel uz zalazak sunca.',
     },
     {
       icon: 'shop' as IconName,
-      title: { en: 'Shops, pharmacy and ATM', hr: 'Trgovine, ljekarna i bankomat' } as LText,
-      body: {
-        en: 'Krk store in Njivice — a few minutes on foot. A larger Lidl in Omišalj (5 km). Pharmacy and ATMs in the centre of Njivice.',
-        hr: 'Trgovina Krk u Njivicama — par minuta hoda. Veći Lidl u Omišlju (5 km). Ljekarna i bankomati u centru Njivica.',
-      } as LText,
+      title: 'Trgovine, ljekarna i bankomat',
+      body: 'Trgovina Krk u Njivicama: par minuta hoda. Veći Lidl u Omišlju (5 km). Ljekarna i bankomati u centru Njivica.',
     },
     {
       icon: 'compass' as IconName,
-      title: { en: 'Arrival and transport', hr: 'Dolazak i prijevoz' } as LText,
-      body: {
-        en: 'The Krk Bridge is toll-free — you can drive right to the door. Rijeka Airport is on the island near Omišalj (about 15 minutes). Arriva buses run around the island.',
-        hr: 'Krčki most je besplatan — dolazite autom do vrata. Zračna luka Rijeka je na otoku kod Omišlja (cca 15 min). Otokom voze Arriva autobusi.',
-      } as LText,
+      title: 'Dolazak i prijevoz',
+      body: 'Krčki most je besplatan, dolazite autom do vrata. Zračna luka Rijeka je na otoku kod Omišlja (cca 15 min). Otokom voze Arriva autobusi.',
     },
     {
       icon: 'alert' as IconName,
-      title: { en: 'Emergency numbers', hr: 'Hitni brojevi' } as LText,
-      body: {
-        en: '112 — the single number for all emergency services. 192 police · 193 fire brigade · 194 ambulance.',
-        hr: '112 — jedinstveni broj za sve hitne službe. 192 policija · 193 vatrogasci · 194 hitna pomoć.',
-      } as LText,
+      title: 'Hitni brojevi',
+      body: '112: jedinstveni broj za sve hitne službe. 192 policija · 193 vatrogasci · 194 hitna pomoć.',
     },
     {
       icon: 'star' as IconName,
-      title: { en: 'A review after your stay', hr: 'Recenzija nakon boravka' } as LText,
-      body: {
-        en: "If you enjoyed staying with us, we'd be grateful for a few words. Here you'd find a link to Booking, Airbnb or Google — whichever suits you.",
-        hr: 'Ako vam je kod nas bilo lijepo, bit ćemo zahvalni na nekoliko riječi. Ovdje stoji link na Booking, Airbnb ili Google — kako vama odgovara.',
-      } as LText,
+      title: 'Recenzija nakon boravka',
+      body: 'Ako Vam je kod nas bilo lijepo, bit ćemo zahvalni na nekoliko riječi. Ovdje stoji link na Booking, Airbnb ili Google, kako Vama odgovara.',
     },
   ],
   /** Button that opens the live guide (./app), shown only if demoUrl is set. */
-  liveButton: { en: 'Open the live demo guide', hr: 'Otvori živi demo vodiča' } as LText,
+  liveButton: 'Otvori živi demo vodiča',
 }
 
 /* ---------- Demo call-to-action band ---------- */
 
 export const demoCta = {
-  eyebrow: { en: 'See for yourself', hr: 'Uvjerite se sami' } as LText,
-  title: { en: 'See a finished guide, live.', hr: 'Pogledajte gotov vodič uživo.' } as LText,
-  body: {
-    en: 'Open the sample guide for "Apartmani Mila" on Krk and see exactly what your guests would see.',
-    hr: 'Otvorite primjer vodiča za „Apartmani Mila“ na Krku i pogledajte točno ono što bi vidjeli vaši gosti.',
-  } as LText,
-  button: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
+  eyebrow: 'Uvjerite se sami',
+  title: 'Pogledajte gotov vodič uživo.',
+  body: 'Otvorite primjer gotovog vodiča i pogledajte kako izgleda na mobitelu gosta. Vaš vodič sadrži Vaše podatke i preporuke.',
+  button: 'Isprobajte demo',
 }
 
-/* ---------- 5. Pricing ---------- */
+/* ---------- 5. Pricing ----------
+ *  One flat offer: the same price no matter how many apartments the property
+ *  has. Change `price` / `unit` here and the hero line below picks it up.
+ */
 
 export const pricing = {
-  eyebrow: { en: 'Pricing', hr: 'Cijene' } as LText,
-  title: { en: 'Clear pricing, no hidden costs.', hr: 'Jasna cijena, bez skrivenih troškova.' } as LText,
-  intro: {
-    en: 'You pay for the guide once per season. The exact price depends on the number of apartments.',
-    hr: 'Plaćate izradu vodiča po sezoni. Točna cijena ovisi o broju apartmana.',
-  } as LText,
-  tiers: [
-    { name: { en: '1–3 apartments', hr: '1–3 apartmana' } as LText, price: '€99', unit: { en: '/ year', hr: '/ godišnje' } as LText, highlight: false },
-    { name: { en: '4–6 apartments', hr: '4–6 apartmana' } as LText, price: '€149', unit: { en: '/ year', hr: '/ godišnje' } as LText, highlight: false },
-    { name: { en: '7–10 apartments', hr: '7–10 apartmana' } as LText, price: '€199', unit: { en: '/ year', hr: '/ godišnje' } as LText, highlight: false },
-  ],
-  mostPopular: { en: 'Most popular', hr: 'Najčešći izbor' } as LText,
-  note: {
-    en: 'The price is per property, per year — everything in one app. For agencies and larger properties, pricing is by arrangement.',
-    hr: 'Cijena je po objektu, godišnje — sve u jednoj aplikaciji. Za agencije i veće objekte cijena je po dogovoru.',
-  } as LText,
+  eyebrow: 'Cijena',
+  title: 'Jedna cijena, bez skrivenih troškova.',
+  intro: 'Ista godišnja cijena imate li jedan apartman ili deset.',
+  offer: {
+    label: 'Jedna cijena',
+    /** Written the Croatian way: "55 €". */
+    price: '55 €',
+    unit: 'godišnje',
+    forAll: 'za sve Vaše apartmane',
+    included: [
+      'Jedan vodič za sve Vaše apartmane',
+      'Vodič na 9 jezika: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački',
+      'Radi na svakom mobitelu, bez aplikacije',
+      'QR kod koji možete sami ispisati',
+      'Besplatan magnet za hladnjak s QR kodom za svaki apartman, dostava u BOX NOW paketomat',
+      'Nježan podsjetnik za recenziju',
+    ] as string[],
+  },
 }
 
-/* ---------- 6. Review reminder (ethical wording) ---------- */
 
-export const reviewFeature = {
-  title: { en: 'A gentle review reminder', hr: 'Nježan podsjetnik za recenziju' } as LText,
-  body: {
-    en: 'The end of the guide can include a simple review reminder, linking to Booking, Airbnb, Google or another channel you use — with no pressure on guests.',
-    hr: 'Na kraju vodiča može stajati jednostavan podsjetnik za recenziju, s linkom na Booking, Airbnb, Google ili drugi kanal koji koristite — bez pritiska na goste.',
-  } as LText,
-}
 
 /* ---------- 7. Contact ---------- */
 
 export const contact = {
-  eyebrow: { en: 'Contact', hr: 'Kontakt' } as LText,
-  title: { en: "Let's talk about your guide.", hr: 'Razgovarajmo o vašem vodiču.' } as LText,
-  /** Direct-contact methods. Each renders as a tappable card. */
-  methods: [
-    { icon: 'mail' as IconName, label: { en: 'Email', hr: 'E-mail' } as LText, value: 'codewithtamara@gmail.com', href: 'mailto:codewithtamara@gmail.com' },
-    { icon: 'globe' as IconName, label: { en: 'Website', hr: 'Web' } as LText, value: 'tamara.rocks', href: 'https://tamara.rocks' },
-  ],
-  signature: 'Tamara',
+  eyebrow: 'Vaša lokacija',
+  title: 'Vaše mjesto još nije dostupno?',
+  intro: 'Stalno dodajemo nova mjesta. Recite nam gdje su Vaši apartmani i javit ćemo Vam čim Vaša lokacija bude spremna.',
+  /** Shown under the form, followed by the company email. */
+  emailLead: 'Imate pitanje? Pišite nam na',
 }
-
-/** Social profiles — shown as contact rows in the contact section + footer.
- *  `value` is the handle shown under the label, mirroring contact.methods. */
-export const socials: { icon: IconName; label: string; value: string; href: string }[] = [
-  { icon: 'linkedin', label: 'LinkedIn', value: 'tamaracodes', href: 'https://www.linkedin.com/in/tamaracodes' },
-  { icon: 'twitter', label: 'X', value: '@codewithtamara', href: 'https://x.com/codewithtamara' },
-]
 
 /* ---------- 8. Tiny inquiry form ---------- */
 
 export const formCopy = {
-  title: { en: 'Send a short message', hr: 'Pošaljite kratku poruku' } as LText,
-  description: {
-    en: "Just your name, email and a few words about your property is enough. I'll get back to you within 24h.",
-    hr: 'Dovoljno je ime, e-mail i par riječi o vašem objektu. Javit ću vam se kroz 24h.',
-  } as LText,
-  submit: { en: 'Send message', hr: 'Pošalji poruku' } as LText,
-  submitting: { en: 'Sending…', hr: 'Šaljem…' } as LText,
-  success: { en: "Thank you! Your message has been sent. I'll get back to you within 24h.", hr: 'Hvala! Poruka je poslana. Javit ću vam se kroz 24h.' } as LText,
-  successMailto: {
-    en: "Your email app will open with a pre-filled message — just send it and I'll get back to you within 24h.",
-    hr: 'Otvorit će se vaša aplikacija za e-mail s pripremljenom porukom — samo je pošaljite i javit ću vam se kroz 24h.',
-  } as LText,
-  error: { en: 'Something went wrong. Please try again or email me directly.', hr: 'Nešto je pošlo po zlu. Pokušajte ponovno ili pišite izravno na e-mail.' } as LText,
-  requiredHint: { en: 'Fields marked with * are required.', hr: 'Polja označena s * su obavezna.' } as LText,
-  namePlaceholder: { en: 'Your name', hr: 'Vaše ime' } as LText,
-  emailPlaceholder: { en: 'you@email.com', hr: 'vas@email.com' } as LText,
-  messagePlaceholder: { en: 'A few words about your property and location…', hr: 'Par riječi o vašem objektu i lokaciji…' } as LText,
+  title: 'Javite nam',
+  description: 'Vaše ime, e-mail i mjesto gdje su Vaši apartmani. Javit ćemo Vam e-mailom kad bude dostupno.',
+  submit: 'Obavijestite me',
+  submitting: 'Šaljem…',
+  success: 'Hvala! Javit ćemo Vam se čim Vaša lokacija bude dostupna.',
+  successMailto: 'Otvorit će se Vaša aplikacija za e-mail s pripremljenom porukom. Samo je pošaljite i javit ćemo Vam se kad Vaša lokacija bude dostupna.',
+  error: 'Nešto je pošlo po zlu. Pokušajte ponovno za trenutak.',
+  requiredHint: 'Polja označena s * su obavezna.',
+  namePlaceholder: 'Vaše ime',
+  emailPlaceholder: 'vas@email.com',
+  locationPlaceholder: 'npr. Preko, otok Ugljan',
+  messagePlaceholder: 'Još nešto što nam želite reći (nije obavezno)',
 }
 
 export const formLabels = {
-  fullName: { en: 'Name', hr: 'Ime' } as LText,
-  email: { en: 'Email', hr: 'E-mail' } as LText,
-  message: { en: 'Message', hr: 'Poruka' } as LText,
+  fullName: 'Ime',
+  email: 'E-mail',
+  location: 'Mjesto Vaših apartmana',
+  message: 'Poruka',
 }
 
 /** The data captured by the (tiny) form. */
 export interface InquiryData {
   fullName: string
   email: string
+  location: string
   message: string
 }
 
 /* ---------- Email fallback (mailto) ---------- */
 
-export const emailSubject = { en: 'Inquiry about a digital apartment guide', hr: 'Upit za digitalni vodič za apartman' } as LText
+/** Subject of the email you receive from the form. Uses the brand name, so a rename carries over. */
+export const emailSubject = `${brand.name} location request`
 
 /** Build the pre-filled email body for the mailto fallback. */
-export function buildEmailBody(data: InquiryData, lang: 'en' | 'hr'): string {
-  return lang === 'hr'
-    ? [
-        'Bok, zanima me digitalni vodič za apartman.',
-        '',
-        `Ime: ${data.fullName}`,
-        `E-mail: ${data.email}`,
-        '',
-        'Poruka:',
-        data.message || '—',
-        '',
-      ].join('\n')
-    : [
-        "Hi, I'm interested in a digital apartment guide.",
-        '',
-        `Name: ${data.fullName}`,
-        `Email: ${data.email}`,
-        '',
-        'Message:',
-        data.message || '—',
-        '',
-      ].join('\n')
+export function buildEmailBody(data: InquiryData): string {
+  return [
+    'Bok, moje mjesto još nije dostupno. Javite mi kad bude.',
+    '',
+    `Ime: ${data.fullName}`,
+    `E-mail: ${data.email}`,
+    `Lokacija: ${data.location}`,
+    '',
+    'Poruka:',
+    data.message || '-',
+    '',
+  ].join('\n')
 }
 
 /* ---------- 9. Footer ---------- */
 
+/** The company that owns the product. Shown in the footer and on the legal pages. */
+export const company = {
+  name: 'Nos Astra',
+  /** Short name as registered (Obrtni registar). */
+  shortName: 'Nos Astra, vl. Tamara Martinović',
+  /** Full registered name of the obrt. */
+  fullName: 'Nos Astra, obrt za računalno programiranje i savjetovanje, vl. Tamara Martinović',
+  address: 'Cvjetni trg 3, Njivice',
+  oib: '23795034700',
+  /** Matični broj obrta (Obrtni registar). */
+  registryNumber: '99335433',
+  /** Public contact email, shown in the footer and on the legal pages. */
+  email: 'welcomebook@nosastra.co',
+}
+
+/** Links in the footer's bottom row. Pages live in src/legal. */
+export const legalLinks = [
+  { label: 'Politika privatnosti', href: '/privatnost' },
+  { label: 'Uvjeti korištenja', href: '/uvjeti' },
+]
+
 export const footer = {
-  name: brand.name,
-  tagline: { en: 'Digital guides for private accommodation.', hr: 'Digitalni vodiči za privatni smještaj.' } as LText,
-  email: 'codewithtamara@gmail.com',
-  web: 'tamara.rocks',
-  webHref: 'https://tamara.rocks',
-  copyright: { en: 'All rights reserved.', hr: 'Sva prava pridržana.' } as LText,
-  madeBy: { en: 'Made by Tamara ·', hr: 'Izrađuje Tamara ·' } as LText,
+  tagline: 'Digitalni vodiči za privatni smještaj.',
+  copyright: 'Sva prava pridržana.',
 }
 
 /* ---------- Phone preview (mirrors the real guest app's home screen) ---------- */
 
 export const phonePreview = {
   tiles: [
-    { icon: 'wifi' as IconName, label: { en: 'Wi-Fi', hr: 'Wi-Fi' } as LText },
-    { icon: 'rules' as IconName, label: { en: 'House rules', hr: 'Kućni red' } as LText },
-    { icon: 'bed' as IconName, label: { en: 'Apartments', hr: 'Apartmani' } as LText },
-    { icon: 'beach' as IconName, label: { en: 'Beaches', hr: 'Plaže' } as LText },
-    { icon: 'restaurant' as IconName, label: { en: 'Restaurants', hr: 'Restorani' } as LText },
-    { icon: 'shop' as IconName, label: { en: 'Shops', hr: 'Trgovine' } as LText },
-  ] as { icon: IconName; label: LText }[],
+    { icon: 'wifi' as IconName, label: 'Wi-Fi' },
+    { icon: 'rules' as IconName, label: 'Kućni red' },
+    { icon: 'beach' as IconName, label: 'Plaže' },
+    { icon: 'restaurant' as IconName, label: 'Restorani' },
+    { icon: 'bike' as IconName, label: 'Aktivnosti i najam' },
+    { icon: 'shop' as IconName, label: 'Trgovine' },
+    { icon: 'phone' as IconName, label: 'Korisni kontakti' },
+    { icon: 'ferry' as IconName, label: 'Dolazak i prijevoz' },
+  ] as { icon: IconName; label: string }[],
   nav: [
-    { icon: 'home' as IconName, label: { en: 'Home', hr: 'Početna' } as LText, active: true },
-    { icon: 'info' as IconName, label: { en: 'Info', hr: 'Info' } as LText },
-    { icon: 'bed' as IconName, label: { en: 'Apartments', hr: 'Apartmani' } as LText },
-    { icon: 'compass' as IconName, label: { en: 'Explore', hr: 'Otkrij' } as LText },
-    { icon: 'phone' as IconName, label: { en: 'Contact', hr: 'Kontakt' } as LText },
-  ] as { icon: IconName; label: LText; active?: boolean }[],
-  quickAccess: { en: 'Quick access', hr: 'Brzi pristup' } as LText,
-  welcomeBold: { en: 'Welcome! ', hr: 'Dobrodošli! ' } as LText,
-  welcomeBody: {
-    en: 'We are glad you are here. Everything you need for a relaxed stay in Njivice is right here — just tap the button below.',
-    hr: 'Drago nam je što ste tu. Sve što vam treba za opušten boravak u Njivicama nalazi se ovdje — samo dotaknite gumb ispod.',
-  } as LText,
+    { icon: 'home' as IconName, label: 'Početna', active: true },
+    { icon: 'info' as IconName, label: 'Info' },
+    { icon: 'compass' as IconName, label: 'Istraži' },
+    { icon: 'phone' as IconName, label: 'Kontakti' },
+  ] as { icon: IconName; label: string; active?: boolean }[],
+  quickAccess: 'Brzi pristup',
+  welcomeBold: 'Dobrodošli! ',
+  welcomeBody: 'Drago nam je što ste tu. Sve što Vam treba za opušten boravak u Njivicama nalazi se ovdje.',
 }

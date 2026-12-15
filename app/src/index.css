@@ -40,7 +40,7 @@
 
   /* Big, thumb-friendly action button */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold text-sm px-4 py-3 transition-transform active:scale-[0.97] select-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold text-sm px-4 py-3 transition-transform active:scale-[0.97] select-none disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
   }
 
   .btn-primary {
@@ -112,6 +112,21 @@
     transform: none;
   }
 
+  /* How-it-works: the sticky panel's content fades in when the active step changes */
+  .lp-step-in {
+    animation: lp-step-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes lp-step-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* Slow drift for the hero photo — adds quiet life without distraction */
   .lp-kenburns {
     animation: lp-kenburns 24s ease-in-out infinite alternate;
@@ -133,7 +148,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .lp-rise,
-    .lp-reveal {
+    .lp-reveal,
+    .lp-step-in {
       opacity: 1 !important;
       transform: none !important;
       animation: none !important;

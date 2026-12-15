@@ -3,7 +3,12 @@ import { PRICE_EUR } from '../product'
 /** Owner app UI text. Croatian first (most owners), English for everyone else. */
 export type OwnerLang = 'hr' | 'en'
 
-export const ownerLang: OwnerLang = navigator.language.toLowerCase().startsWith('hr') ? 'hr' : 'en'
+/** Croatian by default, like the landing page. `?lang=en` switches to English (remembered). */
+export const ownerLang: OwnerLang = (() => {
+  const q = new URLSearchParams(window.location.search).get('lang')
+  if (q === 'en' || q === 'hr') localStorage.setItem('ownerLang', q)
+  return localStorage.getItem('ownerLang') === 'en' ? 'en' : 'hr'
+})()
 
 const strings = {
   signInTitle: { hr: 'Prijava', en: 'Sign in' },
@@ -70,7 +75,11 @@ const strings = {
     hr: 'Kad ste zadovoljni pregledom, platite godinu dana i vodič je odmah javno dostupan. Jednokratno plaćanje, bez automatske obnove. QR kod možete odmah ispisati, a besplatno vam šaljemo i QR magnet za svaki apartman.',
     en: 'When you are happy with the preview, pay for one year and your guide goes live straight away. One payment, nothing renews automatically. Print the QR code right away, and we also send you a free QR fridge magnet for each apartment.',
   },
-  payButton: { hr: `Plati ${PRICE_EUR} € za godinu dana i objavi`, en: `Pay €${PRICE_EUR} for one year and go live` },
+  payButton: { hr: `Objavi: ${PRICE_EUR} € za godinu dana`, en: `Publish: €${PRICE_EUR} for one year` },
+  paySoon: {
+    hr: 'Online plaćanje uskoro. Do tada nam se javite na welcomebook@nosastra.co i objavit ćemo vodič za Vas.',
+    en: 'Online payment is coming soon. Until then, email welcomebook@nosastra.co and we will publish the guide for you.',
+  },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },
   liveTitle: { hr: 'Vaš vodič je objavljen', en: 'Your guide is live' },

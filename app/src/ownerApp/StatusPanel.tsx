@@ -60,7 +60,7 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
 
   if (row.status === 'live') {
     const url = guideUrl(row.slug)
-    const canExtend = !row.paidUntil || new Date(row.paidUntil).getTime() - Date.now() <= RENEW_WINDOW_MS
+    const canExtend = row.paymentsEnabled !== false && (!row.paidUntil || new Date(row.paidUntil).getTime() - Date.now() <= RENEW_WINDOW_MS)
     return (
       <div className="card mt-4 space-y-3 border-emerald-200 p-5">
         <h2 className="font-display text-lg font-bold text-emerald-800">✓ {t('liveTitle')}</h2>
@@ -88,10 +88,11 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
     <div className={`card mt-4 space-y-3 p-5 ${paused ? 'border-amber-200' : ''}`}>
       <h2 className="font-display text-lg font-bold text-sea-800">{paused ? t('pausedTitle') : t('payTitle')}</h2>
       <p className="text-sm text-slate-600">{paused ? t('pausedLead') : t('payLead')}</p>
-      <button className="btn-accent w-full" disabled={busy || dirty} onClick={pay}>
+      <button className="btn-accent w-full" disabled={busy || dirty || row.paymentsEnabled === false} onClick={pay}>
         {paused ? t('renewButton') : t('payButton')}
       </button>
-      {dirty && <p className="text-xs text-slate-500">{t('payFirstSave')}</p>}
+      {row.paymentsEnabled === false && <p className="text-xs text-slate-600">{t('paySoon')}</p>}
+      {dirty && row.paymentsEnabled !== false && <p className="text-xs text-slate-500">{t('payFirstSave')}</p>}
       <ErrorNote text={error} />
     </div>
   )

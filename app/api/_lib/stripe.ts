@@ -13,6 +13,11 @@ export function stripe(): Stripe {
   return client
 }
 
+/** True once STRIPE_SECRET_KEY and STRIPE_PRICE_ID are set; the owner app's publish button turns on by itself. */
+export function paymentsEnabled(): boolean {
+  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID)
+}
+
 export function priceId(): string {
   const id = process.env.STRIPE_PRICE_ID
   if (!id) throw new Error('STRIPE_PRICE_ID is not set')

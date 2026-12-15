@@ -3,7 +3,7 @@ import { and, eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { db, schema } from '../_lib/db.js'
 import { methodNotAllowed, requireUser } from '../_lib/http.js'
-import { canPay, originOf, priceId, stripe } from '../_lib/stripe.js'
+import { canPay, originOf, paymentsEnabled, priceId, stripe } from '../_lib/stripe.js'
 
 /* POST /api/owner/checkout { id } → { url } of a Stripe Checkout page for
  * one year (one-time STRIPE_PRICE_ID). The webhook adds the year and puts
@@ -22,6 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .where(and(eq(schema.property.id, parsed.data.id), eq(schema.property.ownerId, user.id)))
     .limit(1)
   if (!row) return res.status(404).json({ error: 'not_found' })
+  if (!paymentsEnabled()) return res.status(503).json({ error: 'payments_disabled' })
   if (!canPay(row.paidUntil)) return res.status(409).json({ error: 'already_paid' })
 
   const origin = originOf(req.headers)

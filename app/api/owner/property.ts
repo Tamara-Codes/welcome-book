@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { and, eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { db, schema } from '../_lib/db.js'
+import { paymentsEnabled } from '../_lib/stripe.js'
 import { methodNotAllowed, requireUser } from '../_lib/http.js'
 import { LANGS } from '../_lib/languages.js'
 import { PropertyInput } from '../_lib/propertySchema.js'
@@ -65,6 +66,8 @@ function toClient(row: typeof schema.property.$inferSelect) {
     status: row.status,
     subStatus: row.subStatus,
     paidUntil: row.paidUntil,
+    /** False until the Stripe keys are set: the publish button shows "coming soon". */
+    paymentsEnabled: paymentsEnabled(),
     sourceLang: row.sourceLang,
     data: row.data,
     cardStatus: row.cardStatus,

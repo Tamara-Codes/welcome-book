@@ -127,7 +127,7 @@ export const value = {
 
 export const guideContents = {
   eyebrow: { en: "What's in the guide", hr: 'Što je u vodiču' } as LText,
-  title: { en: 'Everything a guest asks about, already answered.', hr: 'Sve što gost pita, već odgovoreno.' } as LText,
+  title: { en: 'Everything your guests want to know, already answered.', hr: 'Sve što gosta zanima, već je odgovoreno.' } as LText,
   intro: {
     en: 'Beaches, restaurants, shops and useful contacts for your area are already filled in. You only add what is yours, like the Wi-Fi password.',
     hr: 'Plaže, restorani, trgovine i korisni kontakti za Vaše mjesto već su ispunjeni. Vi dodate samo ono što je Vaše, poput Wi-Fi lozinke.',

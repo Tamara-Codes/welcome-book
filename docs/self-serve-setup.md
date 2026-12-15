@@ -29,7 +29,8 @@ All variables are listed in `app/.env.example`.
 
 ## 4. Payments (Stripe)
 
-1. Products → add "Welcome Book", recurring price 49 EUR / year → `STRIPE_PRICE_ID`.
+1. Products → add "Welcome Book", recurring price 55 EUR / year → `STRIPE_PRICE_ID`.
+   If the price changes, create a new Price and set `VITE_PRICE_EUR` to match.
 2. `STRIPE_SECRET_KEY` (test key on Preview, live key on Production).
 3. Developers → Webhooks → endpoint `<site>/api/stripe/webhook`, events
    `checkout.session.completed`, `customer.subscription.updated`,

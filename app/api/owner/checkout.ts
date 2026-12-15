@@ -6,7 +6,7 @@ import { methodNotAllowed, requireUser } from '../_lib/http.js'
 import { originOf, priceId, stripe } from '../_lib/stripe.js'
 
 /* POST /api/owner/checkout { id } → { url } of a Stripe Checkout page for
- * 49 EUR / year. The guide goes live from the webhook once payment succeeds. */
+ * the yearly price (STRIPE_PRICE_ID). The guide goes live from the webhook once payment succeeds. */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST'])
   const user = await requireUser(req, res)

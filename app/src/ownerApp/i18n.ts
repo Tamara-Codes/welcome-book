@@ -1,3 +1,5 @@
+import { PRICE_EUR } from '../product'
+
 /** Owner app UI text. Croatian first (most owners), English for everyone else. */
 export type OwnerLang = 'hr' | 'en'
 
@@ -68,7 +70,7 @@ const strings = {
     hr: 'Kad ste zadovoljni pregledom, platite godišnju pretplatu i vodič je odmah javno dostupan. QR kod možete odmah ispisati, a besplatno vam šaljemo i QR magnet za svaki apartman.',
     en: 'When you are happy with the preview, pay the yearly subscription and your guide goes live straight away. Print the QR code right away, and we also send you a free QR fridge magnet for each apartment.',
   },
-  payButton: { hr: 'Plati 49 € / godišnje i objavi', en: 'Pay €49 / year and go live' },
+  payButton: { hr: `Plati ${PRICE_EUR} € / godišnje i objavi`, en: `Pay €${PRICE_EUR} / year and go live` },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },
   liveTitle: { hr: 'Vaš vodič je objavljen', en: 'Your guide is live' },

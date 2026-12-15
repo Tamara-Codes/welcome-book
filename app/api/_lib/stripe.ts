@@ -1,7 +1,7 @@
 import Stripe from 'stripe'
 
 /* Stripe client. STRIPE_SECRET_KEY: sk_test_… on previews, sk_live_… in
- * production. STRIPE_PRICE_ID: the 49 EUR / year recurring Price. */
+ * production. STRIPE_PRICE_ID: the yearly recurring Price (55 EUR; keep VITE_PRICE_EUR in sync). */
 let client: Stripe | null = null
 
 export function stripe(): Stripe {

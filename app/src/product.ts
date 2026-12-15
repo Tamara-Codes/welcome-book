@@ -20,6 +20,10 @@ export const SITE_URL = (
  *  Unset = published guides are off and every guide loads from its bundled file. */
 export const GUIDE_DATA_URL = (import.meta.env.VITE_GUIDE_DATA_URL as string | undefined)?.trim().replace(/\/+$/, '') || ''
 
+/** Yearly price in EUR, shown in the owner app. Must match the Stripe Price
+ *  behind STRIPE_PRICE_ID (Stripe charges that Price, not this number). */
+export const PRICE_EUR = Number((import.meta.env.VITE_PRICE_EUR as string | undefined)?.trim() || 55)
+
 /** Public URL of one guide — what its QR code points at. */
 export function guideUrl(slug: string): string {
   return `${SITE_URL}/${slug}`

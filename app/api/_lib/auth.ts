@@ -1,4 +1,5 @@
 import { betterAuth } from 'better-auth'
+import { createHash } from 'node:crypto'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { db, schema } from './db.js'
 import { sendEmail } from './email.js'
@@ -25,9 +26,16 @@ const trustedOrigins = [
   process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`,
 ].filter((o): o is string => Boolean(o))
 
+/** BETTER_AUTH_SECRET if set; otherwise derived from the (secret, server-only)
+ *  database URL, so a fresh deployment works without an extra variable.
+ *  Changing either signs every owner out once. */
+const secret =
+  process.env.BETTER_AUTH_SECRET ||
+  createHash('sha256').update(`better-auth:${process.env.DATABASE_URL ?? ''}`).digest('base64')
+
 export const auth = betterAuth({
   basePath: '/api/auth',
-  secret: process.env.BETTER_AUTH_SECRET,
+  secret,
   database: drizzleAdapter(db, { provider: 'pg', schema }),
   trustedOrigins,
   emailAndPassword: {

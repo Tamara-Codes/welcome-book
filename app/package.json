@@ -6,7 +6,7 @@
   "description": "QR-based multilingual digital guest guide for holiday apartments on the Croatian islands Ugljan & Pašman",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/migrate.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "audit:selce": "node scripts/audit-selce-places.mjs",
     "guide:publish": "tsx scripts/publish-guide.ts",

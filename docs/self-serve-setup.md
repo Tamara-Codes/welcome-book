@@ -5,21 +5,21 @@ All variables are listed in `app/.env.example`.
 
 ## 1. Database (Neon)
 
-1. Create a Neon project (free tier). Make a branch called `preview` for Preview
-   deployments; use `main` for Production later.
-2. Vercel → Settings → Environment Variables: `DATABASE_URL` = the branch's
-   connection string (one value per environment).
-3. Create the tables: `cd app && DATABASE_URL=… npm run db:migrate`.
+1. Vercel → Storage → Create Database → Neon (free plan, Frankfurt), connected to
+   the project for Production and Preview. This sets `DATABASE_URL`.
+2. Tables are created automatically: `npm run build` runs `scripts/migrate.mjs`
+   whenever `DATABASE_URL` is set.
 
 ## 2. Guide files (Vercel Blob)
 
-1. Vercel → Storage → create/connect a Blob store (adds `BLOB_READ_WRITE_TOKEN`).
-2. Set `VITE_GUIDE_DATA_URL` to the store's public base URL
-   (`https://<id>.public.blob.vercel-storage.com`).
+The project's existing public Blob store is reused (it provides
+`BLOB_READ_WRITE_TOKEN`). The public base URL is derived from that token at build
+time; set `VITE_GUIDE_DATA_URL` only to override it.
 
 ## 3. Sign-in
 
-- `BETTER_AUTH_SECRET`: `openssl rand -base64 32`
+- `BETTER_AUTH_SECRET` (optional): `openssl rand -base64 32`. Without it, a secret
+  is derived from `DATABASE_URL`.
 - `BETTER_AUTH_URL`: the site URL (Production). Previews are trusted automatically.
 - Password-reset emails: Resend account → `RESEND_API_KEY` and `EMAIL_FROM`
   (e.g. `Welcome Book <hello@your-domain>`, domain verified in Resend).

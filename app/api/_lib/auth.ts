@@ -17,8 +17,10 @@ const google =
     ? { google: { clientId: process.env.GOOGLE_CLIENT_ID, clientSecret: process.env.GOOGLE_CLIENT_SECRET } }
     : undefined
 
-/** Origins allowed to call the auth API: the site, this deployment and its branch alias. */
-const trustedOrigins = [
+/** Origins allowed to call the auth API: the configured site, Vercel's own
+ *  deployment URLs, and the host the request was sent to (same-origin calls
+ *  from whatever preview or domain is serving the app). */
+const configuredOrigins = [
   process.env.BETTER_AUTH_URL,
   process.env.SITE_URL,
   process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`,
@@ -37,7 +39,11 @@ export const auth = betterAuth({
   basePath: '/api/auth',
   secret,
   database: drizzleAdapter(db, { provider: 'pg', schema }),
-  trustedOrigins,
+  trustedOrigins: (request) => {
+    const host = request?.headers.get('x-forwarded-host') ?? request?.headers.get('host')
+    const proto = request?.headers.get('x-forwarded-proto') ?? 'https'
+    return host ? [...configuredOrigins, `${proto}://${host}`] : configuredOrigins
+  },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,

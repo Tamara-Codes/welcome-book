@@ -51,104 +51,127 @@ export const brand = {
 
 export const nav: { label: LText; href: string }[] = [
   { label: { en: 'Demo', hr: 'Demo' }, href: '#demo' },
-  { label: { en: 'How it works', hr: 'Kako radi' }, href: '#kako' },
-  { label: { en: 'Pricing', hr: 'Cijene' }, href: '#cijene' },
+  { label: { en: "What's inside", hr: 'Što je u vodiču' }, href: '#vodic' },
+  { label: { en: 'How it works', hr: 'Kako funkcionira' }, href: '#kako' },
+  { label: { en: 'Pricing', hr: 'Cijena' }, href: '#cijene' },
   { label: { en: 'Contact', hr: 'Kontakt' }, href: '#kontakt' },
 ]
 
 /* ---------- 1. Hero ---------- */
 
 export const hero = {
-  eyebrow: { en: 'Digital guest guide', hr: 'Digitalni vodič za goste' } as LText,
-  /** The headline is split so one word can be set in italic serif. */
-  titleLead: { en: 'Everything your guests need,', hr: 'Sve što Vaši gosti trebaju,' } as LText,
-  titleEmphasis: { en: 'in one place.', hr: 'na jednom mjestu.' } as LText,
+  eyebrow: { en: 'For holiday rental hosts', hr: 'Za iznajmljivače' } as LText,
+  /** The headline is split so the second sentence can be set in italic serif. */
+  titleLead: { en: 'Fewer questions from guests.', hr: 'Manje pitanja od gostiju.' } as LText,
+  titleEmphasis: { en: 'More peace for you.', hr: 'Više mira za Vas.' } as LText,
   subtitle: {
-    en: 'An elegant digital guide guests open via a link before arrival or by scanning a QR code in the apartment — Wi-Fi, house rules, beaches, restaurants and local tips, plus a gentle nudge to leave a review. No app, no sign-up.',
-    hr: 'Elegantan digitalni vodič koji gosti otvaraju linkom prije dolaska ili skeniranjem QR koda u apartmanu — Wi-Fi, kućni red, plaže, restorani i lokalni savjeti, i nježan podsjetnik gostima da ostave recenziju. Bez aplikacije, bez prijave.',
+    en: 'A digital guide for your apartments. Guests scan a QR code and instantly see Wi-Fi, house rules, beaches, restaurants, shops and useful contacts, in their own language. No app, no sign-up.',
+    hr: 'Digitalni vodič za Vaše apartmane. Gosti skeniraju QR kod i odmah vide Wi-Fi, kućni red, plaže, restorane, trgovine i korisne kontakte, na svom jeziku. Bez aplikacije, bez prijave.',
   } as LText,
   primaryCta: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
-  secondaryCta: { en: 'Contact me', hr: 'Kontaktirajte me' } as LText,
+  secondaryCta: { en: 'Contact us', hr: 'Javite nam se' } as LText,
   /** `{price}` is filled in from `pricing.offer.price`, so the price lives in one place. */
   trust: {
-    en: '{price} per year · free QR codes · 9 languages',
-    hr: '{price} godišnje · besplatni QR kodovi · 9 jezika',
+    en: '{price} per year for all your apartments · free QR magnets · 9 languages',
+    hr: '{price} godišnje za sve Vaše apartmane · besplatni magneti s QR kodom · 9 jezika',
   } as LText,
 }
 
-/* ---------- 2. Value lede ---------- */
+/* ---------- 2. Benefits (same four points as the printed flyer) ---------- */
 
 export const value = {
-  eyebrow: { en: 'Why a guide', hr: 'Zašto vodič' } as LText,
-  title: { en: 'Fewer questions. A better first impression.', hr: 'Manje pitanja. Bolji prvi dojam.' } as LText,
+  eyebrow: { en: 'Why a digital guide', hr: 'Zašto digitalni vodič' } as LText,
+  title: { en: 'Guests find the answers themselves.', hr: 'Gosti sami pronađu odgovore.' } as LText,
   intro: {
-    en: 'Instead of messages at all hours and papers scattered in drawers, guests get one tidy link with every answer. You get more time back, and the stay feels considered from the first minute.',
-    hr: 'Umjesto poruka u svako doba i papira po ladicama, gosti dobiju jedan uredan link s odgovorima na sve. Vama ostaje više vremena, a boravak djeluje promišljeno od prve minute.',
+    en: 'Instead of messages at all hours and papers in drawers, guests get one tidy guide with everything they need. You get your time back.',
+    hr: 'Umjesto poruka u svako doba i papira po ladicama, gosti dobiju jedan uredan vodič sa svime što im treba. Vama ostaje više vremena.',
   } as LText,
   points: [
     {
-      icon: 'chat' as IconName,
-      text: { en: 'Fewer repeat questions', hr: 'Manje ponavljanja' } as LText,
+      icon: 'wifi' as IconName,
+      text: { en: 'Everything guests need, in one place', hr: 'Sve što gostima treba na jednom mjestu' } as LText,
       desc: {
-        en: 'Guests find Wi-Fi, parking and house rules themselves — no messages at all hours of the day and night.',
-        hr: 'Gosti sami nađu Wi-Fi, parking i kućni red — bez poruka u svako doba dana i noći.',
-      } as LText,
-    },
-    {
-      icon: 'sparkles' as IconName,
-      text: { en: 'A more professional impression', hr: 'Profesionalniji dojam' } as LText,
-      desc: {
-        en: 'A tidy, branded guide instead of papers in drawers and PDFs buried in email.',
-        hr: 'Uredan, brendiran vodič umjesto papira po ladicama i PDF-ova u mailu.',
+        en: 'Wi-Fi, house rules, beaches, restaurants, shops, useful contacts and getting around.',
+        hr: 'Wi-Fi, kućni red, plaže, restorani, trgovine, korisni kontakti i prijevoz.',
       } as LText,
     },
     {
       icon: 'globe' as IconName,
-      text: { en: '9 languages', hr: '9 jezika' } as LText,
+      text: { en: '9 languages for your guests', hr: '9 jezika za Vaše goste' } as LText,
       desc: {
-        en: 'Guests read the guide in their own language: Croatian, English, German, Italian, Slovenian, Polish, Czech, Hungarian and Slovak.',
-        hr: 'Gosti čitaju vodič na svom jeziku: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački.',
+        en: 'The guide opens in the guest\'s own language: Croatian, English, German, Italian, Slovenian, Polish, Czech, Hungarian and Slovak.',
+        hr: 'Vodič se otvara na jeziku gosta: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački.',
       } as LText,
+      chips: ['HR', 'EN', 'DE', 'IT', 'SL', 'PL', 'CS', 'HU', 'SK'],
     },
     {
-      icon: 'star' as IconName,
-      text: { en: 'An easier path to a review', hr: 'Lakši put do recenzije' } as LText,
+      icon: 'phone' as IconName,
+      text: { en: 'Works on any phone, no app', hr: 'Radi na svakom mobitelu, bez aplikacije' } as LText,
       desc: {
-        en: 'A gentle reminder at the end of the stay guides the guest to a review on Booking, Airbnb or Google.',
-        hr: 'Nježan podsjetnik na kraju boravka vodi gosta do recenzije na Booking, Airbnb ili Google.',
-      } as LText,
-    },
-  ] as { icon: IconName; text: LText; desc: LText }[],
-}
-
-/* ---------- 3. How it works ---------- */
-
-export const howItWorks = {
-  eyebrow: { en: 'How it works', hr: 'Kako radi' } as LText,
-  title: { en: 'From your details to a finished guide in three steps.', hr: 'Od podataka do gotovog vodiča u tri koraka.' } as LText,
-  steps: [
-    {
-      icon: 'chat' as IconName,
-      title: { en: 'You pick what goes in', hr: 'Odaberete što ide u vodič' } as LText,
-      body: {
-        en: 'You get a personal link to a simple form: check the boxes for what you want in your guide (Wi-Fi, house rules, beaches, restaurants…) and add anything of your own.',
-        hr: 'Dobijete osobni link na jednostavan obrazac: označite što želite u vodiču (Wi-Fi, kućni red, plaže, restorani…) i dodate svoje stavke.',
-      } as LText,
-    },
-    {
-      icon: 'sparkles' as IconName,
-      title: { en: 'The guide is built', hr: 'Izrada vodiča' } as LText,
-      body: {
-        en: 'Based on your picks, I put together a tidy, clear guide and a QR code you can print yourself. On top of that, you get one QR code per apartment for free, delivered to a BOX NOW parcel locker.',
-        hr: 'Na temelju Vašeg odabira slažem uredan, pregledan vodič i QR kod koji možete sami isprintati. Uz to Vam besplatno šaljemo po jedan QR kod za svaki apartman u BOX NOW paketomat.',
+        en: 'Guests scan the QR code and the guide opens in the browser. Nothing to download, no sign-up.',
+        hr: 'Gosti skeniraju QR kod i vodič se otvori u pregledniku. Ništa se ne preuzima, nema prijave.',
       } as LText,
     },
     {
       icon: 'qr' as IconName,
-      title: { en: 'Guests scan it', hr: 'Gost skenira' } as LText,
+      text: { en: 'Free QR code magnets', hr: 'Besplatni magneti s QR kodom' } as LText,
+      desc: {
+        en: 'One fridge magnet per apartment, delivered free to a BOX NOW parcel locker. You can also print the QR code yourself.',
+        hr: 'Jedan magnet za hladnjak po apartmanu, besplatno u BOX NOW paketomat. QR kod možete i sami ispisati.',
+      } as LText,
+    },
+  ] as { icon: IconName; text: LText; desc: LText; chips?: string[] }[],
+}
+
+/* ---------- 2b. What's in the guide (the app's real section names) ---------- */
+
+export const guideContents = {
+  eyebrow: { en: "What's in the guide", hr: 'Što je u vodiču' } as LText,
+  title: { en: 'Everything a guest asks about, already answered.', hr: 'Sve što gost pita, već odgovoreno.' } as LText,
+  intro: {
+    en: 'Beaches, restaurants, shops and useful contacts for your area are already filled in. You only add what is yours, like the Wi-Fi password.',
+    hr: 'Plaže, restorani, trgovine i korisni kontakti za Vaše mjesto već su ispunjeni. Vi dodate samo ono što je Vaše, poput Wi-Fi lozinke.',
+  } as LText,
+  items: [
+    { icon: 'wifi' as IconName, title: { en: 'Wi-Fi', hr: 'Wi-Fi' } as LText, desc: { en: 'Network and password, one tap to copy.', hr: 'Mreža i lozinka, kopiranje jednim dodirom.' } as LText },
+    { icon: 'rules' as IconName, title: { en: 'House rules', hr: 'Kućni red' } as LText, desc: { en: 'Check-in and check-out, quiet hours, waste sorting.', hr: 'Dolazak i odlazak, tišina, odvajanje otpada.' } as LText },
+    { icon: 'beach' as IconName, title: { en: 'Beaches', hr: 'Plaže' } as LText, desc: { en: 'The nearest beaches, with distance and directions.', hr: 'Najbliže plaže, s udaljenošću i uputama.' } as LText },
+    { icon: 'restaurant' as IconName, title: { en: 'Restaurants', hr: 'Restorani' } as LText, desc: { en: 'Restaurants, taverns and cafés nearby.', hr: 'Restorani, konobe i kafići u blizini.' } as LText },
+    { icon: 'bike' as IconName, title: { en: 'Activities & rentals', hr: 'Aktivnosti i najam' } as LText, desc: { en: 'Boat, bike and scooter rentals, trips and activities.', hr: 'Najam brodica, bicikala i skutera, izleti i aktivnosti.' } as LText },
+    { icon: 'shop' as IconName, title: { en: 'Shops', hr: 'Trgovine' } as LText, desc: { en: 'Supermarkets, bakery, pharmacy and ATM.', hr: 'Trgovine, pekara, ljekarna i bankomat.' } as LText },
+    { icon: 'phone' as IconName, title: { en: 'Useful contacts', hr: 'Korisni kontakti' } as LText, desc: { en: 'Your number, emergency services, doctor, taxi.', hr: 'Vaš broj, hitne službe, liječnik, taksi.' } as LText },
+    { icon: 'ferry' as IconName, title: { en: 'Arrival & getting around', hr: 'Dolazak i prijevoz' } as LText, desc: { en: 'Ferries, buses, airport and parking.', hr: 'Trajekti, autobusi, zračna luka i parking.' } as LText },
+  ] as { icon: IconName; title: LText; desc: LText }[],
+}
+
+/* ---------- 3. How it works (same three steps as the printed flyer) ---------- */
+
+export const howItWorks = {
+  eyebrow: { en: 'How it works', hr: 'Kako funkcionira' } as LText,
+  title: { en: 'From your details to a finished guide in three steps.', hr: 'Od Vaših podataka do gotovog vodiča u tri koraka.' } as LText,
+  steps: [
+    {
+      icon: 'wifi' as IconName,
+      title: { en: 'You enter your Wi-Fi password', hr: 'Upišete svoju Wi-Fi lozinku' } as LText,
       body: {
-        en: 'Guests open the link or scan the QR code and instantly have everything in front of them — no app, no sign-up.',
-        hr: 'Gosti otvore link ili skeniraju QR kod i odmah imaju sve pred sobom — bez aplikacije i bez prijave.',
+        en: 'Beaches, restaurants, shops and useful contacts are already filled in for you. Change only what you want.',
+        hr: 'Plaže, restorani, trgovine i korisni kontakti već su ispunjeni za Vas. Promijenite samo ono što želite.',
+      } as LText,
+    },
+    {
+      icon: 'globe' as IconName,
+      title: { en: 'Your guide is ready right away, in 9 languages', hr: 'Vaš vodič je odmah gotov, na 9 jezika' } as LText,
+      body: {
+        en: 'You can print the QR code yourself, and we deliver fridge magnets with the QR code for free, one per apartment, to a BOX NOW parcel locker.',
+        hr: 'QR kod možete sami ispisati, a magnete za hladnjak s QR kodom dostavljamo Vam besplatno, jedan za svaki apartman, u BOX NOW paketomat.',
+      } as LText,
+    },
+    {
+      icon: 'qr' as IconName,
+      title: { en: 'Guests find everything themselves', hr: 'Gosti sve pronađu sami' } as LText,
+      body: {
+        en: 'They scan the QR code and the guide opens in their language, with no app and no sign-up. The guide also reminds them to leave you a review.',
+        hr: 'Skeniraju QR kod i vodič se otvori na njihovom jeziku, bez aplikacije i bez prijave. Vodič ih također podsjeti da Vam ostave recenziju.',
       } as LText,
     },
   ] as { icon: IconName; title: LText; body: LText }[],
@@ -163,8 +186,8 @@ export const demoGuide = {
   eyebrow: { en: 'Sample guide', hr: 'Primjer vodiča' } as LText,
   sectionTitle: { en: "This is how your guests see the guide", hr: 'Ovako Vaši gosti vide vodič' } as LText,
   sectionIntro: {
-    en: 'This is a sample guide for "Apartmani Mila" in Njivice on Krk. Yours is built from your details and recommendations — this is just an illustration.',
-    hr: 'Ovo je primjer vodiča za „Apartmani Mila“ u Njivicama na Krku. Vaš radim s Vašim podacima i preporukama — ovo je samo prikaz.',
+    en: 'This is a sample guide for "Apartmani Mila" in Njivice on Krk. Yours is made with your details and recommendations — this is just an illustration.',
+    hr: 'Ovo je primjer vodiča za „Apartmani Mila“ u Njivicama na Krku. Vaš je napravljen s Vašim podacima i preporukama — ovo je samo prikaz.',
   } as LText,
   /** Short bullets shown beside the phone preview. */
   highlights: [
@@ -296,23 +319,25 @@ export const pricing = {
   eyebrow: { en: 'Pricing', hr: 'Cijena' } as LText,
   title: { en: 'One price, no hidden costs.', hr: 'Jedna cijena, bez skrivenih troškova.' } as LText,
   intro: {
-    en: 'A flat yearly price for your guide, whether you rent out one apartment or ten.',
-    hr: 'Jedna godišnja cijena za Vaš vodič, bez obzira imate li jedan apartman ili deset.',
+    en: 'The same yearly price whether you rent out one apartment or ten.',
+    hr: 'Ista godišnja cijena imate li jedan apartman ili deset.',
   } as LText,
   offer: {
-    name: { en: 'Digital guest guide', hr: 'Digitalni vodič za goste' } as LText,
-    price: '€55',
-    unit: { en: '/ year', hr: '/ godišnje' } as LText,
-    flatNote: { en: 'Same price for any number of apartments', hr: 'Ista cijena za bilo koji broj apartmana' } as LText,
+    label: { en: 'One price', hr: 'Jedna cijena' } as LText,
+    /** Written the local way: "€55" in English, "55 €" in Croatian. */
+    price: { en: '€55', hr: '55 €' } as LText,
+    unit: { en: 'per year', hr: 'godišnje' } as LText,
+    forAll: { en: 'for all your apartments', hr: 'za sve Vaše apartmane' } as LText,
     included: [
       { en: 'One guide for all your apartments', hr: 'Jedan vodič za sve Vaše apartmane' },
       { en: 'Guide in 9 languages: Croatian, English, German, Italian, Slovenian, Polish, Czech, Hungarian and Slovak', hr: 'Vodič na 9 jezika: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački' },
-      { en: 'QR code you can print yourself', hr: 'QR kod koji možete sami isprintati' },
-      { en: 'One free QR code per apartment, delivered to a BOX NOW parcel locker', hr: 'Besplatan QR kod za svaki apartman, dostava u BOX NOW paketomat' },
+      { en: 'Works on any phone, no app', hr: 'Radi na svakom mobitelu, bez aplikacije' },
+      { en: 'QR code you can print yourself', hr: 'QR kod koji možete sami ispisati' },
+      { en: 'Free fridge magnet with the QR code for each apartment, delivered to a BOX NOW parcel locker', hr: 'Besplatan magnet za hladnjak s QR kodom za svaki apartman, dostava u BOX NOW paketomat' },
       { en: 'Gentle review reminder', hr: 'Nježan podsjetnik za recenziju' },
     ] as LText[],
   },
-  cta: { en: 'Get in touch', hr: 'Javite se' } as LText,
+  cta: { en: 'Get in touch', hr: 'Javite nam se' } as LText,
 }
 
 /* ---------- 6. Review reminder (ethical wording) ---------- */
@@ -337,15 +362,15 @@ export const contact = {
 export const formCopy = {
   title: { en: 'Send a short message', hr: 'Pošaljite kratku poruku' } as LText,
   description: {
-    en: "Just your name, email and a few words about your property is enough. I'll get back to you within 24h.",
-    hr: 'Dovoljno je ime, e-mail i par riječi o Vašem objektu. Javit ću Vam se kroz 24h.',
+    en: "Just your name, email and a few words about your property is enough. We'll get back to you within 24h.",
+    hr: 'Dovoljno je ime, e-mail i par riječi o Vašem objektu. Javit ćemo Vam se kroz 24h.',
   } as LText,
   submit: { en: 'Send message', hr: 'Pošalji poruku' } as LText,
   submitting: { en: 'Sending…', hr: 'Šaljem…' } as LText,
-  success: { en: "Thank you! Your message has been sent. I'll get back to you within 24h.", hr: 'Hvala! Poruka je poslana. Javit ću Vam se kroz 24h.' } as LText,
+  success: { en: "Thank you! Your message has been sent. We'll get back to you within 24h.", hr: 'Hvala! Poruka je poslana. Javit ćemo Vam se kroz 24h.' } as LText,
   successMailto: {
-    en: "Your email app will open with a pre-filled message — just send it and I'll get back to you within 24h.",
-    hr: 'Otvorit će se Vaša aplikacija za e-mail s pripremljenom porukom — samo je pošaljite i javit ću Vam se kroz 24h.',
+    en: "Your email app will open with a pre-filled message — just send it and we'll get back to you within 24h.",
+    hr: 'Otvorit će se Vaša aplikacija za e-mail s pripremljenom porukom — samo je pošaljite i javit ćemo Vam se kroz 24h.',
   } as LText,
   error: { en: 'Something went wrong. Please try again in a moment.', hr: 'Nešto je pošlo po zlu. Pokušajte ponovno za trenutak.' } as LText,
   requiredHint: { en: 'Fields marked with * are required.', hr: 'Polja označena s * su obavezna.' } as LText,
@@ -414,13 +439,16 @@ export const phonePreview = {
     { icon: 'rules' as IconName, label: { en: 'House rules', hr: 'Kućni red' } as LText },
     { icon: 'beach' as IconName, label: { en: 'Beaches', hr: 'Plaže' } as LText },
     { icon: 'restaurant' as IconName, label: { en: 'Restaurants', hr: 'Restorani' } as LText },
+    { icon: 'bike' as IconName, label: { en: 'Activities & rentals', hr: 'Aktivnosti i najam' } as LText },
     { icon: 'shop' as IconName, label: { en: 'Shops', hr: 'Trgovine' } as LText },
+    { icon: 'phone' as IconName, label: { en: 'Useful contacts', hr: 'Korisni kontakti' } as LText },
+    { icon: 'ferry' as IconName, label: { en: 'Arrival & getting around', hr: 'Dolazak i prijevoz' } as LText },
   ] as { icon: IconName; label: LText }[],
   nav: [
     { icon: 'home' as IconName, label: { en: 'Home', hr: 'Početna' } as LText, active: true },
     { icon: 'info' as IconName, label: { en: 'Info', hr: 'Info' } as LText },
-    { icon: 'compass' as IconName, label: { en: 'Explore', hr: 'Otkrij' } as LText },
-    { icon: 'phone' as IconName, label: { en: 'Contact', hr: 'Kontakt' } as LText },
+    { icon: 'compass' as IconName, label: { en: 'Explore', hr: 'Istraži' } as LText },
+    { icon: 'phone' as IconName, label: { en: 'Contacts', hr: 'Kontakti' } as LText },
   ] as { icon: IconName; label: LText; active?: boolean }[],
   quickAccess: { en: 'Quick access', hr: 'Brzi pristup' } as LText,
   welcomeBold: { en: 'Welcome! ', hr: 'Dobrodošli! ' } as LText,

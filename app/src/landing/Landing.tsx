@@ -9,6 +9,7 @@ import {
   hero,
   value,
   howItWorks,
+  guideContents,
   demoCta,
   pricing,
   reviewFeature,
@@ -122,6 +123,7 @@ function LandingPage() {
       <main>
         <Hero />
         <ValueSection />
+        <GuideContents />
         <HowItWorks />
         <DemoBand />
         <Pricing />
@@ -237,8 +239,8 @@ function Hero() {
             className="lp-rise mt-6 font-fraunces text-[2.6rem] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-6xl"
             style={{ animationDelay: '120ms' }}
           >
-            {t(hero.titleLead)}{' '}
-            <span className="italic text-clay-600">{t(hero.titleEmphasis)}</span>
+            {t(hero.titleLead)}
+            <span className="block italic text-clay-600">{t(hero.titleEmphasis)}</span>
           </h1>
           <p
             className="lp-rise mt-6 max-w-xl font-hanken text-lg leading-relaxed text-ink/70"
@@ -270,7 +272,7 @@ function Hero() {
             style={{ animationDelay: '420ms' }}
           >
             <Icon name="check" className="h-4 w-4 shrink-0 text-clay-500" strokeWidth={2.5} />
-            {t(hero.trust).replace('{price}', pricing.offer.price)}
+            {t(hero.trust).replace('{price}', t(pricing.offer.price))}
           </p>
         </div>
 
@@ -330,6 +332,53 @@ function ValueSection() {
               </span>
               <h3 className="mt-5 font-fraunces text-lg font-medium text-ink">{t(p.text)}</h3>
               <p className="mt-2 font-hanken text-sm leading-relaxed text-ink/60">{t(p.desc)}</p>
+              {p.chips && (
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {p.chips.map((c) => (
+                    <span key={c} className="rounded-md bg-sea-50 px-2 py-0.5 font-hanken text-[11px] font-bold tracking-wide text-sea-700">
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </Reveal>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  )
+}
+
+/* ---------- What's in the guide ---------- */
+
+function GuideContents() {
+  const { t } = useLandingLang()
+  return (
+    <section id="vodic" className="scroll-mt-24 border-b border-ink/10 bg-shell-100 py-20 sm:py-28">
+      <Container>
+        <Reveal className="max-w-2xl">
+          <Eyebrow>{t(guideContents.eyebrow)}</Eyebrow>
+          <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]">
+            {t(guideContents.title)}
+          </h2>
+          <p className="mt-4 font-hanken text-lg leading-relaxed text-ink/70">{t(guideContents.intro)}</p>
+        </Reveal>
+
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {guideContents.items.map((item, i) => (
+            <Reveal
+              as="li"
+              key={item.title.en}
+              delay={(i % 4) * 70}
+              className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-white p-5"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sea-50 text-sea-600">
+                <Icon name={item.icon} className="h-[22px] w-[22px]" />
+              </span>
+              <span>
+                <span className="block font-hanken text-[15px] font-semibold text-ink">{t(item.title)}</span>
+                <span className="mt-1 block font-hanken text-sm leading-relaxed text-ink/60">{t(item.desc)}</span>
+              </span>
             </Reveal>
           ))}
         </ul>
@@ -453,16 +502,14 @@ function Pricing() {
 
         <Reveal className="mx-auto mt-12 max-w-md">
           <div className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-ink bg-ink px-8 pb-8 pt-10 text-center text-shell shadow-[0_28px_48px_-24px_rgba(12,74,110,0.7)]">
-            <p className="font-hanken text-base font-semibold text-shell/85">{t(pricing.offer.name)}</p>
-            <p className="mt-2 flex items-baseline justify-center gap-2">
+            <p className="font-hanken text-xs font-bold uppercase tracking-[0.2em] text-sea-300">{t(pricing.offer.label)}</p>
+            <p className="mt-4 flex items-baseline justify-center gap-2.5">
               <span className="font-fraunces text-7xl font-medium leading-none tracking-tight text-shell sm:text-8xl">
-                {pricing.offer.price}
+                {t(pricing.offer.price)}
               </span>
-              <span className="font-hanken text-base font-medium text-shell/60">{t(pricing.offer.unit)}</span>
+              <span className="font-hanken text-lg font-semibold text-sea-300">{t(pricing.offer.unit)}</span>
             </p>
-            <span className="mt-5 rounded-full bg-clay-500 px-3.5 py-1.5 font-hanken text-[11px] font-bold uppercase tracking-wider text-white">
-              {t(pricing.offer.flatNote)}
-            </span>
+            <p className="mt-5 font-hanken text-xl font-medium text-shell">{t(pricing.offer.forAll)}</p>
             <ul className="mt-7 w-full space-y-3 border-t border-white/10 pt-6 text-left">
               {pricing.offer.included.map((item) => (
                 <li key={item.en} className="flex items-start gap-3 font-hanken text-[15px] text-shell/85">

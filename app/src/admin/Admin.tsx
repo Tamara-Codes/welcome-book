@@ -7,7 +7,7 @@ import { ErrorNote, Shell } from '../ownerApp/Shell'
 
 /* ============================================================================
  *  🛠️  ADMIN — /admin (the API checks ADMIN_EMAILS)
- *  Every owner guide, newest first: who, status, payment, printed-card queue,
+ *  Every owner guide, newest first: who, status, payment, QR magnet orders,
  *  QR downloads for the printer, and manual go-live / pause.
  *  English only — internal page.
  * ========================================================================== */
@@ -22,6 +22,7 @@ interface AdminRow {
   paidUntil: string | null
   paymentNote: string | null
   cardStatus: 'none' | 'requested' | 'ordered' | 'sent'
+  cardQuantity: number
   cardDelivery: string | null
   createdAt: string
   publishedAt: string | null
@@ -86,7 +87,7 @@ export default function Admin() {
       <div className="mt-3 flex flex-wrap gap-2">
         {(['all', 'cards', 'live', 'draft', 'renewal'] as Filter[]).map((f) => (
           <button key={f} onClick={() => setFilter(f)} className={`rounded-full px-3 py-1 text-sm font-semibold ${filter === f ? 'bg-sea-600 text-white' : 'bg-white text-slate-600'}`}>
-            {{ all: 'All', cards: 'Cards to send', live: 'Live', draft: 'Drafts (unpaid)', renewal: 'Renewing in 30 days' }[f]} ({count(f)})
+            {{ all: 'All', cards: 'Magnets to send', live: 'Live', draft: 'Drafts (unpaid)', renewal: 'Renewing in 30 days' }[f]} ({count(f)})
           </button>
         ))}
       </div>
@@ -122,7 +123,7 @@ export default function Admin() {
               </div>
             </div>
             <div className="text-sm">
-              <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Printed card: {r.cardStatus}</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">QR magnets: {r.cardStatus}{r.cardStatus !== 'none' && ` · ${r.cardQuantity} pcs`}</div>
               {r.cardDelivery && <div className="mt-1 whitespace-pre-line text-xs text-slate-700">{r.cardDelivery}</div>}
               <div className="mt-2 flex flex-wrap gap-1">
                 {r.cardStatus === 'requested' && <button className="rounded-lg bg-sea-600 px-2 py-1 text-xs font-semibold text-white" onClick={() => act({ id: r.id, action: 'card', cardStatus: 'ordered' })}>Mark ordered</button>}

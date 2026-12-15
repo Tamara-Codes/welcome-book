@@ -10,7 +10,7 @@ import { getSession, isAdminEmail, methodNotAllowed } from '../_lib/http.js'
  *  GET  /api/admin/properties → every owner guide with owner + payment + card
  *  POST /api/admin/properties { id, action, … }
  *       action: 'golive' (by hand, with a note — e.g. bank transfer),
- *               'pause', 'card' (cardStatus: ordered | sent | none)
+ *               'pause', 'card' (magnet order status: ordered | sent | none)
  * ========================================================================== */
 
 const Action = z.discriminatedUnion('action', [
@@ -34,6 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         paidUntil: schema.property.paidUntil,
         paymentNote: schema.property.paymentNote,
         cardStatus: schema.property.cardStatus,
+        cardQuantity: schema.property.cardQuantity,
         cardDelivery: schema.property.cardDelivery,
         createdAt: schema.property.createdAt,
         publishedAt: schema.property.publishedAt,

@@ -6,7 +6,7 @@ Setup steps: `docs/self-serve-setup.md`.
 
 Owners do everything themselves: sign up, build their guide, pay 49 EUR/year
 through Stripe, and go live with a QR code. The admin page is for visibility and
-printed-card orders.
+QR magnet orders.
 
 Owner flow:
 
@@ -17,7 +17,7 @@ Owner flow:
    rules. Sees a **private preview** of their real guide.
 4. Clicks **Pay and go live** → Stripe Checkout, 49 EUR/year, no trial.
 5. Payment confirmed by Stripe's webhook → the guide is public at `/<slug>`, the owner
-   downloads a printable QR PDF, and can optionally order a printed card.
+   downloads a printable QR PDF, and can order free QR fridge magnets (one per apartment).
 
 **Product name and domain live in one file** (`app/src/product.ts`: `PRODUCT_NAME`,
 `SITE_URL`, support email), so a rename is a one-line change.
@@ -79,9 +79,9 @@ property
   sub_status    text       -- mirrors Stripe: active | past_due | canceled | none
   paid_until    timestamptz -- Stripe current_period_end
   payment_note  text       -- for guides activated by hand from /admin
-  wants_card    boolean    -- printed QR card requested
+  card_status   'none' | 'requested' | 'ordered' | 'sent'   -- free QR fridge magnets
+  card_quantity int        -- magnets: one per apartment
   card_delivery text       -- address or Box Now locker
-  card_status   'none' | 'ordered' | 'sent'
   created_at, updated_at, published_at
 ```
 
@@ -115,9 +115,10 @@ emails via Resend's free tier) and "Continue with Google". Runs only on `/app` a
   **PDF** (A6 card plus an A4 sheet of 4, "Scan for your guest guide" in several
   languages, styled like `flyer/qr-hosnjak-card.png`). Built in the browser with
   `qrcode` + `pdf-lib`. No server cost.
-- **Printed card, optional:** the owner ticks "post me a printed card" and enters an
-  address or Box Now locker. It shows on `/admin` with the same QR download for the
-  printer and `ordered` → `sent` buttons.
+- **Free QR fridge magnets, one per apartment:** the owner enters how many
+  apartments they have and an address or Box Now locker. The order shows on
+  `/admin` with the quantity, the QR download for the printer and `ordered` →
+  `sent` buttons.
 
 ## 6. Translation (9 languages)
 
@@ -146,7 +147,7 @@ Neon branch for preview data. Nothing reaches production until it's approved.
 | M2 | Sign-in + draft | Neon, Drizzle, Better Auth at `/app`; owner picks town and slug and gets a draft with private preview. |
 | M3 | Settings editor | Sections, host, Wi-Fi, check-in/out, house rules; auto-translate on save. |
 | M4 | Stripe | Checkout, webhook, portal; payment publishes the guide; pause on cancel/failure. |
-| M5 | Admin + QR | `/admin` owner list and statuses, manual go-live, printed-card queue; owner QR PDF. Then launch. |
+| M5 | Admin + QR | `/admin` owner list and statuses, manual go-live, QR magnet orders; owner QR PDF. Then launch. |
 
 Neon note: guests are on the CDN, so the DB only wakes for owner sessions and the
 admin page. That is well inside the free tier.

@@ -1,0 +1,1 @@
+ALTER TABLE "property" ADD COLUMN "card_quantity" integer DEFAULT 1 NOT NULL;

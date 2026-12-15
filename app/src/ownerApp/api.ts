@@ -16,6 +16,7 @@ export interface OwnerProperty {
 export interface OwnerPropertyDetail extends OwnerProperty {
   sourceLang: Lang
   cardStatus: 'none' | 'requested' | 'ordered' | 'sent'
+  cardQuantity: number
   cardDelivery: string | null
   publishedAt: string | null
 }
@@ -52,8 +53,8 @@ export const api = {
     }),
   checkout: (id: string) => call<{ url: string }>('owner/checkout', { method: 'POST', body: JSON.stringify({ id }) }),
   portal: (id: string) => call<{ url: string }>('owner/portal', { method: 'POST', body: JSON.stringify({ id }) }),
-  requestCard: (id: string, delivery: string) =>
-    call<{ cardStatus: string }>('owner/card', { method: 'POST', body: JSON.stringify({ id, delivery }) }),
+  requestCard: (id: string, quantity: number, delivery: string) =>
+    call<{ cardStatus: string }>('owner/card', { method: 'POST', body: JSON.stringify({ id, quantity, delivery }) }),
   checkSlug: (q: { slug?: string; name?: string }) =>
     call<{ slug: string; ok: boolean; reason?: 'invalid' | 'taken' }>(
       `owner/slug?${new URLSearchParams(q as Record<string, string>).toString()}`,

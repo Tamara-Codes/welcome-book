@@ -44,14 +44,14 @@ Test card on Preview: `4242 4242 4242 4242`, any future date, any CVC.
 
 - `GEMINI_API_KEY` (already used by the analytics report).
 - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (already set) — pings on new live
-  guides and printed-card requests.
+  guides and QR magnet orders.
 - `ADMIN_EMAILS`: the admin's email. Sign up at `/app` with it once, then open `/admin`.
 
 ## 6. Name and domain
 
 `VITE_PRODUCT_NAME` and `VITE_SITE_URL` (defaults in `app/src/product.ts`). QR
 codes point at `<VITE_SITE_URL>/<slug>`, so set the final domain before printing
-real cards.
+QR codes or magnets.
 
 ## Local development
 

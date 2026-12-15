@@ -1,4 +1,4 @@
-import { boolean, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import { boolean, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
 
 /* ============================================================================
  *  🗄️  DATABASE SCHEMA (Neon Postgres, Drizzle)
@@ -89,8 +89,10 @@ export const property = pgTable('property', {
   /** Free-text note for guides activated by hand (bank transfer, existing customer…). */
   paymentNote: text('payment_note'),
 
-  /* -- Optional printed QR card -- */
+  /* -- Free QR fridge magnets, one per apartment (column names say "card") -- */
   cardStatus: text('card_status').$type<CardStatus>().notNull().default('none'),
+  /** How many magnets: one per apartment. */
+  cardQuantity: integer('card_quantity').notNull().default(1),
   /** Postal address or Box Now locker. */
   cardDelivery: text('card_delivery'),
 

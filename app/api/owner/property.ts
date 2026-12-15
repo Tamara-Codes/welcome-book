@@ -68,6 +68,7 @@ function toClient(row: typeof schema.property.$inferSelect) {
     sourceLang: row.sourceLang,
     data: row.data,
     cardStatus: row.cardStatus,
+    cardQuantity: row.cardQuantity,
     cardDelivery: row.cardDelivery,
     updatedAt: row.updatedAt,
     publishedAt: row.publishedAt,

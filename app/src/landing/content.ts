@@ -143,12 +143,12 @@ export const howItWorks = {
     },
     {
       icon: 'check' as IconName,
-      title: 'Pogledajte ga, pa objavite',
+      title: 'Objavite kad ste zadovoljni',
       body: 'Vodič odmah vidite na mobitelu, na 9 jezika. Kad ste zadovoljni, objavite ga i platite. Tada proradi QR kod, a magnete za hladnjak dostavljamo besplatno, jedan za svaki apartman, u BOX NOW paketomat.',
     },
     {
       icon: 'qr' as IconName,
-      title: 'Gosti skeniraju, a Vi imate mir',
+      title: 'Gosti imaju sve na jednom mjestu',
       body: 'Skeniraju QR kod i vodič se otvori na njihovom jeziku, bez aplikacije i bez prijave. Vodič ih također podsjeti da Vam ostave recenziju.',
     },
   ] as { icon: IconName; title: string; body: string }[],

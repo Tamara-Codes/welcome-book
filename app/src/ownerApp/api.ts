@@ -1,0 +1,61 @@
+import type { Property } from '../data/content'
+import type { Lang } from '../i18n/types'
+
+/** One owner guide as the owner app sees it. */
+export interface OwnerProperty {
+  id: string
+  slug: string
+  status: 'draft' | 'live' | 'paused'
+  subStatus: string
+  paidUntil: string | null
+  data: Property
+  updatedAt: string
+}
+
+/** Full detail of one guide, for the editor. */
+export interface OwnerPropertyDetail extends OwnerProperty {
+  sourceLang: Lang
+  cardStatus: 'none' | 'requested' | 'ordered' | 'sent'
+  cardDelivery: string | null
+  publishedAt: string | null
+}
+
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    public code: string,
+  ) {
+    super(code)
+  }
+}
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`/api/${path}`, {
+    ...init,
+    headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+    credentials: 'same-origin',
+  })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new ApiError(res.status, (body as { error?: string }).error ?? 'error')
+  return body as T
+}
+
+export const api = {
+  listProperties: () => call<{ properties: OwnerProperty[] }>('owner/properties').then((r) => r.properties),
+  createProperty: (input: { name: string; island: string; slug: string }) =>
+    call<{ id: string; slug: string }>('owner/properties', { method: 'POST', body: JSON.stringify(input) }),
+  getProperty: (id: string) => call<OwnerPropertyDetail>(`owner/property?id=${id}`),
+  saveProperty: (id: string, data: Property, sourceLang: Lang) =>
+    call<OwnerPropertyDetail & { translationPending: boolean; published: boolean }>(`owner/property?id=${id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ data, sourceLang }),
+    }),
+  checkout: (id: string) => call<{ url: string }>('owner/checkout', { method: 'POST', body: JSON.stringify({ id }) }),
+  portal: (id: string) => call<{ url: string }>('owner/portal', { method: 'POST', body: JSON.stringify({ id }) }),
+  requestCard: (id: string, delivery: string) =>
+    call<{ cardStatus: string }>('owner/card', { method: 'POST', body: JSON.stringify({ id, delivery }) }),
+  checkSlug: (q: { slug?: string; name?: string }) =>
+    call<{ slug: string; ok: boolean; reason?: 'invalid' | 'taken' }>(
+      `owner/slug?${new URLSearchParams(q as Record<string, string>).toString()}`,
+    ),
+}

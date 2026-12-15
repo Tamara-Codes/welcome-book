@@ -1,0 +1,152 @@
+# Self-serve owner app: architecture
+
+Setup steps: `docs/self-serve-setup.md`.
+
+## Goal
+
+Owners do everything themselves: sign up, build their guide, pay 49 EUR/year
+through Stripe, and go live with a QR code. The admin page is for visibility and
+printed-card orders.
+
+Owner flow:
+
+1. Tries the public demo guide (`/mila`).
+2. Signs up at `/app`, picks their town from a drop-down (the 4 towns with content
+   today: Krk, Crikvenica, Selce, Ždrelac) and a web address (slug).
+3. Fills in settings: which sections to show, host contact, Wi-Fi, check-in/out, house
+   rules, apartments and photos. Sees a **private preview** of their real guide.
+4. Clicks **Pay and go live** → Stripe Checkout, 49 EUR/year, no trial.
+5. Payment confirmed by Stripe's webhook → the guide is public at `/<slug>`, the owner
+   downloads a printable QR PDF, and can optionally order a printed card.
+
+**Product name and domain live in one file** (`app/src/product.ts`: `PRODUCT_NAME`,
+`SITE_URL`, support email), so a rename is a one-line change.
+
+Hard constraints:
+
+- The live guides (`mila`, `apartmanihosnjak`, `adria`, `selce`, `apartmani-sonia`,
+  `beach-villa-selce`, `zdrelac`) keep working unchanged, from today's files.
+- Guests never touch the database. Only owner edits and the admin page do.
+- Neon free tier is the cost target. Vercel Pro is already in place.
+- Keep the 9 languages: en, hr, de, it, sl, pl, cs, hu, sk.
+
+## How it fits today's code
+
+The guide is a Vite + React SPA on Vercel. `src/data/content.ts` holds the `Property`
+type and a `properties` registry; `resolveProperty(slug)` merges a property with its
+island and applies `exclude` / `override` / `extra`. Photo uploads to Vercel Blob
+(`api/upload.ts`), Gemini (`api/_lib/gemini.ts`) and Telegram (`api/_lib/telegram.ts`)
+already exist.
+
+**An owner's guide is the same `Property` object, stored as JSON instead of a `.ts`
+file.** Views, islands and `resolveProperty` don't change.
+
+## 1. Guide pages: cached file, no database
+
+```
+Payment confirmed / owner saves a live guide
+   ──► API ──► Neon (source of truth)
+            └─► writes guides/<slug>.json to Vercel Blob (public CDN)
+
+Guest opens /<slug> ──► static SPA ──► fetch guides/<slug>.json from the CDN
+                                       └─ 404? ──► bundled property file (today's guides)
+                                                   └─ none? ──► not found
+```
+
+- The JSON file is written only when a guide is live. Drafts never get one, so an
+  unpaid guide is never public.
+- The file holds the unresolved `Property`; the browser merges it with the bundled
+  island file like today, so island improvements still reach everyone.
+- CDN cache about 60 s, so an owner's edits show within a minute.
+- The guide never calls `/api` and never wakes Neon.
+- Pausing a guide (unpaid renewal) writes `{ "status": "paused" }` and the guide
+  shows a friendly "unavailable, contact your host" page.
+- Reserved slugs: `app`, `admin`, `api`, `pick`, plus the existing file slugs.
+
+## 2. Data model (Neon Postgres, Drizzle, `@neondatabase/serverless` HTTP driver)
+
+Auth tables (`user`, `session`, `account`, `verification`) come from Better Auth.
+
+```
+property
+  id            uuid pk
+  owner_id      fk user
+  slug          text unique
+  status        'draft' | 'live' | 'paused'
+  data          jsonb      -- exactly the Property type, validated with zod
+  source_lang   text       -- language the owner types in (usually hr)
+  stripe_customer_id, stripe_subscription_id
+  sub_status    text       -- mirrors Stripe: active | past_due | canceled | none
+  paid_until    timestamptz -- Stripe current_period_end
+  payment_note  text       -- for guides activated by hand from /admin
+  wants_card    boolean    -- printed QR card requested
+  card_delivery text       -- address or Box Now locker
+  card_status   'none' | 'ordered' | 'sent'
+  created_at, updated_at, published_at
+```
+
+One table for the business side. Section choice: new optional `Property.sections`
+(default all) plus the existing `exclude` list for individual island cards.
+
+## 3. Sign-in
+
+**Better Auth** in the same Neon DB: email + password (with verification and reset
+emails via Resend's free tier) and "Continue with Google". Runs only on `/app` and
+`/admin`. Admin access is an email allowlist (`ADMIN_EMAILS`).
+
+## 4. Payment (Stripe Checkout, automatic)
+
+- One Stripe Product, one Price: 49 EUR / year, recurring. One subscription per guide
+  (one building = one address and QR), any number of apartments in it.
+- **Pay and go live** creates a Checkout Session (`mode: subscription`) and redirects.
+- Webhook `/api/stripe/webhook` (signature-verified) handles
+  `checkout.session.completed` → status `live`, publish the cached file, Telegram ping
+  to the admin; `customer.subscription.updated|deleted` and `invoice.payment_failed` →
+  update `sub_status`/`paid_until`, pause or resume the guide.
+- Stripe Customer Portal for card changes, invoices and cancel.
+- Stripe sends renewal reminders and receipts (enable in Billing settings).
+- Admin can still **Go live by hand** with a note, for the existing customer or anyone
+  paying by bank transfer.
+- VAT: turn on Stripe Tax or check with the accountant before going live.
+
+## 5. QR codes
+
+- **Right after payment**, the owner dashboard offers PNG, SVG and a print-ready
+  **PDF** (A6 card plus an A4 sheet of 4, "Scan for your guest guide" in several
+  languages, styled like `flyer/qr-hosnjak-card.png`). Built in the browser with
+  `qrcode` + `pdf-lib`. No server cost.
+- **Printed card, optional:** the owner ticks "post me a printed card" and enters an
+  address or Box Now locker. It shows on `/admin` with the same QR download for the
+  printer and `ordered` → `sent` buttons.
+
+## 6. Translation (9 languages)
+
+- Owners type once in their own language. On save, the API translates changed text
+  fields into the other 8 languages with Gemini in one batched call and stores all 9.
+  Never stores a Croatian string as `en` (same rule as the picker).
+- Owners can correct any language by hand; hand edits aren't overwritten unless the
+  source text changes. UI labels are already translated in `src/i18n/ui.ts`.
+- Owner app UI: hr and en.
+
+## 7. Existing guides
+
+Nothing moves. They have no cached file, so they keep loading from their `.ts` files.
+If an existing owner wants to self-edit later, a small script imports their file into a
+`property` row and publishes it; from then on the cached file wins. `/pick/<slug>`
+keeps working.
+
+## 8. Build order
+
+All on a long-lived branch with Vercel preview deploys, Stripe test mode and a separate
+Neon branch for preview data. Nothing reaches production until it's approved.
+
+| # | Milestone | Done when |
+|---|---|---|
+| **M1** | **Cached guide loading** | The guide loads `guides/<slug>.json` from Blob and falls back to the files; a script publishes one test guide; existing guides look identical; no DB on the guest path. |
+| M2 | Sign-in + draft | Neon, Drizzle, Better Auth at `/app`; owner picks town and slug and gets a draft with private preview. |
+| M3 | Settings editor | Sections, host, Wi-Fi, check-in/out, house rules, apartments, photos; auto-translate on save. |
+| M4 | Stripe | Checkout, webhook, portal; payment publishes the guide; pause on cancel/failure. |
+| M5 | Admin + QR | `/admin` owner list and statuses, manual go-live, printed-card queue; owner QR PDF. Then launch. |
+
+Neon note: guests are on the CDN, so the DB only wakes for owner sessions and the
+admin page. That's well inside the free tier; photos live in Blob.

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { NavContext, type View } from './navigation'
-import { useProperty } from './property'
+import { isViewShown, useProperty } from './property'
 import { InquiryProvider } from './owner/InquiryContext'
 import { Header } from './components/Header'
 import { BottomNav } from './components/BottomNav'
@@ -34,29 +34,31 @@ function isView(value: string): value is View {
 
 export default function App() {
   const [view, setView] = useState<View>('home')
-  const { apartments, property } = useProperty()
+  const content = useProperty()
+  const { property } = content
 
   // Set the browser tab title to this property (index.html defaults to the demo).
   useEffect(() => {
     document.title = property.name
   }, [property.name])
 
-  // A view that this property doesn't offer (e.g. the apartments/prices page
-  // for an owner with no apartments listed) should fall back to home.
-  const hasApartments = apartments.length > 0
+  // A view that this property doesn't offer (no apartments listed, or a
+  // section the owner switched off) should fall back to home.
+  const shownKey = [content.apartments.length > 0, ...(content.hiddenSections ?? [])].join(',')
 
   // Lightweight hash routing so back/forward and deep links work
   // (e.g. scanning a QR that points to .../#beaches opens that section).
   useEffect(() => {
     function applyHash() {
       const hash = window.location.hash.replace('#', '')
-      if (hash && isView(hash) && !(hash === 'apartments' && !hasApartments)) setView(hash)
+      if (hash && isView(hash) && isViewShown(content, hash)) setView(hash)
       else setView('home')
     }
     applyHash()
     window.addEventListener('hashchange', applyHash)
     return () => window.removeEventListener('hashchange', applyHash)
-  }, [hasApartments])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shownKey])
 
   const go = useMemo(
     () => (next: View, options?: { scrollToTop?: boolean }) => {

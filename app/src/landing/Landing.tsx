@@ -13,7 +13,6 @@ import {
   buyCta,
   demoCta,
   pricing,
-  reviewFeature,
   contact,
   footer,
   company,
@@ -122,7 +121,6 @@ function LandingPage() {
         <HowItWorks />
         <DemoBand />
         <Pricing />
-        <ReviewBand />
         <Contact />
       </main>
       <Footer />
@@ -292,7 +290,7 @@ function ValueSection() {
           </Reveal>
         </div>
 
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {value.points.map((p, i) => (
             <Reveal
               as="li"
@@ -590,28 +588,6 @@ function Pricing() {
           </div>
         </Reveal>
 
-      </Container>
-    </section>
-  )
-}
-
-/* ---------- Review reminder ---------- */
-
-function ReviewBand() {
-  return (
-    <section className="py-16 sm:py-20">
-      <Container>
-        <Reveal className="flex flex-col items-start gap-5 rounded-2xl border border-clay-400/30 bg-clay-500/[0.06] p-7 sm:flex-row sm:items-center sm:p-8">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-clay-500 text-white">
-            <Icon name="star" className="h-6 w-6" />
-          </span>
-          <div>
-            <h3 className="font-fraunces text-xl font-medium text-ink">{reviewFeature.title}</h3>
-            <p className="mt-1.5 max-w-2xl font-hanken text-[15px] leading-relaxed text-ink/65">
-              {reviewFeature.body}
-            </p>
-          </div>
-        </Reveal>
       </Container>
     </section>
   )

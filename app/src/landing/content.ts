@@ -103,6 +103,11 @@ export const value = {
       text: 'Besplatni magneti s QR kodom',
       desc: 'Jedan magnet za hladnjak po apartmanu, besplatno. QR kod možete i sami ispisati.',
     },
+    {
+      icon: 'star' as IconName,
+      text: 'Više recenzija, bez pritiska',
+      desc: 'Vodič nježno podsjeti goste da ostave recenziju na Bookingu, Airbnbu ili Googleu.',
+    },
   ] as { icon: IconName; text: string; desc: string; chips?: string[] }[],
 }
 
@@ -251,7 +256,7 @@ export const pricing = {
   intro: 'Ista godišnja cijena imate li jedan apartman ili deset.',
   offer: {
     label: 'Jedna cijena',
-    /** Written the local way: "€55" in English, "55 €" in Croatian. */
+    /** Written the Croatian way: "55 €". */
     price: '55 €',
     unit: 'godišnje',
     forAll: 'za sve Vaše apartmane',
@@ -266,12 +271,7 @@ export const pricing = {
   },
 }
 
-/* ---------- 6. Review reminder (ethical wording) ---------- */
 
-export const reviewFeature = {
-  title: 'Nježan podsjetnik za recenziju',
-  body: 'Vodič nježno podsjeti goste da ostave recenziju na Bookingu, Airbnbu ili Googleu, bez pritiska.',
-}
 
 /* ---------- 7. Contact ---------- */
 

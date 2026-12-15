@@ -71,8 +71,8 @@ export const hero = {
   secondaryCta: { en: 'Contact me', hr: 'Kontaktirajte me' } as LText,
   /** `{price}` is filled in from `pricing.offer.price`, so the price lives in one place. */
   trust: {
-    en: '{price} per year · QR code included · multiple languages',
-    hr: '{price} godišnje · QR kod uključen · više jezika',
+    en: '{price} per year · free QR codes · 9 languages',
+    hr: '{price} godišnje · besplatni QR kodovi · 9 jezika',
   } as LText,
 }
 
@@ -104,10 +104,10 @@ export const value = {
     },
     {
       icon: 'globe' as IconName,
-      text: { en: 'Multiple languages', hr: 'Više jezika' } as LText,
+      text: { en: '9 languages', hr: '9 jezika' } as LText,
       desc: {
-        en: 'Foreign guests get the content in their own language — English, German, Italian and others.',
-        hr: 'Strani gosti dobiju sadržaj na svom jeziku — engleski, njemački, talijanski i drugi.',
+        en: 'Guests read the guide in their own language: Croatian, English, German, Italian, Slovenian, Polish, Czech, Hungarian and Slovak.',
+        hr: 'Gosti čitaju vodič na svom jeziku: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački.',
       } as LText,
     },
     {
@@ -139,8 +139,8 @@ export const howItWorks = {
       icon: 'sparkles' as IconName,
       title: { en: 'The guide is built', hr: 'Izrada vodiča' } as LText,
       body: {
-        en: 'Based on your picks, I put together a tidy, clear guide and prepare a QR code for the apartment — a fridge magnet, ready for your guests.',
-        hr: 'Na temelju Vašeg odabira slažem uredan, pregledan vodič te pripremam QR kod za apartman — magnet za hladnjak, spreman za Vaše goste.',
+        en: 'Based on your picks, I put together a tidy, clear guide and a QR code you can print yourself. On top of that, you get one QR code per apartment for free, delivered to a BOX NOW parcel locker.',
+        hr: 'Na temelju Vašeg odabira slažem uredan, pregledan vodič i QR kod koji možete sami isprintati. Uz to Vam besplatno šaljemo po jedan QR kod za svaki apartman u BOX NOW paketomat.',
       } as LText,
     },
     {
@@ -306,8 +306,9 @@ export const pricing = {
     flatNote: { en: 'Same price for any number of apartments', hr: 'Ista cijena za bilo koji broj apartmana' } as LText,
     included: [
       { en: 'All your apartments in one guide', hr: 'Svi Vaši apartmani u jednom vodiču' },
-      { en: 'Multiple languages for your guests', hr: 'Više jezika za Vaše goste' },
-      { en: 'QR code for the apartment', hr: 'QR kod za apartman' },
+      { en: 'Guide in 9 languages: Croatian, English, German, Italian, Slovenian, Polish, Czech, Hungarian and Slovak', hr: 'Vodič na 9 jezika: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački' },
+      { en: 'QR code you can print yourself', hr: 'QR kod koji možete sami isprintati' },
+      { en: 'One free QR code per apartment, delivered to a BOX NOW parcel locker', hr: 'Besplatan QR kod za svaki apartman, dostava u BOX NOW paketomat' },
       { en: 'Gentle review reminder', hr: 'Nježan podsjetnik za recenziju' },
     ] as LText[],
   },

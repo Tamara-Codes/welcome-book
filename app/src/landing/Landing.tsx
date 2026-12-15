@@ -453,10 +453,7 @@ function Pricing() {
 
         <Reveal className="mx-auto mt-12 max-w-md">
           <div className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-ink bg-ink px-8 pb-8 pt-10 text-center text-shell shadow-[0_28px_48px_-24px_rgba(12,74,110,0.7)]">
-            <span className="grid h-20 w-20 place-items-center rounded-[1.4rem] bg-gradient-to-br from-sea-400 to-sea-700 text-white shadow-[0_16px_32px_-12px_rgba(14,165,233,0.6)] ring-1 ring-white/20">
-              <Icon name="qr" className="h-10 w-10" />
-            </span>
-            <p className="mt-6 font-hanken text-base font-semibold text-shell/85">{t(pricing.offer.name)}</p>
+            <p className="font-hanken text-base font-semibold text-shell/85">{t(pricing.offer.name)}</p>
             <p className="mt-2 flex items-baseline justify-center gap-2">
               <span className="font-fraunces text-7xl font-medium leading-none tracking-tight text-shell sm:text-8xl">
                 {pricing.offer.price}

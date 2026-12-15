@@ -363,31 +363,8 @@ function GuideContents() {
 /* ---------- How it works ---------- */
 
 function HowItWorks() {
-  const [active, setActive] = useState(0)
-  const stepRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  // The step crossing the middle of the viewport becomes the active one, so the
-  // highlight moves 1 → 2 → 3 as the visitor scrolls.
-  useEffect(() => {
-    const els = stepRefs.current.filter(Boolean) as HTMLDivElement[]
-    if (!('IntersectionObserver' in window) || els.length === 0) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step))
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-
-  const steps = howItWorks.steps
-  const current = steps[active]
-
   return (
-    <section id="kako" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="kako" className="scroll-mt-24 pb-28 pt-20 sm:pb-40 sm:pt-28">
       <Container>
         <Reveal className="max-w-2xl">
           <Eyebrow>{howItWorks.eyebrow}</Eyebrow>
@@ -396,87 +373,30 @@ function HowItWorks() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* sticky visual: follows the active step (desktop only) */}
-          <div className="hidden lg:block">
-            <div className="sticky top-32">
-              <div className="relative overflow-hidden rounded-[2rem] bg-ink p-10 text-shell shadow-[0_28px_48px_-24px_rgba(12,74,110,0.7)]">
-                <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sea-400/20 blur-3xl" />
-                <div key={active} className="lp-step-in relative">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white/10 text-sea-300">
-                    <Icon name={current.icon} className="h-8 w-8" />
-                  </span>
-                  <p className="mt-8 font-fraunces text-[7rem] font-medium leading-none text-shell">
-                    {String(active + 1).padStart(2, '0')}
-                  </p>
-                  <p className="mt-4 font-fraunces text-2xl font-medium leading-snug text-shell">{current.title}</p>
-                </div>
-                {/* progress */}
-                <div className="relative mt-10 flex gap-2">
-                  {steps.map((s, i) => (
-                    <span
-                      key={s.title}
-                      className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= active ? 'bg-sea-400' : 'bg-white/15'}`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* steps: the one in the middle of the screen is highlighted */}
-          <div>
-            <div className="relative">
-            <span aria-hidden className="absolute bottom-6 left-[1.4rem] top-6 w-px bg-ink/10" />
-            <span
-              aria-hidden
-              className="absolute left-[1.4rem] top-6 w-px bg-sea-500 transition-all duration-700 ease-out motion-reduce:transition-none"
-              style={{ height: `calc((100% - 3rem) * ${active / (steps.length - 1)})` }}
-            />
-            {steps.map((s, i) => {
-              const isActive = i === active
-              return (
-                <div
-                  key={s.title}
-                  ref={(el) => {
-                    stepRefs.current[i] = el
-                  }}
-                  data-step={i}
-                  className="relative flex gap-6 pb-14 last:pb-0 lg:min-h-[42vh] lg:last:min-h-0"
-                >
-                  <span
-                    className={`relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full font-fraunces text-lg font-medium transition-all duration-500 motion-reduce:transition-none ${
-                      i <= active ? 'bg-ink text-shell shadow-[0_10px_24px_-10px_rgba(12,74,110,0.8)]' : 'border border-ink/15 bg-white text-ink/40'
-                    } ${isActive ? 'scale-110' : 'scale-100'}`}
-                  >
-                    {i + 1}
-                  </span>
-                  <div
-                    className={`pt-1.5 transition-all duration-500 motion-reduce:transition-none ${
-                      isActive ? 'translate-x-0 opacity-100' : 'opacity-40 lg:translate-x-1'
-                    }`}
-                  >
-                    <h3 className="font-fraunces text-2xl font-medium leading-snug text-ink">{s.title}</h3>
-                    <p className="mt-3 max-w-lg font-hanken text-[16px] leading-relaxed text-ink/70">{s.body}</p>
-                  </div>
-                </div>
-              )
-            })}
-            </div>
-
-            {/* CTA right after the last step */}
-            <div className="mt-12 flex flex-col items-start gap-3 pl-[4.25rem]">
-              <a
-                href={SIGNUP_URL}
-                onClick={() => track('buy_clicked', { location: 'how_it_works' })}
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-4 font-hanken text-base font-semibold text-shell shadow-[0_16px_30px_-12px_rgba(18,48,59,0.6)] transition-all hover:bg-ink-700 active:scale-[0.98]"
-              >
-                <Icon name="sparkles" className="h-5 w-5" /> {buyCta}
-              </a>
-              <p className="font-hanken text-sm text-ink/55">{howItWorks.ctaNote}</p>
-            </div>
-          </div>
+        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          {howItWorks.steps.map((s, i) => (
+            <Reveal key={s.title} delay={i * 110} className="relative">
+              <span className="font-fraunces text-3xl font-medium text-clay-400">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="mt-3 flex items-center gap-2.5 font-fraunces text-xl font-medium text-ink">
+                <Icon name={s.icon} className="h-5 w-5 shrink-0 text-sea-600" /> {s.title}
+              </h3>
+              <p className="mt-3 font-hanken text-[15px] leading-relaxed text-ink/65">{s.body}</p>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal className="mt-14 flex flex-col items-start gap-3">
+          <a
+            href={SIGNUP_URL}
+            onClick={() => track('buy_clicked', { location: 'how_it_works' })}
+            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-4 font-hanken text-base font-semibold text-shell shadow-[0_16px_30px_-12px_rgba(18,48,59,0.6)] transition-all hover:bg-ink-700 active:scale-[0.98]"
+          >
+            <Icon name="sparkles" className="h-5 w-5" /> {buyCta}
+          </a>
+          <p className="font-hanken text-sm text-ink/55">{howItWorks.ctaNote}</p>
+        </Reveal>
       </Container>
     </section>
   )
@@ -646,7 +566,7 @@ function Footer() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p>
-                © {year} {company.shortName}, {company.address}, OIB {company.oib}. {footer.copyright}
+                © {year} {company.name}. {footer.copyright}
               </p>
               <p>
                 <a href={`mailto:${company.email}`} className="transition-colors hover:text-shell">

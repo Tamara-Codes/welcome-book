@@ -67,21 +67,29 @@ const strings = {
   // Payment / status
   payTitle: { hr: 'Objavite vodič', en: 'Publish your guide' },
   payLead: {
-    hr: 'Kad ste zadovoljni pregledom, platite godišnju pretplatu i vodič je odmah javno dostupan. QR kod možete odmah ispisati, a besplatno vam šaljemo i QR magnet za svaki apartman.',
-    en: 'When you are happy with the preview, pay the yearly subscription and your guide goes live straight away. Print the QR code right away, and we also send you a free QR fridge magnet for each apartment.',
+    hr: 'Kad ste zadovoljni pregledom, platite godinu dana i vodič je odmah javno dostupan. Jednokratno plaćanje, bez automatske obnove. QR kod možete odmah ispisati, a besplatno vam šaljemo i QR magnet za svaki apartman.',
+    en: 'When you are happy with the preview, pay for one year and your guide goes live straight away. One payment, nothing renews automatically. Print the QR code right away, and we also send you a free QR fridge magnet for each apartment.',
   },
-  payButton: { hr: `Plati ${PRICE_EUR} € / godišnje i objavi`, en: `Pay €${PRICE_EUR} / year and go live` },
+  payButton: { hr: `Plati ${PRICE_EUR} € za godinu dana i objavi`, en: `Pay €${PRICE_EUR} for one year and go live` },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },
   liveTitle: { hr: 'Vaš vodič je objavljen', en: 'Your guide is live' },
-  liveUntil: { hr: 'Pretplata vrijedi do', en: 'Subscription renews on' },
-  manageSub: { hr: 'Pretplata i računi', en: 'Subscription & invoices' },
+  liveUntil: { hr: 'Plaćeno do', en: 'Paid until' },
+  noAutoRenew: {
+    hr: 'Nema automatske naplate. Prije isteka šaljemo vam podsjetnik e-poštom.',
+    en: 'Nothing renews automatically. We email you a reminder before it ends.',
+  },
+  extendButton: { hr: `Plati još godinu dana (${PRICE_EUR} €)`, en: `Pay for another year (€${PRICE_EUR})` },
+  extendLead: {
+    hr: 'Nova godina dodaje se na postojeći datum, ništa ne gubite.',
+    en: 'The new year is added on top of the current date, so you lose nothing.',
+  },
   pausedTitle: { hr: 'Vodič je pauziran', en: 'Your guide is paused' },
   pausedLead: {
-    hr: 'Pretplata nije aktivna pa gosti trenutno ne vide vodič. Obnovite je i vodič se odmah vraća.',
-    en: 'Your subscription is not active, so guests can’t see the guide. Renew and it comes straight back.',
+    hr: 'Plaćena godina je istekla pa gosti trenutno ne vide vodič. Platite iduću godinu i vodič se odmah vraća.',
+    en: 'The paid year has ended, so guests can’t see the guide. Pay for the next year and it comes straight back.',
   },
-  renewButton: { hr: 'Obnovi pretplatu', en: 'Renew subscription' },
+  renewButton: { hr: `Plati iduću godinu (${PRICE_EUR} €)`, en: `Pay for the next year (€${PRICE_EUR})` },
   openGuide: { hr: 'Otvori vodič', en: 'Open guide' },
 
   // QR & printed card
@@ -93,8 +101,8 @@ const strings = {
   qrPdfA6: { hr: 'PDF kartica (A6)', en: 'PDF card (A6)' },
   cardTitle: { hr: 'Besplatni QR magneti za hladnjak', en: 'Free QR fridge magnets' },
   cardLead: {
-    hr: 'Uz pretplatu besplatno šaljemo magnet s QR kodom za svaki apartman. Stiže poštom ili u Box Now paketomat za nekoliko dana.',
-    en: 'Your subscription includes a free fridge magnet with the QR code for each apartment. It arrives by post or at a Box Now locker within a few days.',
+    hr: 'Uz plaćenu godinu besplatno šaljemo magnet s QR kodom za svaki apartman. Stiže poštom ili u Box Now paketomat za nekoliko dana.',
+    en: 'Your paid year includes a free fridge magnet with the QR code for each apartment. It arrives by post or at a Box Now locker within a few days.',
   },
   cardQuantity: { hr: 'Broj apartmana', en: 'Number of apartments' },
   cardDelivery: { hr: 'Adresa ili Box Now paketomat', en: 'Address or Box Now locker' },

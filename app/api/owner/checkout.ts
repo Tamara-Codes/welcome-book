@@ -3,10 +3,12 @@ import { and, eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { db, schema } from '../_lib/db.js'
 import { methodNotAllowed, requireUser } from '../_lib/http.js'
-import { originOf, priceId, stripe } from '../_lib/stripe.js'
+import { canPay, originOf, priceId, stripe } from '../_lib/stripe.js'
 
 /* POST /api/owner/checkout { id } → { url } of a Stripe Checkout page for
- * the yearly price (STRIPE_PRICE_ID). The guide goes live from the webhook once payment succeeds. */
+ * one year (one-time STRIPE_PRICE_ID). The webhook adds the year and puts
+ * the guide live once payment succeeds. Allowed for unpaid guides and in the
+ * last RENEW_WINDOW_DAYS of a paid year. */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST'])
   const user = await requireUser(req, res)
@@ -20,17 +22,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .where(and(eq(schema.property.id, parsed.data.id), eq(schema.property.ownerId, user.id)))
     .limit(1)
   if (!row) return res.status(404).json({ error: 'not_found' })
-  if (row.subStatus === 'active' || row.subStatus === 'past_due') return res.status(409).json({ error: 'already_subscribed' })
+  if (!canPay(row.paidUntil)) return res.status(409).json({ error: 'already_paid' })
 
   const origin = originOf(req.headers)
   const back = `${origin}/app/guide/${row.id}`
   const session = await stripe().checkout.sessions.create({
-    mode: 'subscription',
+    mode: 'payment',
     line_items: [{ price: priceId(), quantity: 1 }],
     client_reference_id: row.id,
     metadata: { propertyId: row.id, slug: row.slug },
-    subscription_data: { metadata: { propertyId: row.id, slug: row.slug } },
-    ...(row.stripeCustomerId ? { customer: row.stripeCustomerId } : { customer_email: user.email }),
+    payment_intent_data: { metadata: { propertyId: row.id, slug: row.slug } },
+    // A receipt/invoice for the owner's records (seller is outside the VAT system: no tax).
+    invoice_creation: { enabled: true, invoice_data: { metadata: { propertyId: row.id, slug: row.slug } } },
+    ...(row.stripeCustomerId ? { customer: row.stripeCustomerId } : { customer_email: user.email, customer_creation: 'always' as const }),
     allow_promotion_codes: true,
     billing_address_collection: 'required',
     tax_id_collection: { enabled: true },

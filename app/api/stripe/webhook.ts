@@ -1,18 +1,20 @@
 import type { IncomingMessage } from 'node:http'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { eq } from 'drizzle-orm'
+import { and, eq, isNull, ne, or } from 'drizzle-orm'
 import type Stripe from 'stripe'
 import { db, schema } from '../_lib/db.js'
-import { goLive, pause } from '../_lib/golive.js'
-import { keepsGuideLive, periodEnd, stripe } from '../_lib/stripe.js'
+import { goLive } from '../_lib/golive.js'
+import { addYear, stripe } from '../_lib/stripe.js'
 
 /* ============================================================================
  *  💳  STRIPE WEBHOOK — the only thing that turns payments into live guides
  * ----------------------------------------------------------------------------
  *  Stripe → Developers → Webhooks → endpoint <site>/api/stripe/webhook with:
- *    checkout.session.completed, customer.subscription.updated,
- *    customer.subscription.deleted
+ *    checkout.session.completed, checkout.session.async_payment_succeeded
  *  Its signing secret goes in STRIPE_WEBHOOK_SECRET.
+ *
+ *  Each paid Checkout session adds one year. Nothing renews automatically;
+ *  api/cron/expiry.ts sends reminders and pauses guides whose year ended.
  * ========================================================================== */
 
 async function rawBody(req: IncomingMessage): Promise<Buffer> {
@@ -34,17 +36,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    if (event.type === 'checkout.session.completed') {
+    if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
       const session = event.data.object
       const propertyId = session.metadata?.propertyId ?? session.client_reference_id
-      if (propertyId && session.subscription) {
-        const sub = await stripe().subscriptions.retrieve(String(session.subscription))
-        await applySubscription(propertyId, sub)
-      }
-    } else if (event.type === 'customer.subscription.updated' || event.type === 'customer.subscription.deleted') {
-      const sub = event.data.object
-      const propertyId = sub.metadata?.propertyId
-      if (propertyId) await applySubscription(propertyId, sub)
+      if (propertyId && session.mode === 'payment' && session.payment_status === 'paid') await applyPayment(propertyId, session)
     }
   } catch (err) {
     console.error('webhook handling failed', event.type, err)
@@ -53,24 +48,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   return res.status(200).json({ received: true })
 }
 
-/** Make the guide match its subscription: live while paid, paused otherwise. */
-async function applySubscription(propertyId: string, sub: Stripe.Subscription) {
-  const [row] = await db.select().from(schema.property).where(eq(schema.property.id, propertyId)).limit(1)
+/** Add one year for a paid session (once per session) and make sure the guide is live. */
+async function applyPayment(propertyId: string, session: Stripe.Checkout.Session) {
+  // Claim the session atomically: a retried or duplicate event finds nothing to update.
+  const [row] = await db
+    .update(schema.property)
+    .set({ lastPaymentId: session.id })
+    .where(
+      and(
+        eq(schema.property.id, propertyId),
+        or(isNull(schema.property.lastPaymentId), ne(schema.property.lastPaymentId, session.id)),
+      ),
+    )
+    .returning()
   if (!row) return
-  // An old, replaced subscription ending must not pause a guide paid by a newer one.
-  if (row.stripeSubscriptionId && row.stripeSubscriptionId !== sub.id && !keepsGuideLive(sub.status)) return
+
+  const customer = typeof session.customer === 'string' ? session.customer : session.customer?.id
   const fields = {
-    stripeCustomerId: typeof sub.customer === 'string' ? sub.customer : sub.customer.id,
-    stripeSubscriptionId: sub.id,
-    subStatus: sub.status,
-    paidUntil: periodEnd(sub),
+    ...(customer ? { stripeCustomerId: customer } : {}),
+    subStatus: 'paid',
+    paidUntil: addYear(row.paidUntil),
+    reminderSent: null,
   }
-  if (keepsGuideLive(sub.status)) {
-    if (row.status !== 'live') await goLive(row, fields)
-    else await db.update(schema.property).set({ ...fields, updatedAt: new Date() }).where(eq(schema.property.id, row.id))
-  } else if (row.status === 'live') {
-    await pause(row, fields)
-  } else {
-    await db.update(schema.property).set({ ...fields, updatedAt: new Date() }).where(eq(schema.property.id, row.id))
-  }
+  if (row.status !== 'live') await goLive(row, fields)
+  else await db.update(schema.property).set({ ...fields, updatedAt: new Date() }).where(eq(schema.property.id, row.id))
 }

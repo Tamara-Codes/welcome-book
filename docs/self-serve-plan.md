@@ -15,7 +15,7 @@ Owner flow:
    today: Krk, Crikvenica, Selce, Ždrelac) and a web address (slug).
 3. Fills in settings: which sections to show, host contact, Wi-Fi, check-in/out, house
    rules. Sees a **private preview** of their real guide.
-4. Clicks **Pay and go live** → Stripe Checkout, 55 EUR/year, no trial.
+4. Clicks **Pay and go live** → Stripe Checkout, 55 EUR for one year (one-time payment, no auto-renewal, no trial).
 5. Payment confirmed by Stripe's webhook → the guide is public at `/<slug>`, the owner
    downloads a printable QR PDF, and can order free QR fridge magnets (one per apartment).
 
@@ -59,7 +59,7 @@ Guest opens /<slug> ──► static SPA ──► fetch guides/<slug>.json from
   island file like today, so island improvements still reach everyone.
 - CDN cache about 60 s, so an owner's edits show within a minute.
 - The guide never calls `/api` and never wakes Neon.
-- Pausing a guide (unpaid renewal) writes `{ "status": "paused" }` and the guide
+- Pausing a guide (year ended and not paid again) writes `{ "status": "paused" }` and the guide
   shows a friendly "unavailable, contact your host" page.
 - Reserved slugs: `app`, `admin`, `api`, `pick`, plus the existing file slugs.
 
@@ -75,9 +75,11 @@ property
   status        'draft' | 'live' | 'paused'
   data          jsonb      -- exactly the Property type, validated with zod
   source_lang   text       -- language the owner types in (usually hr)
-  stripe_customer_id, stripe_subscription_id
-  sub_status    text       -- mirrors Stripe: active | past_due | canceled | none
-  paid_until    timestamptz -- Stripe current_period_end
+  stripe_customer_id
+  sub_status    text       -- none | paid (Stripe) | manual (from /admin)
+  paid_until    timestamptz -- end of the paid year
+  last_payment_id text     -- last Checkout session applied (webhook retries add no extra year)
+  reminder_sent text       -- expiry emails sent this year: null | 30 | 7 | expired
   payment_note  text       -- for guides activated by hand from /admin
   card_status   'none' | 'requested' | 'ordered' | 'sent'   -- free QR fridge magnets
   card_quantity int        -- magnets: one per apartment
@@ -96,17 +98,16 @@ emails via Resend's free tier) and "Continue with Google". Runs only on `/app` a
 
 ## 4. Payment (Stripe Checkout, automatic)
 
-- One Stripe Product, one Price: 55 EUR / year, recurring. One subscription per guide
-  (one building = one address and QR), any number of apartments in it.
-- **Pay and go live** creates a Checkout Session (`mode: subscription`) and redirects.
-- Webhook `/api/stripe/webhook` (signature-verified) handles
-  `checkout.session.completed` → status `live`, publish the cached file, Telegram ping
-  to the admin; `customer.subscription.updated|deleted` and `invoice.payment_failed` →
-  update `sub_status`/`paid_until`, pause or resume the guide.
-- Stripe Customer Portal for card changes, invoices and cancel. Cancel takes effect at the end of the paid year (no refunds); the guide stays live until then.
-- Stripe sends renewal reminders and receipts (enable in Billing settings).
-- Admin can still **Go live by hand** with a note, for the existing customer or anyone
-  paying by bank transfer.
+- One Stripe Product, one one-time Price: 55 EUR for a year. One payment per guide (building),
+  whatever the number of apartments. Nothing renews automatically, so there is nothing to cancel.
+- **Pay and go live** creates a Checkout Session (`mode: payment`, invoice created) and redirects.
+- Webhook `/api/stripe/webhook` (signature-verified) handles `checkout.session.completed` /
+  `async_payment_succeeded`: adds one year from the later of today and `paid_until`, publishes
+  the guide, pings the admin on the first go-live. Each session is applied once.
+- In the last 60 days of a year the owner app shows **Pay for another year**; the new year is
+  added on top, so paying early loses nothing.
+- Daily cron `/api/cron/expiry`: reminder emails 30 and 7 days before the end (with the pay
+  link), then pauses the guide and emails the owner when the year has ended.
 - VAT: none charged (seller not in the VAT system); Stripe Tax stays off.
 
 ## 5. QR codes
@@ -146,7 +147,7 @@ Neon branch for preview data. Nothing reaches production until it's approved.
 | **M1** | **Cached guide loading** | The guide loads `guides/<slug>.json` from Blob and falls back to the files; a script publishes one test guide; existing guides look identical; no DB on the guest path. |
 | M2 | Sign-in + draft | Neon, Drizzle, Better Auth at `/app`; owner picks town and slug and gets a draft with private preview. |
 | M3 | Settings editor | Sections, host, Wi-Fi, check-in/out, house rules; auto-translate on save. |
-| M4 | Stripe | Checkout, webhook, portal; payment publishes the guide; pause on cancel/failure. |
+| M4 | Stripe | One-time Checkout, webhook, yearly expiry with reminders; payment publishes the guide. |
 | M5 | Admin + QR | `/admin` owner list and statuses, manual go-live, QR magnet orders; owner QR PDF. Then launch. |
 
 Neon note: guests are on the CDN, so the DB only wakes for owner sessions and the

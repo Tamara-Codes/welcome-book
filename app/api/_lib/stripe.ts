@@ -1,7 +1,9 @@
 import Stripe from 'stripe'
 
 /* Stripe client. STRIPE_SECRET_KEY: sk_test_… on previews, sk_live_… in
- * production. STRIPE_PRICE_ID: the yearly recurring Price (55 EUR; keep VITE_PRICE_EUR in sync). */
+ * production. STRIPE_PRICE_ID: a ONE-TIME Price of 55 EUR (not recurring;
+ * keep VITE_PRICE_EUR in sync). Each payment buys one year; nothing renews
+ * automatically. */
 let client: Stripe | null = null
 
 export function stripe(): Stripe {
@@ -17,18 +19,24 @@ export function priceId(): string {
   return id
 }
 
-/** End of the paid period (moved onto subscription items in recent API versions). */
-export function periodEnd(sub: Stripe.Subscription): Date | null {
-  const end = sub.items.data[0]?.current_period_end
-  return end ? new Date(end * 1000) : null
+/** Owners may buy the next year once the current one has this many days left. */
+export const RENEW_WINDOW_DAYS = 60
+
+/** One year after the later of now and the current paid-until date. */
+export function addYear(paidUntil: Date | null, now = new Date()): Date {
+  const from = paidUntil && paidUntil > now ? paidUntil : now
+  const next = new Date(from)
+  next.setFullYear(next.getFullYear() + 1)
+  return next
 }
 
-/** Statuses that keep a guide public. past_due keeps it up while Stripe retries the card. */
-export function keepsGuideLive(status: Stripe.Subscription.Status): boolean {
-  return status === 'active' || status === 'trialing' || status === 'past_due'
+/** True when a guide may be paid for now (not paid, or inside the renewal window). */
+export function canPay(paidUntil: Date | null, now = new Date()): boolean {
+  if (!paidUntil) return true
+  return paidUntil.getTime() - now.getTime() <= RENEW_WINDOW_DAYS * 86_400_000
 }
 
-/** Origin of the current request, for Checkout return URLs. */
+/** Origin of the current request, for Checkout return URLs and email links. */
 export function originOf(headers: Record<string, string | string[] | undefined>): string {
   const host = String(headers['x-forwarded-host'] ?? headers.host ?? '')
   const proto = String(headers['x-forwarded-proto'] ?? (host.startsWith('localhost') ? 'http' : 'https'))

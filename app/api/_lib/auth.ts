@@ -41,7 +41,7 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: 'pg', schema }),
   trustedOrigins: (request) => {
     const host = request?.headers.get('x-forwarded-host') ?? request?.headers.get('host')
-    const proto = request?.headers.get('x-forwarded-proto') ?? 'https'
+    const proto = request?.headers.get('x-forwarded-proto') ?? (/^(localhost|127\.0\.0\.1)(:|$)/.test(host ?? '') ? 'http' : 'https')
     return host ? [...configuredOrigins, `${proto}://${host}`] : configuredOrigins
   },
   emailAndPassword: {

@@ -29,15 +29,17 @@ time; set `VITE_GUIDE_DATA_URL` only to override it.
 
 ## 4. Payments (Stripe)
 
-1. Products → add "Welcome Book", recurring price 55 EUR / year → `STRIPE_PRICE_ID`.
-   If the price changes, create a new Price and set `VITE_PRICE_EUR` to match.
+1. Products → add "Welcome Book" with a **one-time** price of 55 EUR (not recurring) → `STRIPE_PRICE_ID`.
+   Each payment buys one year; nothing renews automatically.
 2. `STRIPE_SECRET_KEY` (test key on Preview, live key on Production).
 3. Developers → Webhooks → endpoint `<site>/api/stripe/webhook`, events
-   `checkout.session.completed`, `customer.subscription.updated`,
-   `customer.subscription.deleted` → `STRIPE_WEBHOOK_SECRET`.
-4. Settings → Billing → Customer portal: enable payment method update and cancel, with cancellation **at the end of the billing period** and no prorated refunds (the owner keeps the guide until the paid year ends).
-   Settings → Emails: enable receipts and renewal reminders.
+   `checkout.session.completed` and `checkout.session.async_payment_succeeded` → `STRIPE_WEBHOOK_SECRET`.
+4. Settings → Emails: turn on successful payment receipts. Checkout also creates an invoice for each payment.
+   No Customer Portal is needed.
 5. VAT: none is charged (the seller is not in the VAT system), so leave Stripe Tax off and set prices as tax-exclusive with no tax rate.
+6. Expiry reminders: a daily Vercel Cron (`/api/cron/expiry`, 07:00 UTC, production only) emails owners
+   30 and 7 days before their year ends and pauses the guide when it has ended. Optional: set
+   `CRON_SECRET` (any random string) so only Vercel can call it. Reminder emails need Resend (below).
 
 Test card on Preview: `4242 4242 4242 4242`, any future date, any CVC.
 

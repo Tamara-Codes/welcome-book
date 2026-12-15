@@ -64,7 +64,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (input.action === 'golive') {
       const until = new Date()
       until.setMonth(until.getMonth() + input.months)
-      await goLive(row, { paymentNote: input.note || 'Activated by hand', paidUntil: row.paidUntil && row.paidUntil > until ? row.paidUntil : until })
+      await goLive(row, {
+        paymentNote: input.note || 'Activated by hand',
+        subStatus: row.subStatus === 'paid' ? 'paid' : 'manual',
+        paidUntil: row.paidUntil && row.paidUntil > until ? row.paidUntil : until,
+        reminderSent: null,
+      })
     } else if (input.action === 'pause') {
       await pause(row)
     } else {

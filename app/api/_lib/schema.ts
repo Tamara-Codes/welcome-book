@@ -82,10 +82,16 @@ export const property = pgTable('property', {
 
   /* -- Payment (Stripe, or set by hand from /admin) -- */
   stripeCustomerId: text('stripe_customer_id'),
+  /** Unused since payments became one-time (kept so old rows still load). */
   stripeSubscriptionId: text('stripe_subscription_id'),
-  /** Mirrors Stripe: active | past_due | canceled | none. */
+  /** none | paid (Stripe) | manual (activated from /admin). */
   subStatus: text('sub_status').notNull().default('none'),
+  /** End of the paid year. Each payment adds one year from max(now, paidUntil). */
   paidUntil: timestamp('paid_until', { withTimezone: true }),
+  /** Last Stripe Checkout session applied, so a retried webhook never adds a second year. */
+  lastPaymentId: text('last_payment_id'),
+  /** Expiry emails already sent for the current year: null | '30' | '7' | 'expired'. */
+  reminderSent: text('reminder_sent'),
   /** Free-text note for guides activated by hand (bank transfer, existing customer…). */
   paymentNote: text('payment_note'),
 

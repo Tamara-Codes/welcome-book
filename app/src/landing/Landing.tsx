@@ -19,8 +19,6 @@ import {
   company,
   inquiryConfig,
 } from './content'
-import { LandingLanguageProvider, useLandingLang, type LandingLang } from './i18n'
-import { Flag } from '../components/Flag'
 
 const DEMO_URL = inquiryConfig.demoUrl
 const SIGNUP_URL = inquiryConfig.signupUrl
@@ -94,19 +92,15 @@ function Reveal({
 }
 
 export default function Landing() {
-  return (
-    <LandingLanguageProvider>
-      <LandingPage />
-    </LandingLanguageProvider>
-  )
+  return <LandingPage />
 }
 
 function LandingPage() {
-  const { t } = useLandingLang()
 
   useEffect(() => {
-    document.title = `${brand.name} · ${t(hero.eyebrow)}`
-  }, [t])
+    document.title = `${brand.name} · ${hero.eyebrow}`
+    document.documentElement.lang = 'hr'
+  }, [])
 
   // The landing is a lazy-loaded chunk, so when arriving from another page with
   // a hash (e.g. /#kontakt from the /mila guide), the target section doesn't
@@ -149,25 +143,7 @@ function Wordmark({ light = false }: { light?: boolean }) {
   )
 }
 
-/** Two-way EN/HR toggle — tap the flag to switch. */
-function LangSwitcher() {
-  const { lang, setLang } = useLandingLang()
-  const other: LandingLang = lang === 'en' ? 'hr' : 'en'
-  return (
-    <button
-      type="button"
-      onClick={() => setLang(other)}
-      aria-label={`Switch to ${other === 'en' ? 'English' : 'Hrvatski'}`}
-      className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1.5 text-xs font-bold text-ink shadow-sm ring-1 ring-ink/10 transition-all active:scale-95"
-    >
-      <Flag code={lang} />
-      <span className="uppercase">{lang}</span>
-    </button>
-  )
-}
-
 function Header() {
-  const { t } = useLandingLang()
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -191,12 +167,11 @@ function Header() {
               href={n.href}
               className="font-hanken text-sm font-medium text-ink/70 transition-colors hover:text-ink"
             >
-              {t(n.label)}
+              {n.label}
             </a>
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <LangSwitcher />
           <a
             href={DEMO_URL}
             target="_blank"
@@ -204,7 +179,7 @@ function Header() {
             onClick={() => track('demo_opened', { location: 'header' })}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-2 font-hanken text-[13px] font-semibold text-shell transition-all hover:bg-ink-700 active:scale-[0.98] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
           >
-            {t(hero.primaryCta)}
+            {hero.primaryCta}
             <Icon name="chevronRight" className="h-4 w-4" />
           </a>
         </div>
@@ -216,7 +191,6 @@ function Header() {
 /* ---------- Hero ---------- */
 
 function Hero() {
-  const { t } = useLandingLang()
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       {/* soft atmospheric background */}
@@ -234,20 +208,20 @@ function Hero() {
         {/* copy */}
         <div>
           <div className="lp-rise" style={{ animationDelay: '40ms' }}>
-            <Eyebrow>{t(hero.eyebrow)}</Eyebrow>
+            <Eyebrow>{hero.eyebrow}</Eyebrow>
           </div>
           <h1
             className="lp-rise mt-6 font-fraunces text-[2.6rem] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-6xl"
             style={{ animationDelay: '120ms' }}
           >
-            {t(hero.titleLead)}
-            <span className="block italic text-clay-600">{t(hero.titleEmphasis)}</span>
+            {hero.titleLead}
+            <span className="block italic text-clay-600">{hero.titleEmphasis}</span>
           </h1>
           <p
             className="lp-rise mt-6 max-w-xl font-hanken text-lg leading-relaxed text-ink/70"
             style={{ animationDelay: '220ms' }}
           >
-            {t(hero.subtitle)}
+            {hero.subtitle}
           </p>
 
           <div className="lp-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '320ms' }}>
@@ -256,7 +230,7 @@ function Hero() {
               onClick={() => track('buy_clicked', { location: 'hero' })}
               className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-4 font-hanken text-base font-semibold text-shell shadow-[0_16px_30px_-12px_rgba(18,48,59,0.6)] transition-all hover:bg-ink-700 active:scale-[0.98]"
             >
-              <Icon name="sparkles" className="h-5 w-5" /> {t(buyCta)}
+              <Icon name="sparkles" className="h-5 w-5" /> {buyCta}
             </a>
             <a
               href={DEMO_URL}
@@ -265,7 +239,7 @@ function Hero() {
               onClick={() => track('demo_opened', { location: 'hero' })}
               className="inline-flex items-center justify-center gap-2.5 rounded-full border border-ink/20 bg-transparent px-7 py-4 font-hanken text-base font-semibold text-ink transition-all hover:border-ink/40 hover:bg-ink/5 active:scale-[0.98]"
             >
-              <Icon name="link" className="h-5 w-5" /> {t(hero.primaryCta)}
+              <Icon name="link" className="h-5 w-5" /> {hero.primaryCta}
             </a>
           </div>
 
@@ -274,7 +248,7 @@ function Hero() {
             style={{ animationDelay: '420ms' }}
           >
             <Icon name="check" className="h-4 w-4 shrink-0 text-clay-500" strokeWidth={2.5} />
-            {t(hero.trust).replace('{price}', t(pricing.offer.price))}
+            {hero.trust.replace('{price}', pricing.offer.price)}
           </p>
         </div>
 
@@ -303,19 +277,18 @@ function Hero() {
 /* ---------- Value ---------- */
 
 function ValueSection() {
-  const { t } = useLandingLang()
   return (
     <section className="bg-ink py-20 sm:py-24">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
           <Reveal>
-            <Eyebrow light>{t(value.eyebrow)}</Eyebrow>
+            <Eyebrow light>{value.eyebrow}</Eyebrow>
             <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-shell sm:text-[2.6rem]">
-              {t(value.title)}
+              {value.title}
             </h2>
           </Reveal>
           <Reveal delay={100}>
-            <p className="font-hanken text-lg leading-relaxed text-shell/70">{t(value.intro)}</p>
+            <p className="font-hanken text-lg leading-relaxed text-shell/70">{value.intro}</p>
           </Reveal>
         </div>
 
@@ -323,7 +296,7 @@ function ValueSection() {
           {value.points.map((p, i) => (
             <Reveal
               as="li"
-              key={p.text.en}
+              key={p.text}
               delay={i * 90}
               className="group relative overflow-hidden rounded-2xl border border-ink/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-sea-200 hover:shadow-[0_26px_44px_-22px_rgba(12,74,110,0.4)]"
             >
@@ -332,8 +305,8 @@ function ValueSection() {
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-sea-50 text-sea-600 transition-all duration-300 group-hover:scale-105 group-hover:bg-sea-600 group-hover:text-white">
                 <Icon name={p.icon} className="h-7 w-7" />
               </span>
-              <h3 className="mt-5 font-fraunces text-lg font-medium text-ink">{t(p.text)}</h3>
-              <p className="mt-2 font-hanken text-sm leading-relaxed text-ink/60">{t(p.desc)}</p>
+              <h3 className="mt-5 font-fraunces text-lg font-medium text-ink">{p.text}</h3>
+              <p className="mt-2 font-hanken text-sm leading-relaxed text-ink/60">{p.desc}</p>
               {p.chips && (
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {p.chips.map((c) => (
@@ -354,23 +327,22 @@ function ValueSection() {
 /* ---------- What's in the guide ---------- */
 
 function GuideContents() {
-  const { t } = useLandingLang()
   return (
     <section id="vodic" className="scroll-mt-24 border-b border-ink/10 bg-shell-100 py-20 sm:py-28">
       <Container>
         <Reveal className="max-w-2xl">
-          <Eyebrow>{t(guideContents.eyebrow)}</Eyebrow>
+          <Eyebrow>{guideContents.eyebrow}</Eyebrow>
           <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]">
-            {t(guideContents.title)}
+            {guideContents.title}
           </h2>
-          <p className="mt-4 font-hanken text-lg leading-relaxed text-ink/70">{t(guideContents.intro)}</p>
+          <p className="mt-4 font-hanken text-lg leading-relaxed text-ink/70">{guideContents.intro}</p>
         </Reveal>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {guideContents.items.map((item, i) => (
             <Reveal
               as="li"
-              key={item.title.en}
+              key={item.title}
               delay={(i % 4) * 70}
               className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-white p-5"
             >
@@ -378,8 +350,8 @@ function GuideContents() {
                 <Icon name={item.icon} className="h-[22px] w-[22px]" />
               </span>
               <span>
-                <span className="block font-hanken text-[15px] font-semibold text-ink">{t(item.title)}</span>
-                <span className="mt-1 block font-hanken text-sm leading-relaxed text-ink/60">{t(item.desc)}</span>
+                <span className="block font-hanken text-[15px] font-semibold text-ink">{item.title}</span>
+                <span className="mt-1 block font-hanken text-sm leading-relaxed text-ink/60">{item.desc}</span>
               </span>
             </Reveal>
           ))}
@@ -392,7 +364,6 @@ function GuideContents() {
 /* ---------- How it works ---------- */
 
 function HowItWorks() {
-  const { t } = useLandingLang()
   const [active, setActive] = useState(0)
   const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
@@ -420,9 +391,9 @@ function HowItWorks() {
     <section id="kako" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
         <Reveal className="max-w-2xl">
-          <Eyebrow>{t(howItWorks.eyebrow)}</Eyebrow>
+          <Eyebrow>{howItWorks.eyebrow}</Eyebrow>
           <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]">
-            {t(howItWorks.title)}
+            {howItWorks.title}
           </h2>
         </Reveal>
 
@@ -439,13 +410,13 @@ function HowItWorks() {
                   <p className="mt-8 font-fraunces text-[7rem] font-medium leading-none text-shell">
                     {String(active + 1).padStart(2, '0')}
                   </p>
-                  <p className="mt-4 font-fraunces text-2xl font-medium leading-snug text-shell">{t(current.title)}</p>
+                  <p className="mt-4 font-fraunces text-2xl font-medium leading-snug text-shell">{current.title}</p>
                 </div>
                 {/* progress */}
                 <div className="relative mt-10 flex gap-2">
                   {steps.map((s, i) => (
                     <span
-                      key={s.title.en}
+                      key={s.title}
                       className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= active ? 'bg-sea-400' : 'bg-white/15'}`}
                     />
                   ))}
@@ -467,7 +438,7 @@ function HowItWorks() {
               const isActive = i === active
               return (
                 <div
-                  key={s.title.en}
+                  key={s.title}
                   ref={(el) => {
                     stepRefs.current[i] = el
                   }}
@@ -486,8 +457,8 @@ function HowItWorks() {
                       isActive ? 'translate-x-0 opacity-100' : 'opacity-40 lg:translate-x-1'
                     }`}
                   >
-                    <h3 className="font-fraunces text-2xl font-medium leading-snug text-ink">{t(s.title)}</h3>
-                    <p className="mt-3 max-w-lg font-hanken text-[16px] leading-relaxed text-ink/70">{t(s.body)}</p>
+                    <h3 className="font-fraunces text-2xl font-medium leading-snug text-ink">{s.title}</h3>
+                    <p className="mt-3 max-w-lg font-hanken text-[16px] leading-relaxed text-ink/70">{s.body}</p>
                   </div>
                 </div>
               )
@@ -501,9 +472,9 @@ function HowItWorks() {
                 onClick={() => track('buy_clicked', { location: 'how_it_works' })}
                 className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-4 font-hanken text-base font-semibold text-shell shadow-[0_16px_30px_-12px_rgba(18,48,59,0.6)] transition-all hover:bg-ink-700 active:scale-[0.98]"
               >
-                <Icon name="sparkles" className="h-5 w-5" /> {t(buyCta)}
+                <Icon name="sparkles" className="h-5 w-5" /> {buyCta}
               </a>
-              <p className="font-hanken text-sm text-ink/55">{t(howItWorks.ctaNote)}</p>
+              <p className="font-hanken text-sm text-ink/55">{howItWorks.ctaNote}</p>
             </div>
           </div>
         </div>
@@ -515,7 +486,6 @@ function HowItWorks() {
 /* ---------- Demo band (the demo = a button) ---------- */
 
 function DemoBand() {
-  const { t } = useLandingLang()
   return (
     <section id="demo" className="scroll-mt-24 pb-4">
       <Container>
@@ -533,11 +503,11 @@ function DemoBand() {
           />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
             <div>
-              <Eyebrow light>{t(demoCta.eyebrow)}</Eyebrow>
+              <Eyebrow light>{demoCta.eyebrow}</Eyebrow>
               <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-shell sm:text-[2.5rem]">
-                {t(demoCta.title)}
+                {demoCta.title}
               </h2>
-              <p className="mt-4 max-w-lg font-hanken text-[15px] leading-relaxed text-shell/70">{t(demoCta.body)}</p>
+              <p className="mt-4 max-w-lg font-hanken text-[15px] leading-relaxed text-shell/70">{demoCta.body}</p>
             </div>
             <div className="lg:justify-self-end">
               <a
@@ -547,7 +517,7 @@ function DemoBand() {
                 onClick={() => track('demo_opened', { location: 'demo_band' })}
                 className="group inline-flex items-center justify-center gap-3 rounded-full bg-white px-8 py-4 font-hanken text-base font-semibold text-ink shadow-[0_16px_30px_-12px_rgba(2,8,20,0.6)] transition-all hover:bg-clay-500 hover:text-white active:scale-[0.98]"
               >
-                <Icon name="link" className="h-5 w-5" /> {t(demoCta.button)}
+                <Icon name="link" className="h-5 w-5" /> {demoCta.button}
                 <Icon
                   name="chevronRight"
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -564,7 +534,6 @@ function DemoBand() {
 /* ---------- Pricing ---------- */
 
 function Pricing() {
-  const { t } = useLandingLang()
   const ref = useRef<HTMLElement | null>(null)
   useEffect(() => {
     const el = ref.current
@@ -586,28 +555,28 @@ function Pricing() {
     <section ref={ref} id="cijene" className="scroll-mt-24 border-y border-ink/10 bg-shell-100 py-20 sm:py-28">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>{t(pricing.eyebrow)}</Eyebrow>
+          <Eyebrow>{pricing.eyebrow}</Eyebrow>
           <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]">
-            {t(pricing.title)}
+            {pricing.title}
           </h2>
-          <p className="mt-4 font-hanken text-lg leading-relaxed text-ink/70">{t(pricing.intro)}</p>
+          <p className="mt-4 font-hanken text-lg leading-relaxed text-ink/70">{pricing.intro}</p>
         </Reveal>
 
         <Reveal className="mx-auto mt-12 max-w-md">
           <div className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-ink bg-ink px-8 pb-8 pt-10 text-center text-shell shadow-[0_28px_48px_-24px_rgba(12,74,110,0.7)]">
-            <p className="font-hanken text-xs font-bold uppercase tracking-[0.2em] text-sea-300">{t(pricing.offer.label)}</p>
+            <p className="font-hanken text-xs font-bold uppercase tracking-[0.2em] text-sea-300">{pricing.offer.label}</p>
             <p className="mt-4 flex items-baseline justify-center gap-2.5">
               <span className="font-fraunces text-7xl font-medium leading-none tracking-tight text-shell sm:text-8xl">
-                {t(pricing.offer.price)}
+                {pricing.offer.price}
               </span>
-              <span className="font-hanken text-lg font-semibold text-sea-300">{t(pricing.offer.unit)}</span>
+              <span className="font-hanken text-lg font-semibold text-sea-300">{pricing.offer.unit}</span>
             </p>
-            <p className="mt-5 font-hanken text-xl font-medium text-shell">{t(pricing.offer.forAll)}</p>
+            <p className="mt-5 font-hanken text-xl font-medium text-shell">{pricing.offer.forAll}</p>
             <ul className="mt-7 w-full space-y-3 border-t border-white/10 pt-6 text-left">
               {pricing.offer.included.map((item) => (
-                <li key={item.en} className="flex items-start gap-3 font-hanken text-[15px] text-shell/85">
+                <li key={item} className="flex items-start gap-3 font-hanken text-[15px] text-shell/85">
                   <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-clay-400" />
-                  {t(item)}
+                  {item}
                 </li>
               ))}
             </ul>
@@ -616,7 +585,7 @@ function Pricing() {
               onClick={() => track('buy_clicked', { location: 'pricing' })}
               className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-shell px-6 py-3.5 font-hanken text-[15px] font-semibold text-ink transition-all hover:bg-white active:scale-[0.99]"
             >
-              <Icon name="sparkles" className="h-[18px] w-[18px]" /> {t(buyCta)}
+              <Icon name="sparkles" className="h-[18px] w-[18px]" /> {buyCta}
             </a>
           </div>
         </Reveal>
@@ -629,7 +598,6 @@ function Pricing() {
 /* ---------- Review reminder ---------- */
 
 function ReviewBand() {
-  const { t } = useLandingLang()
   return (
     <section className="py-16 sm:py-20">
       <Container>
@@ -638,9 +606,9 @@ function ReviewBand() {
             <Icon name="star" className="h-6 w-6" />
           </span>
           <div>
-            <h3 className="font-fraunces text-xl font-medium text-ink">{t(reviewFeature.title)}</h3>
+            <h3 className="font-fraunces text-xl font-medium text-ink">{reviewFeature.title}</h3>
             <p className="mt-1.5 max-w-2xl font-hanken text-[15px] leading-relaxed text-ink/65">
-              {t(reviewFeature.body)}
+              {reviewFeature.body}
             </p>
           </div>
         </Reveal>
@@ -652,16 +620,15 @@ function ReviewBand() {
 /* ---------- Contact ---------- */
 
 function Contact() {
-  const { t } = useLandingLang()
   return (
     <section id="kontakt" className="scroll-mt-24 bg-ink py-20 sm:py-28">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow light>{t(contact.eyebrow)}</Eyebrow>
+          <Eyebrow light>{contact.eyebrow}</Eyebrow>
           <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-shell sm:text-[2.7rem]">
-            {t(contact.title)}
+            {contact.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl font-hanken text-lg leading-relaxed text-shell/70">{t(contact.intro)}</p>
+          <p className="mx-auto mt-4 max-w-xl font-hanken text-lg leading-relaxed text-shell/70">{contact.intro}</p>
         </Reveal>
         <Reveal delay={120} className="mx-auto mt-10 max-w-xl rounded-[1.75rem] bg-shell p-7 shadow-soft sm:p-9">
           <InquiryForm />
@@ -674,7 +641,6 @@ function Contact() {
 /* ---------- Footer ---------- */
 
 function Footer() {
-  const { t } = useLandingLang()
   const year = new Date().getFullYear()
   return (
     <footer className="border-t border-shell/10 bg-ink pb-10 pt-12">
@@ -682,12 +648,12 @@ function Footer() {
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <Wordmark light />
-            <p className="mt-3 max-w-xs font-hanken text-sm leading-relaxed text-shell/45">{t(footer.tagline)}</p>
+            <p className="mt-3 max-w-xs font-hanken text-sm leading-relaxed text-shell/45">{footer.tagline}</p>
           </div>
           <nav className="flex flex-wrap gap-x-7 gap-y-2 font-hanken text-sm text-shell/60">
             {nav.map((n) => (
               <a key={n.href} href={n.href} className="transition-colors hover:text-shell">
-                {t(n.label)}
+                {n.label}
               </a>
             ))}
           </nav>
@@ -695,7 +661,7 @@ function Footer() {
 
         <div className="mt-10 border-t border-shell/10 pt-6 font-hanken text-xs text-shell/40">
           <p>
-            © {year} {company.name}. {t(footer.copyright)}
+            © {year} {company.name}. {footer.copyright}
           </p>
         </div>
       </Container>

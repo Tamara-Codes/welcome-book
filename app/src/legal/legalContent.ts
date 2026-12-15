@@ -71,6 +71,7 @@ export const privacy: LegalDoc = {
       paragraphs: ['Podatke ne prodajemo i ne dijelimo za oglašavanje. Koristimo ove pružatelje usluga, koji ih obrađuju samo za nas:'],
       bullets: [
         'Vercel Inc. (hosting stranice, tehnički zapisi i statistika posjeta bez kolačića)',
+        'Stripe (plaćanje karticom, kad kupite uslugu)',
         'Web3Forms (dostava poruke iz obrasca na naš e-mail)',
         'Google (naš e-mail sandučić u koji poruke stižu)',
       ],
@@ -122,7 +123,7 @@ export const terms: LegalDoc = {
       bullets: [
         `Cijena je ${pricing.offer.price} ${pricing.offer.unit}, ${pricing.offer.forAll}, bez obzira na broj apartmana.`,
         'Nismo u sustavu PDV-a, pa PDV nije obračunat (čl. 90. Zakona o PDV-u). Za svaku uplatu dobivate račun. [PROVJERITI TOČAN NAVOD NA RAČUNU S KNJIGOVOĐOM]',
-        '[NAČIN PLAĆANJA: npr. uplata na IBAN po računu ili kartično]',
+        'Plaćanje je karticom, preko sigurne Stripe stranice za plaćanje. Podatke o kartici ne vidimo i ne spremamo.',
         'Uz uslugu dobivate jedan besplatan magnet za hladnjak s QR kodom po apartmanu. QR kod možete i sami ispisati.',
       ],
     },

@@ -43,7 +43,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const { name, island, slug } = parsed.data
 
     const check = await checkSlug(slug)
-    if (!check.ok) return res.status(409).json({ error: `slug_${check.reason}` })
+    if (check.ok === false) return res.status(409).json({ error: `slug_${check.reason}` })
 
     const data = starterProperty({ name, island, hostName: user.name, hostEmail: user.email })
     try {

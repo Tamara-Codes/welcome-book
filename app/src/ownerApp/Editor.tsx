@@ -17,19 +17,26 @@ import { QrDownloads } from './QrDownloads'
 import { CardRequest } from './CardRequest'
 import { Select } from './Select'
 import { ErrorNote, Shell } from './Shell'
-import { t, type StringKey } from './i18n'
+import { ownerLang, t, type StringKey } from './i18n'
 
 /* ============================================================================
- *  ✏️  GUIDE EDITOR — /app/guide/<id>
- *  Three tabs over one draft `Property`. Save sends the whole object; the
- *  server validates, auto-translates and (if live) republishes it.
+ *  ✏️  GUIDE BUILDER — /app/guide/<id>
+ *  A step-by-step wizard over one draft `Property`:
+ *    1 Welcome (name, greeting, writing language)  2 Host (name, one WhatsApp
+ *    number)  3 Your place (Wi-Fi, check-in/out, rules)  4 Recommendations
+ *    (every place shown in full, switch off what you don't want)  5 Preview &
+ *    publish (Spremi vodič / Objavi, QR once live).
+ *  Moving between steps saves automatically; the server validates,
+ *  auto-translates and (if live) republishes.
  * ========================================================================== */
 
-type Tab = 'basics' | 'info' | 'sections'
-const TABS: { key: Tab; label: StringKey }[] = [
-  { key: 'basics', label: 'tabBasics' },
-  { key: 'info', label: 'tabInfo' },
-  { key: 'sections', label: 'tabSections' },
+type Step = 'welcome' | 'host' | 'stay' | 'sections' | 'publish'
+const STEPS: { key: Step; label: StringKey }[] = [
+  { key: 'welcome', label: 'stepWelcome' },
+  { key: 'host', label: 'stepHost' },
+  { key: 'stay', label: 'stepStay' },
+  { key: 'sections', label: 'stepSections' },
+  { key: 'publish', label: 'stepPublish' },
 ]
 
 
@@ -37,7 +44,7 @@ export function Editor({ id }: { id: string }) {
   const [row, setRow] = useState<OwnerPropertyDetail | null>(null)
   const [data, setData] = useState<Property | null>(null)
   const [source, setSource] = useState<Lang>('hr')
-  const [tab, setTab] = useState<Tab>('basics')
+  const [step, setStep] = useState<Step>('welcome')
   const [dirty, setDirty] = useState(false)
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState<{ kind: 'ok' | 'warn' | 'error'; text: string } | null>(null)
@@ -50,6 +57,8 @@ export function Editor({ id }: { id: string }) {
         setRow(r)
         setData(r.data)
         setSource(r.sourceLang)
+        // Live guides open on the status step (link, QR, paid until).
+        if (r.status !== 'draft') setStep('publish')
       })
       .catch(() => setMissing(true))
   }, [id])
@@ -81,8 +90,8 @@ export function Editor({ id }: { id: string }) {
     setNotice(null)
   }
 
-  async function save() {
-    if (!data) return
+  async function save(): Promise<boolean> {
+    if (!data) return false
     setSaving(true)
     setNotice(null)
     try {
@@ -91,67 +100,98 @@ export function Editor({ id }: { id: string }) {
       setData(r.data)
       setDirty(false)
       setNotice(r.translationPending ? { kind: 'warn', text: t('translationPending') } : { kind: 'ok', text: t('saved') })
+      return true
     } catch {
       setNotice({ kind: 'error', text: t('genericError') })
+      return false
     } finally {
       setSaving(false)
     }
   }
 
+  /** Go to another step, saving first (autosave). */
+  async function goTo(next: Step) {
+    if (dirty && !(await save())) return
+    setStep(next)
+    window.scrollTo(0, 0)
+  }
+
   if (missing) return <Shell signedIn><ErrorNote text={t('notFound')} /></Shell>
   if (!row || !data) return <Shell signedIn><p className="text-sm text-slate-500">{t('loading')}</p></Shell>
+
+  const index = STEPS.findIndex((x) => x.key === step)
+  const prev = STEPS[index - 1]
+  const next = STEPS[index + 1]
 
   return (
     <Shell signedIn>
       <button className="text-sm font-semibold text-sea-700 hover:underline" onClick={() => navigate('')}>{t('backToGuides')}</button>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="section-title">{data.property.name}</h1>
-          <p className="font-mono text-xs text-slate-500">{guideUrl(row.slug).replace(/^https?:\/\//, '')}</p>
-        </div>
-        <a className="btn-soft" href={`/app/preview/${id}`} target="_blank" rel="noreferrer" title={t('previewHelp')}>
-          {t('preview')} ↗
-        </a>
+      <div className="mt-2">
+        <h1 className="section-title text-2xl">{data.property.name}</h1>
+        <p className="font-mono text-xs text-slate-500">{guideUrl(row.slug).replace(/^https?:\/\//, '')}</p>
       </div>
 
-      <StatusPanel row={row} dirty={dirty} onRefresh={refresh}>
-        <QrDownloads slug={row.slug} name={data.property.name} />
-        <CardRequest row={row} onDone={refresh} />
-      </StatusPanel>
-
-      <div className="mt-6 flex items-center gap-2 text-sm">
-        <span className="text-slate-600">{t('writeIn')}:</span>
-        <div className="w-44">
-          <Select small value={source} onChange={(v) => { setSource(v as Lang); setDirty(true) }} ariaLabel={t('writeIn')} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_LABELS[l].label }))} />
-        </div>
-      </div>
-      <p className="mt-1 text-xs text-slate-500">{t('translationsHelp')}</p>
-
-      <nav className="no-scrollbar mt-4 flex gap-1 overflow-x-auto border-b border-slate-200">
-        {TABS.map((x) => (
-          <button
-            key={x.key}
-            className={`whitespace-nowrap px-3 py-2 text-sm font-semibold ${tab === x.key ? 'border-b-2 border-sea-600 text-sea-700' : 'text-slate-500'}`}
-            onClick={() => setTab(x.key)}
-          >
-            {t(x.label)}
-          </button>
+      {/* Progress: step 1 (town and address) was the new-guide page; these are 2–6, each clickable */}
+      <ol className="mt-5 flex items-center gap-1.5">
+        <li className="flex-1"><span className="block h-1.5 w-full rounded-full bg-ink" /></li>
+        {STEPS.map((x, i) => (
+          <li key={x.key} className="flex-1">
+            <button
+              type="button"
+              onClick={() => goTo(x.key)}
+              className={`h-1.5 w-full rounded-full transition ${i <= index ? 'bg-ink' : 'bg-slate-200'}`}
+              aria-label={t(x.label)}
+              aria-current={x.key === step ? 'step' : undefined}
+            />
+          </li>
         ))}
-      </nav>
+      </ol>
+      <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        {t('stepOf')} {index + 2}/{STEPS.length + 1} · <span className="text-ink">{t(STEPS[index].label)}</span>
+      </p>
 
       <div className="card mt-4 space-y-4 p-5 pb-6">
-        {tab === 'basics' && <Basics data={data} edit={edit} source={source} />}
-        {tab === 'info' && <Info data={data} edit={edit} source={source} />}
-        {tab === 'sections' && <Sections data={data} edit={edit} />}
+        {step === 'welcome' && (
+          <>
+            <p className="text-sm text-slate-600">{t('welcomeLead')}</p>
+            <Basics data={data} edit={edit} source={source} />
+            <div>
+              <span className="mb-1 block text-sm font-semibold text-slate-700">{t('writeIn')}</span>
+              <Select value={source} onChange={(v) => { setSource(v as Lang); setDirty(true) }} ariaLabel={t('writeIn')} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_LABELS[l].label }))} />
+              <p className="mt-1 text-xs text-slate-500">{t('translationsHelp')}</p>
+            </div>
+          </>
+        )}
+        {step === 'host' && <><p className="text-sm text-slate-600">{t('hostLead')}</p><Host data={data} edit={edit} /></>}
+        {step === 'stay' && <><p className="text-sm text-slate-600">{t('stayLead')}</p><Info data={data} edit={edit} source={source} /></>}
+        {step === 'sections' && <Sections data={data} edit={edit} />}
+        {step === 'publish' && (
+          <>
+            <p className="text-sm text-slate-600">{t('publishLead')}</p>
+            <a className="btn-sand w-full" href={`/app/preview/${id}`} target="_blank" rel="noreferrer">{t('openPreview')} ↗</a>
+          </>
+        )}
       </div>
+
+      {step === 'publish' && (
+        <StatusPanel row={row} dirty={dirty} onRefresh={refresh}>
+          <QrDownloads slug={row.slug} name={data.property.name} />
+          <CardRequest row={row} onDone={refresh} />
+        </StatusPanel>
+      )}
 
       <div className="h-24" />
       <div className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3">
-          <span className={`text-sm ${notice?.kind === 'error' ? 'text-red-600' : notice?.kind === 'warn' ? 'text-amber-700' : 'text-slate-500'}`}>
+          <button className="btn-sand" disabled={!prev || saving} onClick={() => prev && goTo(prev.key)}>← {t('backStep')}</button>
+          <span className={`min-w-0 flex-1 truncate text-center text-xs ${notice?.kind === 'error' ? 'text-red-600' : notice?.kind === 'warn' ? 'text-amber-700' : 'text-slate-500'}`}>
             {saving ? t('saving') : notice ? notice.text : dirty ? t('unsaved') : ''}
           </span>
-          <button className="btn-primary" onClick={save} disabled={saving || !dirty}>{t('save')}</button>
+          {next ? (
+            <button className="btn-primary" disabled={saving} onClick={() => goTo(next.key)}>{t('next')} →</button>
+          ) : (
+            <button className="btn-primary" onClick={save} disabled={saving || !dirty}>{t('save')}</button>
+          )}
         </div>
       </div>
     </Shell>
@@ -165,11 +205,27 @@ function Basics({ data, edit, source }: EditProps) {
     <>
       <TextField label={t('propNameShort')} value={data.property.name} onChange={(v) => edit((d) => { d.property.name = v })} />
       <LocalizedField label={t('tagline')} source={source} value={data.property.tagline} onChange={(v) => edit((d) => { d.property.tagline = asLocalized(v) })} multiline />
-      <h2 className="pt-2 font-display text-lg font-bold text-sea-800">{t('hostSection')}</h2>
+    </>
+  )
+}
+
+/** One number for calls and WhatsApp: stored as `whatsapp` (digits) and `phone` (+digits). */
+function Host({ data, edit }: Omit<EditProps, 'source'>) {
+  const shown = data.host.whatsapp ? `+${data.host.whatsapp}` : data.host.phone
+  return (
+    <>
       <TextField label={t('hostName')} value={data.host.name} onChange={(v) => edit((d) => { d.host.name = v })} />
-      <TextField label={t('hostPhone')} type="tel" value={data.host.phone} onChange={(v) => edit((d) => { d.host.phone = v })} />
-      <TextField label={t('hostWhatsapp')} mono value={data.host.whatsapp} onChange={(v) => edit((d) => { d.host.whatsapp = v.replace(/\D/g, '') })} />
-      <TextField label={t('hostEmail')} type="email" value={data.host.email} onChange={(v) => edit((d) => { d.host.email = v })} />
+      <TextField
+        label={t('hostNumber')}
+        help={t('hostNumberHelp')}
+        type="tel"
+        value={shown}
+        onChange={(v) => edit((d) => {
+          const digits = v.replace(/\D/g, '').replace(/^00/, '')
+          d.host.whatsapp = digits
+          d.host.phone = digits ? `+${digits}` : ''
+        })}
+      />
     </>
   )
 }
@@ -220,18 +276,33 @@ const SECTION_LABEL: Record<OptionalSection | 'contacts', StringKey> = {
   contacts: 'secContacts',
 }
 
+type CardView = { id: string; title: string; description?: string; heading?: string; price?: string; image?: string; meta: string[] }
+
+/** Recommendations: every place in the town shown in full; owners switch off what they don't want. */
 function Sections({ data, edit }: Omit<EditProps, 'source'>) {
   const island = islands[data.island]
-  const lang: Lang = 'hr'
+  const lang: Lang = ownerLang === 'en' ? 'en' : 'hr'
   const excluded = useMemo(() => new Set(data.exclude ?? []), [data.exclude])
   const hidden = new Set(data.hiddenSections ?? [])
 
-  const cardsFor = (key: OptionalSection | 'contacts'): { id: string; title: string }[] => {
-    if (!island) return []
-    if (key === 'ferry') return []
+  const cardsFor = (key: OptionalSection | 'contacts'): CardView[] => {
+    if (!island || key === 'ferry') return []
     if (key === 'contacts')
-      return island.contacts.map((c: Contact) => ({ id: c.id, title: typeof c.label === 'object' ? tx(c.label, lang) : (c.label ?? c.labelKey) }))
-    return (island[key] as PlaceCard[]).map((c) => ({ id: c.id, title: typeof c.name === 'string' ? c.name : tx(c.name, lang) }))
+      return island.contacts.map((c: Contact) => ({
+        id: c.id,
+        title: typeof c.label === 'object' ? tx(c.label, lang) : (c.label ?? c.labelKey),
+        heading: c.section ? tx(c.section, lang) : undefined,
+        meta: [c.phone, c.website?.replace(/^https?:\/\//, '')].filter((x): x is string => Boolean(x)),
+      }))
+    return (island[key] as PlaceCard[]).map((c) => ({
+      id: c.id,
+      title: typeof c.name === 'string' ? c.name : tx(c.name, lang),
+      description: tx(c.description, lang),
+      heading: c.section ? tx(c.section, lang) : undefined,
+      price: c.price ? tx(c.price, lang) : undefined,
+      image: c.image,
+      meta: [c.phone, c.website?.replace(/^https?:\/\//, '')].filter((x): x is string => Boolean(x)),
+    }))
   }
 
   const toggleSection = (key: OptionalSection) =>
@@ -251,40 +322,64 @@ function Sections({ data, edit }: Omit<EditProps, 'source'>) {
 
   return (
     <>
-      <p className="text-sm text-slate-600">{t('sectionsHelp')}</p>
+      <p className="text-sm text-slate-600">{t('sectionsLead')}</p>
       {([...OPTIONAL_SECTIONS, 'contacts'] as const).map((key) => {
         const cards = cardsFor(key)
         const on = key === 'contacts' || !hidden.has(key)
         const kept = cards.filter((c) => !excluded.has(c.id)).length
         return (
-          <details key={key} className="rounded-xl border border-slate-200 p-3">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-              <span className="font-semibold text-slate-800">
+          <section key={key} className="space-y-3 border-t border-slate-200 pt-4 first-of-type:border-0 first-of-type:pt-0">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-fraunces text-xl font-medium text-ink">
                 {t(SECTION_LABEL[key])}
-                {cards.length > 0 && <span className="ml-2 text-xs font-normal text-slate-500">{kept}/{cards.length} {t('places')}</span>}
-              </span>
-              {key !== 'contacts' && (
-                <label className="flex items-center gap-2 text-sm" onClick={(e) => e.stopPropagation()}>
-                  <input type="checkbox" checked={on} onChange={() => toggleSection(key)} />
-                  {t('showSection')}
-                </label>
-              )}
-            </summary>
-            {on && cards.length > 0 && (
-              <ul className="mt-3 space-y-1">
-                {cards.map((c) => (
-                  <li key={c.id}>
-                    <label className="flex items-center gap-2 text-sm text-slate-700">
-                      <input type="checkbox" checked={!excluded.has(c.id)} onChange={() => toggleCard(c.id)} />
-                      {c.title}
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </details>
+                {cards.length > 0 && <span className="ml-2 font-hanken text-xs font-normal text-slate-500">{kept}/{cards.length}</span>}
+              </h2>
+              {key !== 'contacts' && <Switch on={on} onChange={() => toggleSection(key)} label={t('showSection')} />}
+            </div>
+            {key === 'ferry' && <p className="text-sm text-slate-500">{t('ferryNote')}</p>}
+            {on && cards.map((c, i) => {
+              const inc = !excluded.has(c.id)
+              return (
+                <div key={c.id}>
+                  {c.heading && c.heading !== cards[i - 1]?.heading && (
+                    <h3 className="mb-2 mt-1 text-xs font-bold uppercase tracking-wide text-slate-500">{c.heading}</h3>
+                  )}
+                  <div className={`rounded-xl border p-3.5 transition ${inc ? 'border-slate-200 bg-white' : 'border-dashed border-slate-200 bg-slate-50 opacity-60'}`}>
+                    <div className="flex items-start gap-3">
+                      {c.image && <img src={c.image} alt="" className="h-10 w-10 shrink-0 rounded-lg object-contain" />}
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold text-ink">{c.title}</div>
+                        {c.description && <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.description}</p>}
+                        {(c.price || c.meta.length > 0) && (
+                          <p className="mt-1.5 text-xs text-slate-500">{[c.price, ...c.meta].filter(Boolean).join(' · ')}</p>
+                        )}
+                      </div>
+                      <Switch on={inc} onChange={() => toggleCard(c.id)} label={inc ? t('included') : t('excluded')} />
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </section>
         )
       })}
     </>
+  )
+}
+
+/** Small on/off switch (shadcn style). */
+function Switch({ on, onChange, label }: { on: boolean; onChange: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      title={label}
+      onClick={onChange}
+      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sea-100 ${on ? 'bg-ink' : 'bg-slate-300'}`}
+    >
+      <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition ${on ? 'translate-x-5' : 'translate-x-0.5'}`} />
+    </button>
   )
 }

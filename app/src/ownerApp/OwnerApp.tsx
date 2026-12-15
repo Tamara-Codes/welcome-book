@@ -43,7 +43,7 @@ export default function OwnerApp() {
   if (path === 'reset-password') return <ResetPassword />
   // No loading text: the new-guide form opens at once (the temporary account is
   // created in the background); other pages show the empty frame for a moment.
-  if (path === 'new' && (autoStart || (isPending && !started.current))) return <NewGuide />
+  if (path === 'new' && (isPending || autoStart || (!session && !startFailed))) return <NewGuide />
   if (isPending) return <Shell />
   if (!session) return <AuthScreen initial={path === 'login' ? 'signin' : 'signup'} />
   if (path.startsWith('save')) return temporary ? <AuthScreen initial="signup" claim /> : <Dashboard />

@@ -62,7 +62,8 @@ const strings = {
   statusLive: { hr: 'Objavljeno', en: 'Live' },
   statusPaused: { hr: 'Pauzirano', en: 'Paused' },
 
-  newGuideTitle: { hr: 'Novi vodič', en: 'New guide' },
+  newGuideTitle: { hr: 'Započnimo', en: 'Let’s start' },
+  stepStart: { hr: 'Mjesto i adresa', en: 'Town and address' },
   propName: { hr: 'Naziv smještaja', en: 'Property name' },
   propNamePh: { hr: 'npr. Apartmani Ana', en: 'e.g. Apartments Ana' },
   town: { hr: 'Mjesto', en: 'Town' },
@@ -79,7 +80,7 @@ const strings = {
   },
   slugChecking: { hr: 'Provjeravam…', en: 'Checking…' },
   slugOk: { hr: 'Adresa je slobodna.', en: 'Address is available.' },
-  create: { hr: 'Napravi vodič', en: 'Create guide' },
+  create: { hr: 'Dalje →', en: 'Next →' },
   loading: { hr: 'Učitavanje…', en: 'Loading…' },
 
   // Payment / status
@@ -134,6 +135,31 @@ const strings = {
   cardSent: { hr: 'Magneti su poslani.', en: 'Your magnets have been posted.' },
 
   // Editor
+  stepWelcome: { hr: 'Dobrodošlica', en: 'Welcome' },
+  stepHost: { hr: 'Domaćin', en: 'Host' },
+  stepStay: { hr: 'Smještaj', en: 'Your place' },
+  stepSections: { hr: 'Preporuke', en: 'Recommendations' },
+  stepPublish: { hr: 'Pregled i objava', en: 'Preview & publish' },
+  stepOf: { hr: 'Korak', en: 'Step' },
+  next: { hr: 'Dalje', en: 'Next' },
+  backStep: { hr: 'Natrag', en: 'Back' },
+  welcomeLead: { hr: 'Kako se zove Vaš smještaj i čime pozdravljate goste?', en: 'What is your place called, and how do you greet guests?' },
+  hostLead: { hr: 'Kome se gosti javljaju kad nešto trebaju?', en: 'Who do guests contact when they need something?' },
+  hostNumber: { hr: 'Broj mobitela (WhatsApp)', en: 'Mobile number (WhatsApp)' },
+  hostNumberHelp: {
+    hr: 'S pozivnim brojem, npr. +385 91 123 4567. Gosti Vas mogu nazvati ili Vam pisati na WhatsApp.',
+    en: 'With country code, e.g. +385 91 123 4567. Guests can call you or message you on WhatsApp.',
+  },
+  stayLead: { hr: 'Wi-Fi, dolazak i odlazak te kućni red.', en: 'Wi-Fi, check-in and check-out, and house rules.' },
+  sectionsLead: {
+    hr: 'Ovo su preporuke za Vaše mjesto. Isključite što ne želite pokazati gostima.',
+    en: 'These are the recommendations for your town. Switch off anything you don’t want guests to see.',
+  },
+  publishLead: { hr: 'Pogledajte vodič točno kako će ga vidjeti gosti, pa ga objavite.', en: 'See the guide exactly as guests will, then publish it.' },
+  openPreview: { hr: 'Otvori pregled vodiča', en: 'Open guide preview' },
+  ferryNote: { hr: 'Vozni red trajekta dodajemo automatski za Vaše mjesto.', en: 'The ferry timetable is added automatically for your town.' },
+  included: { hr: 'Uključeno', en: 'Included' },
+  excluded: { hr: 'Isključeno', en: 'Off' },
   tabBasics: { hr: 'Osnovno', en: 'Basics' },
   tabInfo: { hr: 'Wi-Fi i pravila', en: 'Wi-Fi & rules' },
   tabSections: { hr: 'Sekcije', en: 'Sections' },

@@ -77,8 +77,14 @@ export function NewGuide() {
 
   return (
     <Shell signedIn>
+      <ol className="flex items-center gap-1.5" aria-hidden>
+        {[0, 1, 2, 3, 4, 5].map((i) => <li key={i} className={`h-1.5 flex-1 rounded-full ${i === 0 ? 'bg-ink' : 'bg-slate-200'}`} />)}
+      </ol>
+      <p className="mb-4 mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        {t('stepOf')} 1/6 · <span className="text-ink">{t('stepStart')}</span>
+      </p>
       <div className="card p-6">
-        <h1 className="section-title">{t('newGuideTitle')}</h1>
+        <h1 className="section-title text-2xl">{t('newGuideTitle')}</h1>
         <form onSubmit={submit} className="mt-5 space-y-4">
           <Field label={t('propName')}>
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('propNamePh')} required minLength={2} maxLength={80} />

@@ -123,7 +123,7 @@ export const terms: LegalDoc = {
       bullets: [
         `Cijena je ${pricing.offer.price} ${pricing.offer.unit}, ${pricing.offer.forAll}, bez obzira na broj apartmana.`,
         'Nismo u sustavu PDV-a, pa PDV nije obračunat (čl. 90. Zakona o PDV-u). Za svaku uplatu dobivate račun. [PROVJERITI TOČAN NAVOD NA RAČUNU S KNJIGOVOĐOM]',
-        'Plaćanje je karticom, preko sigurne Stripe stranice za plaćanje. Podatke o kartici ne vidimo i ne spremamo.',
+        'Plaća se jednokratno, karticom, preko sigurne Stripe stranice za plaćanje pri kupnji. Podatke o kartici ne vidimo i ne spremamo. Uplatu na račun (virman) možemo dogovoriti e-mailom.',
         'Uz uslugu dobivate jedan besplatan magnet za hladnjak s QR kodom po apartmanu. QR kod možete i sami ispisati.',
       ],
     },

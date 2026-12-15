@@ -301,7 +301,7 @@ export const pricing = {
   } as LText,
   offer: {
     name: { en: 'Digital guest guide', hr: 'Digitalni vodič za goste' } as LText,
-    price: '€49',
+    price: '€59',
     unit: { en: '/ year', hr: '/ godišnje' } as LText,
     flatNote: { en: 'Same price for any number of apartments', hr: 'Ista cijena za bilo koji broj apartmana' } as LText,
     included: [

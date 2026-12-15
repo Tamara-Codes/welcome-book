@@ -661,6 +661,7 @@ function Contact() {
           <h2 className="mt-5 font-fraunces text-3xl font-medium leading-tight text-shell sm:text-[2.7rem]">
             {t(contact.title)}
           </h2>
+          <p className="mx-auto mt-4 max-w-xl font-hanken text-lg leading-relaxed text-shell/70">{t(contact.intro)}</p>
         </Reveal>
         <Reveal delay={120} className="mx-auto mt-10 max-w-xl rounded-[1.75rem] bg-shell p-7 shadow-soft sm:p-9">
           <InquiryForm />

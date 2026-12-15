@@ -21,7 +21,8 @@ export async function submitInquiry(data: InquiryData, lang: LandingLang): Promi
         from_name: data.fullName,
         name: data.fullName,
         email: data.email,
-        message: data.message,
+        location: data.location,
+        message: `Lokacija / Location: ${data.location}\n\n${data.message || '-'}`,
       }),
     })
     const json = await res.json().catch(() => null)

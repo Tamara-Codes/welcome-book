@@ -359,35 +359,44 @@ export const reviewFeature = {
 /* ---------- 7. Contact ---------- */
 
 export const contact = {
-  eyebrow: { en: 'Contact', hr: 'Kontakt' } as LText,
-  title: { en: "Let's talk about your guide.", hr: 'Razgovarajmo o Vašem vodiču.' } as LText,
+  eyebrow: { en: 'Your location', hr: 'Vaša lokacija' } as LText,
+  title: { en: 'Your location is not available yet?', hr: 'Vaše mjesto još nije dostupno?' } as LText,
+  intro: {
+    en: 'We are adding new places all the time. Tell us where your apartments are and we will let you know as soon as your location is ready.',
+    hr: 'Stalno dodajemo nova mjesta. Recite nam gdje su Vaši apartmani i javit ćemo Vam čim Vaša lokacija bude spremna.',
+  } as LText,
 }
 
 /* ---------- 8. Tiny inquiry form ---------- */
 
 export const formCopy = {
-  title: { en: 'Send a short message', hr: 'Pošaljite kratku poruku' } as LText,
+  title: { en: 'Let us know', hr: 'Javite nam' } as LText,
   description: {
-    en: "Just your name, email and a few words about your property is enough. We'll get back to you within 24h.",
-    hr: 'Dovoljno je ime, e-mail i par riječi o Vašem objektu. Javit ćemo Vam se kroz 24h.',
+    en: 'Your name, email and the place where your apartments are. We will email you when it is available.',
+    hr: 'Vaše ime, e-mail i mjesto gdje su Vaši apartmani. Javit ćemo Vam e-mailom kad bude dostupno.',
   } as LText,
-  submit: { en: 'Send message', hr: 'Pošalji poruku' } as LText,
+  submit: { en: 'Notify me', hr: 'Obavijestite me' } as LText,
   submitting: { en: 'Sending…', hr: 'Šaljem…' } as LText,
-  success: { en: "Thank you! Your message has been sent. We'll get back to you within 24h.", hr: 'Hvala! Poruka je poslana. Javit ćemo Vam se kroz 24h.' } as LText,
+  success: {
+    en: 'Thank you! We will let you know as soon as your location is available.',
+    hr: 'Hvala! Javit ćemo Vam se čim Vaša lokacija bude dostupna.',
+  } as LText,
   successMailto: {
-    en: "Your email app will open with a pre-filled message, just send it and we'll get back to you within 24h.",
-    hr: 'Otvorit će se Vaša aplikacija za e-mail s pripremljenom porukom, samo je pošaljite i javit ćemo Vam se kroz 24h.',
+    en: 'Your email app will open with a pre-filled message. Just send it and we will let you know when your location is available.',
+    hr: 'Otvorit će se Vaša aplikacija za e-mail s pripremljenom porukom. Samo je pošaljite i javit ćemo Vam se kad Vaša lokacija bude dostupna.',
   } as LText,
   error: { en: 'Something went wrong. Please try again in a moment.', hr: 'Nešto je pošlo po zlu. Pokušajte ponovno za trenutak.' } as LText,
   requiredHint: { en: 'Fields marked with * are required.', hr: 'Polja označena s * su obavezna.' } as LText,
   namePlaceholder: { en: 'Your name', hr: 'Vaše ime' } as LText,
   emailPlaceholder: { en: 'you@email.com', hr: 'vas@email.com' } as LText,
-  messagePlaceholder: { en: 'A few words about your property and location…', hr: 'Par riječi o Vašem objektu i lokaciji…' } as LText,
+  locationPlaceholder: { en: 'e.g. Preko, island of Ugljan', hr: 'npr. Preko, otok Ugljan' } as LText,
+  messagePlaceholder: { en: 'Anything else you would like to tell us (optional)', hr: 'Još nešto što nam želite reći (nije obavezno)' } as LText,
 }
 
 export const formLabels = {
   fullName: { en: 'Name', hr: 'Ime' } as LText,
   email: { en: 'Email', hr: 'E-mail' } as LText,
+  location: { en: 'Location of your apartments', hr: 'Mjesto Vaših apartmana' } as LText,
   message: { en: 'Message', hr: 'Poruka' } as LText,
 }
 
@@ -395,31 +404,34 @@ export const formLabels = {
 export interface InquiryData {
   fullName: string
   email: string
+  location: string
   message: string
 }
 
 /* ---------- Email fallback (mailto) ---------- */
 
-export const emailSubject = { en: 'Inquiry about a digital apartment guide', hr: 'Upit za digitalni vodič za apartman' } as LText
+export const emailSubject = { en: 'Location request: digital apartment guide', hr: 'Zahtjev za lokaciju: digitalni vodič' } as LText
 
 /** Build the pre-filled email body for the mailto fallback. */
 export function buildEmailBody(data: InquiryData, lang: 'en' | 'hr'): string {
   return lang === 'hr'
     ? [
-        'Bok, zanima me digitalni vodič za apartman.',
+        'Bok, moje mjesto još nije dostupno. Javite mi kad bude.',
         '',
         `Ime: ${data.fullName}`,
         `E-mail: ${data.email}`,
+        `Lokacija: ${data.location}`,
         '',
         'Poruka:',
         data.message || '-',
         '',
       ].join('\n')
     : [
-        "Hi, I'm interested in a digital apartment guide.",
+        "Hi, my location is not available yet. Please let me know when it is.",
         '',
         `Name: ${data.fullName}`,
         `Email: ${data.email}`,
+        `Location: ${data.location}`,
         '',
         'Message:',
         data.message || '-',

@@ -5,10 +5,10 @@ import { submitInquiry, type SubmitMode } from './submitInquiry'
 import { formCopy, formLabels, type InquiryData } from './content'
 import { useLandingLang } from './i18n'
 
-const EMPTY: InquiryData = { fullName: '', email: '', message: '' }
+const EMPTY: InquiryData = { fullName: '', email: '', location: '', message: '' }
 
-/** Required field keys — validated before submit. */
-const REQUIRED: (keyof InquiryData)[] = ['fullName', 'email']
+/** Required field keys, validated before submit. */
+const REQUIRED: (keyof InquiryData)[] = ['fullName', 'email', 'location']
 
 /** Field styling tuned for the cream contact card. */
 const field =
@@ -107,12 +107,26 @@ export function InquiryForm() {
 
         <label className="block">
           <span className="mb-1.5 block font-hanken text-xs font-semibold uppercase tracking-wide text-ink/55">
+            {t(formLabels.location)} <span className="text-clay-500">*</span>
+          </span>
+          <input
+            type="text"
+            value={data.location}
+            onChange={(e) => set('location', e.target.value)}
+            className={`${field} ${errors.location ? fieldError : ''}`}
+            autoComplete="address-level2"
+            placeholder={t(formCopy.locationPlaceholder)}
+          />
+        </label>
+
+        <label className="block">
+          <span className="mb-1.5 block font-hanken text-xs font-semibold uppercase tracking-wide text-ink/55">
             {t(formLabels.message)}
           </span>
           <textarea
             value={data.message}
             onChange={(e) => set('message', e.target.value)}
-            rows={4}
+            rows={3}
             className={`${field} resize-none`}
             placeholder={t(formCopy.messagePlaceholder)}
           />

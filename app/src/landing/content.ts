@@ -305,7 +305,7 @@ export const pricing = {
     unit: { en: '/ year', hr: '/ godišnje' } as LText,
     flatNote: { en: 'Same price for any number of apartments', hr: 'Ista cijena za bilo koji broj apartmana' } as LText,
     included: [
-      { en: 'All your apartments in one guide', hr: 'Svi Vaši apartmani u jednom vodiču' },
+      { en: 'One guide for all your apartments', hr: 'Jedan vodič za sve Vaše apartmane' },
       { en: 'Guide in 9 languages: Croatian, English, German, Italian, Slovenian, Polish, Czech, Hungarian and Slovak', hr: 'Vodič na 9 jezika: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački' },
       { en: 'QR code you can print yourself', hr: 'QR kod koji možete sami isprintati' },
       { en: 'One free QR code per apartment, delivered to a BOX NOW parcel locker', hr: 'Besplatan QR kod za svaki apartman, dostava u BOX NOW paketomat' },

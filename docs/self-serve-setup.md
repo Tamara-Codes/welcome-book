@@ -35,9 +35,9 @@ time; set `VITE_GUIDE_DATA_URL` only to override it.
 3. Developers → Webhooks → endpoint `<site>/api/stripe/webhook`, events
    `checkout.session.completed`, `customer.subscription.updated`,
    `customer.subscription.deleted` → `STRIPE_WEBHOOK_SECRET`.
-4. Settings → Billing → Customer portal: enable cancel + payment method update.
+4. Settings → Billing → Customer portal: enable payment method update and cancel, with cancellation **at the end of the billing period** and no prorated refunds (the owner keeps the guide until the paid year ends).
    Settings → Emails: enable receipts and renewal reminders.
-5. VAT: decide on Stripe Tax with the accountant.
+5. VAT: none is charged (the seller is not in the VAT system), so leave Stripe Tax off and set prices as tax-exclusive with no tax rate.
 
 Test card on Preview: `4242 4242 4242 4242`, any future date, any CVC.
 

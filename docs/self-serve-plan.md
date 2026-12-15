@@ -103,11 +103,11 @@ emails via Resend's free tier) and "Continue with Google". Runs only on `/app` a
   `checkout.session.completed` → status `live`, publish the cached file, Telegram ping
   to the admin; `customer.subscription.updated|deleted` and `invoice.payment_failed` →
   update `sub_status`/`paid_until`, pause or resume the guide.
-- Stripe Customer Portal for card changes, invoices and cancel.
+- Stripe Customer Portal for card changes, invoices and cancel. Cancel takes effect at the end of the paid year (no refunds); the guide stays live until then.
 - Stripe sends renewal reminders and receipts (enable in Billing settings).
 - Admin can still **Go live by hand** with a note, for the existing customer or anyone
   paying by bank transfer.
-- VAT: turn on Stripe Tax or check with the accountant before going live.
+- VAT: none charged (seller not in the VAT system); Stripe Tax stays off.
 
 ## 5. QR codes
 

@@ -272,7 +272,7 @@ function Hero() {
             style={{ animationDelay: '420ms' }}
           >
             <Icon name="check" className="h-4 w-4 shrink-0 text-clay-500" strokeWidth={2.5} />
-            {t(hero.trust)}
+            {t(hero.trust).replace('{price}', pricing.offer.price)}
           </p>
         </div>
 
@@ -492,55 +492,37 @@ function Pricing() {
           <p className="mt-4 font-hanken text-lg leading-relaxed text-ink/70">{t(pricing.intro)}</p>
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
-          {pricing.tiers.map((tier, i) => (
-            <Reveal
-              key={tier.name.en}
-              delay={i * 90}
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1.5 ${
-                tier.highlight
-                  ? 'border-ink bg-ink text-shell shadow-[0_28px_48px_-24px_rgba(12,74,110,0.7)] hover:shadow-[0_38px_56px_-22px_rgba(12,74,110,0.85)]'
-                  : 'border-ink/10 bg-white text-ink hover:border-sea-200 hover:shadow-[0_26px_44px_-22px_rgba(12,74,110,0.4)]'
-              }`}
+        <Reveal className="mt-12 max-w-md">
+          <div className="relative flex flex-col overflow-hidden rounded-2xl border border-ink bg-ink p-7 text-shell shadow-[0_28px_48px_-24px_rgba(12,74,110,0.7)]">
+            <div className="mb-5 flex items-start justify-between gap-2">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/12 text-white">
+                <Icon name="home" className="h-6 w-6" />
+              </span>
+              <span className="rounded-full bg-clay-500 px-2.5 py-1 font-hanken text-[10px] font-bold uppercase tracking-wider text-white">
+                {t(pricing.offer.flatNote)}
+              </span>
+            </div>
+            <p className="font-hanken text-sm font-semibold leading-snug text-shell/80">{t(pricing.offer.name)}</p>
+            <p className="mt-3 flex items-baseline gap-1.5">
+              <span className="font-fraunces text-4xl font-medium text-shell">{pricing.offer.price}</span>
+              <span className="font-hanken text-xs font-medium text-shell/55">{t(pricing.offer.unit)}</span>
+            </p>
+            <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+              {pricing.offer.included.map((item) => (
+                <li key={item.en} className="flex items-start gap-2.5 font-hanken text-sm text-shell/85">
+                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-clay-400" />
+                  {t(item)}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#kontakt"
+              className="mt-7 inline-flex items-center justify-center rounded-xl bg-shell px-6 py-3 font-hanken text-[15px] font-semibold text-ink transition-all hover:bg-white active:scale-[0.99]"
             >
-              {/* accent bar that grows in on hover */}
-              <span
-                className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
-                  tier.highlight ? 'bg-clay-400' : 'bg-gradient-to-r from-sea-500 to-sea-700'
-                }`}
-              />
-              <div className="mb-5 flex items-start justify-between gap-2">
-                <span
-                  className={`grid h-12 w-12 place-items-center rounded-2xl transition-all duration-300 group-hover:scale-105 ${
-                    tier.highlight
-                      ? 'bg-white/12 text-white'
-                      : 'bg-sea-50 text-sea-600 group-hover:bg-sea-600 group-hover:text-white'
-                  }`}
-                >
-                  <Icon name="home" className="h-6 w-6" />
-                </span>
-                {tier.highlight && (
-                  <span className="rounded-full bg-clay-500 px-2.5 py-1 font-hanken text-[10px] font-bold uppercase tracking-wider text-white">
-                    {t(pricing.mostPopular)}
-                  </span>
-                )}
-              </div>
-              <p className={`font-hanken text-sm font-semibold leading-snug ${tier.highlight ? 'text-shell/80' : 'text-ink/70'}`}>
-                {t(tier.name)}
-              </p>
-              <p className="mt-3 flex items-baseline gap-1.5">
-                <span className={`font-fraunces text-3xl font-medium ${tier.highlight ? 'text-shell' : 'text-ink'}`}>
-                  {tier.price}
-                </span>
-                {tier.unit && (
-                  <span className={`font-hanken text-xs font-medium ${tier.highlight ? 'text-shell/55' : 'text-ink/40'}`}>
-                    {t(tier.unit)}
-                  </span>
-                )}
-              </p>
-            </Reveal>
-          ))}
-        </div>
+              {t(pricing.cta)}
+            </a>
+          </div>
+        </Reveal>
 
         <p className="mt-6 flex items-start gap-2 font-hanken text-sm leading-relaxed text-ink/55">
           <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-clay-500" />

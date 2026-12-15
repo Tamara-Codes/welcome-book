@@ -69,9 +69,10 @@ export const hero = {
   } as LText,
   primaryCta: { en: 'Try the demo', hr: 'Isprobaj demo' } as LText,
   secondaryCta: { en: 'Contact me', hr: 'Kontaktirajte me' } as LText,
+  /** `{price}` is filled in from `pricing.offer.price`, so the price lives in one place. */
   trust: {
-    en: 'From €99 per season · QR code included · multiple languages',
-    hr: 'Izrada od €99 po sezoni · QR kod uključen · više jezika',
+    en: '{price} per year · QR code included · multiple languages',
+    hr: '{price} godišnje · QR kod uključen · više jezika',
   } as LText,
 }
 
@@ -302,24 +303,34 @@ export const gallery = {
   ],
 }
 
-/* ---------- 5. Pricing ---------- */
+/* ---------- 5. Pricing ----------
+ *  One flat offer: the same price no matter how many apartments the property
+ *  has. Change `price` / `unit` here and the hero line below picks it up.
+ */
 
 export const pricing = {
-  eyebrow: { en: 'Pricing', hr: 'Cijene' } as LText,
-  title: { en: 'Clear pricing, no hidden costs.', hr: 'Jasna cijena, bez skrivenih troškova.' } as LText,
+  eyebrow: { en: 'Pricing', hr: 'Cijena' } as LText,
+  title: { en: 'One price, no hidden costs.', hr: 'Jedna cijena, bez skrivenih troškova.' } as LText,
   intro: {
-    en: 'You pay for the guide once per season. The exact price depends on the number of apartments.',
-    hr: 'Plaćate izradu vodiča po sezoni. Točna cijena ovisi o broju apartmana.',
+    en: 'A flat yearly price for your guide, whether you rent out one apartment or ten.',
+    hr: 'Jedna godišnja cijena za vaš vodič, bez obzira imate li jedan apartman ili deset.',
   } as LText,
-  tiers: [
-    { name: { en: '1–3 apartments', hr: '1–3 apartmana' } as LText, price: '€99', unit: { en: '/ year', hr: '/ godišnje' } as LText, highlight: false },
-    { name: { en: '4–6 apartments', hr: '4–6 apartmana' } as LText, price: '€149', unit: { en: '/ year', hr: '/ godišnje' } as LText, highlight: false },
-    { name: { en: '7–10 apartments', hr: '7–10 apartmana' } as LText, price: '€199', unit: { en: '/ year', hr: '/ godišnje' } as LText, highlight: false },
-  ],
-  mostPopular: { en: 'Most popular', hr: 'Najčešći izbor' } as LText,
+  offer: {
+    name: { en: 'Digital guest guide', hr: 'Digitalni vodič za goste' } as LText,
+    price: '€49',
+    unit: { en: '/ year', hr: '/ godišnje' } as LText,
+    flatNote: { en: 'Same price for any number of apartments', hr: 'Ista cijena za bilo koji broj apartmana' } as LText,
+    included: [
+      { en: 'All your apartments in one guide', hr: 'Svi vaši apartmani u jednom vodiču' },
+      { en: 'Multiple languages for your guests', hr: 'Više jezika za vaše goste' },
+      { en: 'QR code for the apartment', hr: 'QR kod za apartman' },
+      { en: 'Gentle review reminder', hr: 'Nježan podsjetnik za recenziju' },
+    ] as LText[],
+  },
+  cta: { en: 'Get in touch', hr: 'Javite se' } as LText,
   note: {
-    en: 'The price is per property, per year — everything in one app. For agencies and larger properties, pricing is by arrangement.',
-    hr: 'Cijena je po objektu, godišnje — sve u jednoj aplikaciji. Za agencije i veće objekte cijena je po dogovoru.',
+    en: 'Price per property, per year. For agencies managing several properties, pricing is by arrangement.',
+    hr: 'Cijena je po objektu, godišnje. Za agencije s više objekata cijena je po dogovoru.',
   } as LText,
 }
 

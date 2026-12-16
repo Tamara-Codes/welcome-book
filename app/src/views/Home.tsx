@@ -1,7 +1,7 @@
 import { useLang } from '../i18n/LanguageContext'
 import { useNav, type View } from '../navigation'
 import type { UIKey } from '../i18n/ui'
-import { useProperty } from '../property'
+import { isViewShown, useProperty } from '../property'
 import { Icon, type IconName } from '../components/Icon'
 
 interface QuickButton {
@@ -15,7 +15,6 @@ interface QuickButton {
 const QUICK_BUTTONS: QuickButton[] = [
   { view: 'info', labelKey: 'quick.wifi', icon: 'wifi', section: 'info-wifi' },
   { view: 'info', labelKey: 'quick.houseRules', icon: 'rules', section: 'info-houseRules' },
-  { view: 'apartments', labelKey: 'quick.prices', icon: 'bed' },
   { view: 'beaches', labelKey: 'quick.beaches', icon: 'beach' },
   { view: 'restaurants', labelKey: 'quick.restaurants', icon: 'restaurant' },
   { view: 'activities', labelKey: 'quick.activities', icon: 'bike' },
@@ -27,10 +26,11 @@ const QUICK_BUTTONS: QuickButton[] = [
 export function Home() {
   const { t, tc } = useLang()
   const { go } = useNav()
-  const { property, reviews, apartments } = useProperty()
+  const content = useProperty()
+  const { property, reviews } = content
 
-  // Drop the "Prices" tile for properties with no apartments listed.
-  const quickButtons = QUICK_BUTTONS.filter((b) => b.view !== 'apartments' || apartments.length > 0)
+  // Drop tiles for sections the owner switched off.
+  const quickButtons = QUICK_BUTTONS.filter((b) => isViewShown(content, b.view))
 
   function open(b: QuickButton) {
     // If the tile targets a specific section, scroll to it once the view renders

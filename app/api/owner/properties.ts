@@ -1,0 +1,62 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { desc, eq } from 'drizzle-orm'
+import { z } from 'zod'
+import { db, schema } from '../_lib/db.js'
+import { methodNotAllowed, requireUser } from '../_lib/http.js'
+import { TOWNS } from '../_lib/registry.js'
+import { checkSlug } from '../_lib/slugs.js'
+import { starterProperty } from '../_lib/starter.js'
+
+/* GET  /api/owner/properties  → the signed-in owner's guides
+ * POST /api/owner/properties  { name, island, slug } → create a draft guide */
+
+const CreateBody = z.object({
+  name: z.string().trim().min(2).max(80),
+  island: z.string().refine((id) => TOWNS.some((t) => t.id === id), 'unknown town'),
+  slug: z.string().trim().toLowerCase(),
+})
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  const user = await requireUser(req, res)
+  if (!user) return
+
+  if (req.method === 'GET') {
+    const rows = await db
+      .select({
+        id: schema.property.id,
+        slug: schema.property.slug,
+        status: schema.property.status,
+        subStatus: schema.property.subStatus,
+        paidUntil: schema.property.paidUntil,
+        data: schema.property.data,
+        updatedAt: schema.property.updatedAt,
+      })
+      .from(schema.property)
+      .where(eq(schema.property.ownerId, user.id))
+      .orderBy(desc(schema.property.createdAt))
+    return res.status(200).json({ properties: rows })
+  }
+
+  if (req.method === 'POST') {
+    const parsed = CreateBody.safeParse(req.body)
+    if (!parsed.success) return res.status(400).json({ error: 'invalid', issues: parsed.error.issues })
+    const { name, island, slug } = parsed.data
+
+    const check = await checkSlug(slug)
+    if (check.ok === false) return res.status(409).json({ error: `slug_${check.reason}` })
+
+    const data = starterProperty({ name, island, hostName: user.isAnonymous ? '' : user.name, hostEmail: user.isAnonymous ? '' : user.email })
+    try {
+      const [row] = await db
+        .insert(schema.property)
+        .values({ ownerId: user.id, slug, data })
+        .returning({ id: schema.property.id, slug: schema.property.slug })
+      return res.status(201).json(row)
+    } catch {
+      // Unique violation from a race on the same slug.
+      return res.status(409).json({ error: 'slug_taken' })
+    }
+  }
+
+  return methodNotAllowed(res, ['GET', 'POST'])
+}

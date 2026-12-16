@@ -253,6 +253,10 @@ export interface PropertyExtras {
 
 /* ---------- Property-level type ---------- */
 
+/** Guide sections an owner can switch off. Home, info and contacts always show. */
+export const OPTIONAL_SECTIONS = ['restaurants', 'beaches', 'activities', 'shops', 'ferry'] as const
+export type OptionalSection = (typeof OPTIONAL_SECTIONS)[number]
+
 /**
  * One apartment building. Holds only what's unique to it; everything about the
  * surrounding island comes from the island it points at via `island`.
@@ -275,9 +279,17 @@ export interface Property {
   published?: boolean
   /** Put the host contact before useful local contacts. Defaults to last. */
   hostFirst?: boolean
+  /** Set to true once this property has been imported into the owner app. From
+   *  then on the guide loads its published copy from the cache (see
+   *  src/guideData.ts) and this file is only a backup. Leave unset for guides
+   *  that are still edited here. */
+  cloud?: boolean
 
   /* -- Customisation. All optional: omit them and the owner sees the whole
         island exactly as before. Usually written from a /pick/<slug> submission. -- */
+
+  /** Whole sections this owner switched off (e.g. no shops). Default: all shown. */
+  hiddenSections?: OptionalSection[]
 
   /** Ids of island cards/contacts this owner doesn't want shown.
    *  Storing what's REMOVED (not what's kept) means new island content reaches
@@ -301,6 +313,7 @@ export interface PropertyContent {
   reviews?: ReviewLink[]
   demo?: boolean
   hostFirst?: boolean
+  hiddenSections?: OptionalSection[]
   restaurants: PlaceCard[]
   beaches: PlaceCard[]
   activities: PlaceCard[]
@@ -353,7 +366,14 @@ export function slugFromPath(pathname: string): string {
 export function resolveProperty(slug: string): PropertyContent | undefined {
   const property = properties[slug]
   if (!property) return undefined
+  return resolveFrom(slug, property)
+}
 
+/**
+ * Merge any property (a bundled file or a published copy loaded from the
+ * cache) with its island. Shared by both paths so they render identically.
+ */
+export function resolveFrom(slug: string, property: Property): PropertyContent {
   const island = islands[property.island]
   if (!island) {
     throw new Error(
@@ -384,6 +404,7 @@ export function resolveProperty(slug: string): PropertyContent | undefined {
     reviews: property.reviews,
     demo: property.demo,
     hostFirst: property.hostFirst,
+    hiddenSections: property.hiddenSections,
     restaurants: customise(island.restaurants, extra?.restaurants),
     beaches: customise(island.beaches, extra?.beaches),
     activities: customise(island.activities, extra?.activities),

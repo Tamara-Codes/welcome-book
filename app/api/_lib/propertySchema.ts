@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isValidPhoneNumber } from 'libphonenumber-js/min'
 import { LANGS } from './languages.js'
 import { TOWNS } from './registry.js'
 
@@ -30,7 +31,12 @@ export const PropertyInput = z.object({
   host: z.object({
     name: text(80),
     phone: text(40),
-    whatsapp: z.string().trim().regex(/^\d{0,20}$/, 'digits only'),
+    // One number for calls and WhatsApp: digits with country code, a real number when set.
+    whatsapp: z
+      .string()
+      .trim()
+      .regex(/^\d{0,20}$/, 'digits only')
+      .refine((d) => d === '' || isValidPhoneNumber(`+${d}`), 'invalid phone number'),
     email: z.string().trim().max(120).email().or(z.literal('')),
     note: localized(300).optional(),
   }),

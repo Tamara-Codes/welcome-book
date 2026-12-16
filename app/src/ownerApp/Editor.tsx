@@ -8,6 +8,7 @@ import {
   type Property,
 } from '../data/content'
 import { tx, type Lang } from '../i18n/types'
+import { parsePhoneNumberFromString } from 'libphonenumber-js/min'
 import { guideUrl } from '../product'
 import { api, type OwnerPropertyDetail } from './api'
 import { asLocalized, LocalizedField, TextField, type LocalizedDraft } from './fields'
@@ -44,6 +45,8 @@ export function Editor({ id }: { id: string }) {
   const [data, setData] = useState<Property | null>(null)
   const [source, setSource] = useState<Lang>('hr')
   const [step, setStep] = useState<Step>('welcome')
+  const [phoneRaw, setPhoneRaw] = useState('')
+  const [phoneTouched, setPhoneTouched] = useState(false)
   const [dirty, setDirty] = useState(false)
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState<{ kind: 'ok' | 'warn' | 'error'; text: string } | null>(null)
@@ -56,6 +59,7 @@ export function Editor({ id }: { id: string }) {
         setRow(r)
         setData(r.data)
         setSource(r.sourceLang)
+        setPhoneRaw(r.data.host.whatsapp ? `+${r.data.host.whatsapp}` : r.data.host.phone)
         // Live guides open on the status step (link, QR, paid until).
         if (r.status !== 'draft') setStep('publish')
       })
@@ -144,6 +148,12 @@ export function Editor({ id }: { id: string }) {
 
   /** Go to another step, saving first (autosave). */
   function goTo(next: Step) {
+    // The host step needs a valid number before moving forward.
+    const forward = STEPS.findIndex((x) => x.key === next) > STEPS.findIndex((x) => x.key === step)
+    if (step === 'host' && forward && !hostNumberOk(phoneRaw)) {
+      setPhoneTouched(true)
+      return
+    }
     setStep(next)
     window.scrollTo(0, 0)
     if (dirty) void save() // in the background: the next step shows at once
@@ -190,7 +200,7 @@ export function Editor({ id }: { id: string }) {
             <Basics data={data} edit={edit} source={source} />
           </>
         )}
-        {step === 'host' && <><p className="text-sm text-slate-600">{t('hostLead')}</p><Host data={data} edit={edit} /></>}
+        {step === 'host' && <><p className="text-sm text-slate-600">{t('hostLead')}</p><Host data={data} edit={edit} raw={phoneRaw} setRaw={setPhoneRaw} showError={phoneTouched} /></>}
         {step === 'stay' && <><p className="text-sm text-slate-600">{t('stayLead')}</p><Info data={data} edit={edit} source={source} /></>}
         {step === 'sections' && <Sections data={data} edit={edit} />}
         {step === 'publish' && (
@@ -237,9 +247,22 @@ function Basics({ data, edit, source }: EditProps) {
   )
 }
 
-/** One number for calls and WhatsApp: stored as `whatsapp` (digits) and `phone` (+digits). */
-function Host({ data, edit }: Omit<EditProps, 'source'>) {
-  const shown = data.host.whatsapp ? `+${data.host.whatsapp}` : data.host.phone
+/** Parse what the owner typed (Croatian numbers may skip +385). */
+function parsePhone(input: string) {
+  const p = parsePhoneNumberFromString(input.trim(), 'HR')
+  return p && p.isValid() ? p : null
+}
+
+/** True when the host step may be left: a valid number is set. */
+function hostNumberOk(raw: string): boolean {
+  return Boolean(parsePhone(raw))
+}
+
+/** One number for calls and WhatsApp: stored as `whatsapp` (digits) and `phone` (+digits),
+ *  only once it is a valid number. */
+function Host({ data, edit, raw, setRaw, showError }: Omit<EditProps, 'source'> & { raw: string; setRaw: (v: string) => void; showError: boolean }) {
+  const parsed = parsePhone(raw)
+  const error = !raw.trim() ? t('phoneRequired') : parsed ? null : t('phoneInvalid')
   return (
     <>
       <TextField label={t('hostName')} value={data.host.name} onChange={(v) => edit((d) => { d.host.name = v })} />
@@ -247,13 +270,15 @@ function Host({ data, edit }: Omit<EditProps, 'source'>) {
         label={t('hostNumber')}
         help={t('hostNumberHelp')}
         type="tel"
-        value={shown}
-        onChange={(v) => edit((d) => {
-          const digits = v.replace(/\D/g, '').replace(/^00/, '')
-          d.host.whatsapp = digits
-          d.host.phone = digits ? `+${digits}` : ''
-        })}
+        value={raw}
+        onChange={(v) => {
+          setRaw(v)
+          const p = parsePhone(v)
+          if (p) edit((d) => { d.host.whatsapp = p.number.replace(/^\+/, ''); d.host.phone = p.number })
+        }}
       />
+      {parsed && <p className="-mt-2 text-xs text-emerald-700">✓ {parsed.formatInternational()}</p>}
+      {showError && error && <p className="-mt-2 text-sm text-red-600">{error}</p>}
     </>
   )
 }

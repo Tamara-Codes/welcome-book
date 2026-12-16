@@ -8,6 +8,9 @@ import {
   type Property,
 } from '../data/content'
 import { tx, type Lang } from '../i18n/types'
+import { ui, type UIKey } from '../i18n/ui'
+import { Icon, type IconName } from '../components/Icon'
+import { mapsHref } from '../lib/links'
 import { parsePhoneNumberFromString } from 'libphonenumber-js/min'
 import { guideUrl } from '../product'
 import { api, type OwnerPropertyDetail } from './api'
@@ -45,6 +48,7 @@ export function Editor({ id }: { id: string }) {
   const [data, setData] = useState<Property | null>(null)
   const [source, setSource] = useState<Lang>('hr')
   const [step, setStep] = useState<Step>('welcome')
+  const [sectionPage, setSectionPage] = useState(0)
   const [phoneRaw, setPhoneRaw] = useState('')
   const [phoneTouched, setPhoneTouched] = useState(false)
   const [dirty, setDirty] = useState(false)
@@ -147,6 +151,32 @@ export function Editor({ id }: { id: string }) {
   }
 
   /** Go to another step, saving first (autosave). */
+  /** Dalje / Natrag: inside the recommendations step they move between categories first. */
+  function stepForward() {
+    if (step === 'sections' && sectionPage < SECTION_PAGES.length - 1) {
+      setSectionPage(sectionPage + 1)
+      window.scrollTo(0, 0)
+      if (dirty) void save()
+      return
+    }
+    const n = STEPS[STEPS.findIndex((x) => x.key === step) + 1]
+    if (!n) return
+    if (n.key === 'sections') setSectionPage(0)
+    goTo(n.key)
+  }
+  function stepBack() {
+    if (step === 'sections' && sectionPage > 0) {
+      setSectionPage(sectionPage - 1)
+      window.scrollTo(0, 0)
+      if (dirty) void save()
+      return
+    }
+    const p = STEPS[STEPS.findIndex((x) => x.key === step) - 1]
+    if (!p) return
+    if (p.key === 'sections') setSectionPage(SECTION_PAGES.length - 1)
+    goTo(p.key)
+  }
+
   function goTo(next: Step) {
     // The host step needs a valid number before moving forward.
     const forward = STEPS.findIndex((x) => x.key === next) > STEPS.findIndex((x) => x.key === step)
@@ -166,8 +196,9 @@ export function Editor({ id }: { id: string }) {
   const prev = STEPS[index - 1]
   const next = STEPS[index + 1]
 
+  const wide = step === 'sections'
   return (
-    <Shell signedIn>
+    <Shell signedIn wide={wide}>
       <button className="text-sm font-semibold text-sea-700 hover:underline" onClick={() => navigate('')}>{t('backToGuides')}</button>
       <div className="mt-2">
         <h1 className="section-title text-2xl">{data.property.name}</h1>
@@ -202,7 +233,7 @@ export function Editor({ id }: { id: string }) {
         )}
         {step === 'host' && <><p className="text-sm text-slate-600">{t('hostLead')}</p><Host data={data} edit={edit} raw={phoneRaw} setRaw={setPhoneRaw} showError={phoneTouched} /></>}
         {step === 'stay' && <><p className="text-sm text-slate-600">{t('stayLead')}</p><Info data={data} edit={edit} source={source} /></>}
-        {step === 'sections' && <Sections data={data} edit={edit} />}
+        {step === 'sections' && <Sections data={data} edit={edit} page={sectionPage} />}
         {step === 'publish' && (
           <>
             <p className="text-sm text-slate-600">{t('publishLead')}</p>
@@ -220,13 +251,13 @@ export function Editor({ id }: { id: string }) {
 
       <div className="h-24" />
       <div className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3">
-          <button className="btn-sand" disabled={!prev} onClick={() => prev && goTo(prev.key)}>← {t('backStep')}</button>
+        <div className={`mx-auto flex items-center justify-between gap-3 px-4 py-3 ${wide ? 'max-w-5xl' : 'max-w-xl'}`}>
+          <button className="btn-sand" disabled={!prev} onClick={stepBack}>← {t('backStep')}</button>
           <span className={`min-w-0 flex-1 truncate text-center text-xs ${notice?.kind === 'error' ? 'text-red-600' : notice?.kind === 'warn' ? 'text-amber-700' : 'text-slate-500'}`}>
             {saving ? t('saving') : notice ? notice.text : dirty ? t('unsaved') : ''}
           </span>
           {next ? (
-            <button className="btn-primary" onClick={() => goTo(next.key)}>{t('next')} →</button>
+            <button className="btn-primary" onClick={stepForward}>{t('next')} →</button>
           ) : (
             <button className="btn-primary" onClick={() => void save()} disabled={saving || !dirty}>{t('save')}</button>
           )}
@@ -320,7 +351,7 @@ function Info({ data, edit, source }: EditProps) {
   )
 }
 
-const SECTION_LABEL: Record<OptionalSection | 'contacts', StringKey> = {
+const SECTION_LABEL: Record<SectionPage, StringKey> = {
   restaurants: 'secRestaurants',
   beaches: 'secBeaches',
   activities: 'secActivities',
@@ -329,41 +360,56 @@ const SECTION_LABEL: Record<OptionalSection | 'contacts', StringKey> = {
   contacts: 'secContacts',
 }
 
-type CardView = { id: string; title: string; description?: string; heading?: string; price?: string; image?: string; meta: string[] }
+type CardView = { id: string; title: string; category?: string; description?: string; heading?: string; price?: string; image?: string; maps?: string }
 
-/** Recommendations: every place in the town shown in full; owners switch off what they don't want. */
-function Sections({ data, edit }: Omit<EditProps, 'source'>) {
+/** Pages of the recommendations step: one category per page. */
+export const SECTION_PAGES = [...OPTIONAL_SECTIONS, 'contacts'] as const
+type SectionPage = (typeof SECTION_PAGES)[number]
+
+const SECTION_ICON: Record<SectionPage, IconName> = {
+  restaurants: 'restaurant',
+  beaches: 'beach',
+  activities: 'compass',
+  shops: 'shop',
+  ferry: 'ferry',
+  contacts: 'phone',
+}
+
+/** Recommendations, one category per page: each place shown like guests see it
+ *  (logo, name, type, full description, price, map link), with an on/off switch. */
+function Sections({ data, edit, page }: Omit<EditProps, 'source'> & { page: number }) {
   const island = islands[data.island]
   const lang: Lang = ownerLang === 'en' ? 'en' : 'hr'
   const excluded = useMemo(() => new Set(data.exclude ?? []), [data.exclude])
   const hidden = new Set(data.hiddenSections ?? [])
+  const key = SECTION_PAGES[page]
 
-  const cardsFor = (key: OptionalSection | 'contacts'): CardView[] => {
-    if (!island || key === 'ferry') return []
-    if (key === 'contacts')
-      return island.contacts.map((c: Contact) => ({
-        id: c.id,
-        title: typeof c.label === 'object' ? tx(c.label, lang) : (c.label ?? c.labelKey),
-        heading: c.section ? tx(c.section, lang) : undefined,
-        meta: [c.phone, c.website?.replace(/^https?:\/\//, '')].filter((x): x is string => Boolean(x)),
-      }))
-    return (island[key] as PlaceCard[]).map((c) => ({
-      id: c.id,
-      title: typeof c.name === 'string' ? c.name : tx(c.name, lang),
-      description: tx(c.description, lang),
-      heading: c.section ? tx(c.section, lang) : undefined,
-      price: c.price ? tx(c.price, lang) : undefined,
-      image: c.image,
-      meta: [c.phone, c.website?.replace(/^https?:\/\//, '')].filter((x): x is string => Boolean(x)),
-    }))
-  }
+  const cards: CardView[] = !island || key === 'ferry'
+    ? []
+    : key === 'contacts'
+      ? island.contacts.map((c: Contact) => ({
+          id: c.id,
+          title: typeof c.label === 'object' ? tx(c.label, lang) : (c.label ?? ui[lang][`contacts.${c.labelKey}` as UIKey] ?? c.labelKey),
+          heading: c.section ? tx(c.section, lang) : undefined,
+          maps: c.maps,
+        }))
+      : (island[key] as PlaceCard[]).map((c) => ({
+          id: c.id,
+          title: typeof c.name === 'string' ? c.name : tx(c.name, lang),
+          category: ui[lang][`cat.${c.category}` as UIKey],
+          description: tx(c.description, lang),
+          heading: c.section ? tx(c.section, lang) : undefined,
+          price: c.price ? tx(c.price, lang) : undefined,
+          image: c.image,
+          maps: c.maps,
+        }))
 
-  const toggleSection = (key: OptionalSection) =>
+  const toggleSection = (k: OptionalSection) =>
     edit((d) => {
       const set = new Set(d.hiddenSections ?? [])
-      if (set.has(key)) set.delete(key)
-      else set.add(key)
-      d.hiddenSections = OPTIONAL_SECTIONS.filter((s) => set.has(s))
+      if (set.has(k)) set.delete(k)
+      else set.add(k)
+      d.hiddenSections = OPTIONAL_SECTIONS.filter((x) => set.has(x))
     })
   const toggleCard = (cardId: string) =>
     edit((d) => {
@@ -373,49 +419,60 @@ function Sections({ data, edit }: Omit<EditProps, 'source'>) {
       d.exclude = [...set]
     })
 
+  const on = key === 'contacts' || !hidden.has(key)
+  const kept = cards.filter((c) => !excluded.has(c.id)).length
+
   return (
     <>
-      <p className="text-sm text-slate-600">{t('sectionsLead')}</p>
-      {([...OPTIONAL_SECTIONS, 'contacts'] as const).map((key) => {
-        const cards = cardsFor(key)
-        const on = key === 'contacts' || !hidden.has(key)
-        const kept = cards.filter((c) => !excluded.has(c.id)).length
-        return (
-          <section key={key} className="space-y-3 border-t border-slate-200 pt-4 first-of-type:border-0 first-of-type:pt-0">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="font-fraunces text-xl font-medium text-ink">
-                {t(SECTION_LABEL[key])}
-                {cards.length > 0 && <span className="ml-2 font-hanken text-xs font-normal text-slate-500">{kept}/{cards.length}</span>}
-              </h2>
-              {key !== 'contacts' && <Switch on={on} onChange={() => toggleSection(key)} label={t('showSection')} />}
-            </div>
-            {key === 'ferry' && <p className="text-sm text-slate-500">{t('ferryNote')}</p>}
-            {on && cards.map((c, i) => {
-              const inc = !excluded.has(c.id)
-              return (
-                <div key={c.id}>
-                  {c.heading && c.heading !== cards[i - 1]?.heading && (
-                    <h3 className="mb-2 mt-1 text-xs font-bold uppercase tracking-wide text-slate-500">{c.heading}</h3>
-                  )}
-                  <div className={`rounded-xl border p-3.5 transition ${inc ? 'border-slate-200 bg-white' : 'border-dashed border-slate-200 bg-slate-50 opacity-60'}`}>
-                    <div className="flex items-start gap-3">
-                      {c.image && <img src={c.image} alt="" className="h-10 w-10 shrink-0 rounded-lg object-contain" />}
-                      <div className="min-w-0 flex-1">
-                        <div className="font-semibold text-ink">{c.title}</div>
-                        {c.description && <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.description}</p>}
-                        {(c.price || c.meta.length > 0) && (
-                          <p className="mt-1.5 text-xs text-slate-500">{[c.price, ...c.meta].filter(Boolean).join(' · ')}</p>
-                        )}
-                      </div>
-                      <Switch on={inc} onChange={() => toggleCard(c.id)} label={inc ? t('included') : t('excluded')} />
-                    </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{page + 1}/{SECTION_PAGES.length}</p>
+          <h2 className="font-fraunces text-2xl font-medium text-ink">
+            {t(SECTION_LABEL[key])}
+            {cards.length > 0 && <span className="ml-2 font-hanken text-sm font-normal text-slate-500">{kept}/{cards.length}</span>}
+          </h2>
+        </div>
+        {key !== 'contacts' && (
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+            {t('showSection')}
+            <Switch on={on} onChange={() => toggleSection(key)} label={t('showSection')} />
+          </label>
+        )}
+      </div>
+      {page === 0 && <p className="text-sm text-slate-600">{t('sectionsLead')}</p>}
+      {key === 'ferry' && <p className="text-sm text-slate-600">{t('ferryNote')}</p>}
+
+      {on && cards.length > 0 && (
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {cards.map((c) => {
+            const inc = !excluded.has(c.id)
+            return (
+              <article
+                key={c.id}
+                className={`flex flex-col rounded-2xl border p-4 transition ${inc ? 'border-slate-200 bg-white shadow-sm' : 'border-dashed border-slate-300 bg-slate-50 opacity-60'}`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                    {c.image ? <img src={c.image} alt="" loading="lazy" className="h-full w-full object-contain p-1" /> : <Icon name={SECTION_ICON[key]} className="h-5 w-5 text-sea-500" />}
                   </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold leading-tight text-ink">{c.title}</h3>
+                    {(c.category || c.heading) && <p className="mt-0.5 text-xs text-slate-500">{c.category ?? c.heading}</p>}
+                  </div>
+                  <Switch on={inc} onChange={() => toggleCard(c.id)} label={inc ? t('included') : t('excluded')} />
                 </div>
-              )
-            })}
-          </section>
-        )
-      })}
+                {c.description && <p className="mt-3 text-sm leading-relaxed text-slate-600">{c.description}</p>}
+                {c.price && <p className="mt-2 text-xs font-semibold text-sea-700">{c.price}</p>}
+                {c.maps && (
+                  <a href={mapsHref(c.maps)} target="_blank" rel="noreferrer" className="mt-auto pt-3 text-xs font-semibold text-sea-700 hover:underline">
+                    📍 {t('onMap')}
+                  </a>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      )}
     </>
   )
 }

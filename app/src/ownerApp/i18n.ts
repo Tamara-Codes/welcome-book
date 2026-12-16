@@ -160,6 +160,7 @@ const strings = {
   publishLead: { hr: 'Pogledajte vodič točno kako će ga vidjeti gosti, pa ga objavite.', en: 'See the guide exactly as guests will, then publish it.' },
   openPreview: { hr: 'Otvori pregled vodiča', en: 'Open guide preview' },
   ferryNote: { hr: 'Vozni red trajekta dodajemo automatski za Vaše mjesto.', en: 'The ferry timetable is added automatically for your town.' },
+  onMap: { hr: 'Na karti', en: 'On the map' },
   included: { hr: 'Uključeno', en: 'Included' },
   excluded: { hr: 'Isključeno', en: 'Off' },
   tabBasics: { hr: 'Osnovno', en: 'Basics' },

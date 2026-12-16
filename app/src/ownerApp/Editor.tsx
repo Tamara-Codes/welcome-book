@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   islands,
   OPTIONAL_SECTIONS,
@@ -7,7 +7,7 @@ import {
   type PlaceCard,
   type Property,
 } from '../data/content'
-import { LANGUAGES, LANGUAGE_LABELS, tx, type Lang } from '../i18n/types'
+import { tx, type Lang } from '../i18n/types'
 import { guideUrl } from '../product'
 import { api, type OwnerPropertyDetail } from './api'
 import { asLocalized, LocalizedField, TextField, type LocalizedDraft } from './fields'
@@ -15,7 +15,6 @@ import { navigate } from './nav'
 import { StatusPanel } from './StatusPanel'
 import { QrDownloads } from './QrDownloads'
 import { CardRequest } from './CardRequest'
-import { Select } from './Select'
 import { ErrorNote, Shell } from './Shell'
 import { ownerLang, t, type StringKey } from './i18n'
 
@@ -78,8 +77,20 @@ export function Editor({ id }: { id: string }) {
     return () => window.removeEventListener('beforeunload', onUnload)
   }, [dirty])
 
+  // Saves run in the background (the server translates into 8 languages, which
+  // takes a few seconds). `version` counts edits so a save that finishes after
+  // further typing never overwrites those newer edits.
+  const version = useRef(0)
+  const dataRef = useRef<Property | null>(null)
+  const sourceRef = useRef<Lang>('hr')
+  dataRef.current = data
+  sourceRef.current = source
+  const inFlight = useRef<Promise<boolean> | null>(null)
+  const again = useRef(false)
+
   /** Apply an edit to a copy of the draft. */
   function edit(fn: (d: Property) => void) {
+    version.current++
     setData((prev) => {
       if (!prev) return prev
       const next = structuredClone(prev)
@@ -90,30 +101,52 @@ export function Editor({ id }: { id: string }) {
     setNotice(null)
   }
 
-  async function save(): Promise<boolean> {
-    if (!data) return false
-    setSaving(true)
-    setNotice(null)
-    try {
-      const r = await api.saveProperty(id, data, source)
-      setRow(r)
-      setData(r.data)
-      setDirty(false)
-      setNotice(r.translationPending ? { kind: 'warn', text: t('translationPending') } : { kind: 'ok', text: t('saved') })
-      return true
-    } catch {
-      setNotice({ kind: 'error', text: t('genericError') })
-      return false
-    } finally {
-      setSaving(false)
+  /** Save the current draft. Never blocks the UI; overlapping calls are merged. */
+  function save(): Promise<boolean> {
+    if (inFlight.current) {
+      again.current = true
+      return inFlight.current
     }
+    const run = async (): Promise<boolean> => {
+      const draft = dataRef.current
+      if (!draft) return false
+      const v = version.current
+      setSaving(true)
+      setNotice(null)
+      try {
+        const r = await api.saveProperty(id, draft, sourceRef.current)
+        setRow(r)
+        if (version.current === v) {
+          setData(r.data) // now with all translations
+          setDirty(false)
+          setNotice(r.translationPending ? { kind: 'warn', text: t('translationPending') } : { kind: 'ok', text: t('saved') })
+        }
+        return true
+      } catch {
+        setNotice({ kind: 'error', text: t('genericError') })
+        return false
+      } finally {
+        setSaving(false)
+      }
+    }
+    const p = (async () => {
+      let ok = await run()
+      while (again.current) {
+        again.current = false
+        ok = await run()
+      }
+      inFlight.current = null
+      return ok
+    })()
+    inFlight.current = p
+    return p
   }
 
   /** Go to another step, saving first (autosave). */
-  async function goTo(next: Step) {
-    if (dirty && !(await save())) return
+  function goTo(next: Step) {
     setStep(next)
     window.scrollTo(0, 0)
+    if (dirty) void save() // in the background: the next step shows at once
   }
 
   if (missing) return <Shell signedIn><ErrorNote text={t('notFound')} /></Shell>
@@ -155,11 +188,6 @@ export function Editor({ id }: { id: string }) {
           <>
             <p className="text-sm text-slate-600">{t('welcomeLead')}</p>
             <Basics data={data} edit={edit} source={source} />
-            <div>
-              <span className="mb-1 block text-sm font-semibold text-slate-700">{t('writeIn')}</span>
-              <Select value={source} onChange={(v) => { setSource(v as Lang); setDirty(true) }} ariaLabel={t('writeIn')} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_LABELS[l].label }))} />
-              <p className="mt-1 text-xs text-slate-500">{t('translationsHelp')}</p>
-            </div>
           </>
         )}
         {step === 'host' && <><p className="text-sm text-slate-600">{t('hostLead')}</p><Host data={data} edit={edit} /></>}
@@ -183,14 +211,14 @@ export function Editor({ id }: { id: string }) {
       <div className="h-24" />
       <div className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3">
-          <button className="btn-sand" disabled={!prev || saving} onClick={() => prev && goTo(prev.key)}>← {t('backStep')}</button>
+          <button className="btn-sand" disabled={!prev} onClick={() => prev && goTo(prev.key)}>← {t('backStep')}</button>
           <span className={`min-w-0 flex-1 truncate text-center text-xs ${notice?.kind === 'error' ? 'text-red-600' : notice?.kind === 'warn' ? 'text-amber-700' : 'text-slate-500'}`}>
             {saving ? t('saving') : notice ? notice.text : dirty ? t('unsaved') : ''}
           </span>
           {next ? (
-            <button className="btn-primary" disabled={saving} onClick={() => goTo(next.key)}>{t('next')} →</button>
+            <button className="btn-primary" onClick={() => goTo(next.key)}>{t('next')} →</button>
           ) : (
-            <button className="btn-primary" onClick={save} disabled={saving || !dirty}>{t('save')}</button>
+            <button className="btn-primary" onClick={() => void save()} disabled={saving || !dirty}>{t('save')}</button>
           )}
         </div>
       </div>

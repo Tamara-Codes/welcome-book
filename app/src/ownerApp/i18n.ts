@@ -143,7 +143,7 @@ const strings = {
   stepOf: { hr: 'Korak', en: 'Step' },
   next: { hr: 'Dalje', en: 'Next' },
   backStep: { hr: 'Natrag', en: 'Back' },
-  welcomeLead: { hr: 'Kako se zove Vaš smještaj i čime pozdravljate goste?', en: 'What is your place called, and how do you greet guests?' },
+  welcomeLead: { hr: 'Ovo gosti vide prvo kad otvore vodič.', en: 'This is the first thing guests see when they open the guide.' },
   hostLead: { hr: 'Kome se gosti javljaju kad nešto trebaju?', en: 'Who do guests contact when they need something?' },
   hostNumber: { hr: 'Broj mobitela (WhatsApp)', en: 'Mobile number (WhatsApp)' },
   hostNumberHelp: {

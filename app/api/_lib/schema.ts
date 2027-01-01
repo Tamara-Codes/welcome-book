@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm'
 import { boolean, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
 
 /* ============================================================================
@@ -86,12 +87,14 @@ export const property = pgTable('property', {
   stripeCustomerId: text('stripe_customer_id'),
   /** Unused since payments became one-time (kept so old rows still load). */
   stripeSubscriptionId: text('stripe_subscription_id'),
-  /** none | publishing (paid, guide not public yet) | paid (Stripe) | manual (activated from /admin). */
+  /** none | publishing (paid, guide not public yet) | paid (Stripe) | refunded | manual (activated from /admin). */
   subStatus: text('sub_status').notNull().default('none'),
   /** End of the paid year. Each payment adds one year from max(now, paidUntil). */
   paidUntil: timestamp('paid_until', { withTimezone: true }),
   /** Last Stripe Checkout session applied, so a retried webhook never adds a second year. */
   lastPaymentId: text('last_payment_id'),
+  /** Every Checkout session applied, plus `refund:<session>` for refunded ones. */
+  paymentIds: text('payment_ids').array().notNull().default(sql`'{}'::text[]`),
   /** Expiry emails already sent for the current year: null | '30' | '7' | 'expired'. */
   reminderSent: text('reminder_sent'),
   /** Free-text note for guides activated by hand (bank transfer, existing customer…). */

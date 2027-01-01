@@ -43,7 +43,7 @@ payment. Each payment buys one year; nothing renews automatically.
 
 1. Same page in live mode → `sk_live_…` → `STRIPE_SECRET_KEY`, **Production only**.
 2. [Webhooks](https://dashboard.stripe.com/webhooks) in live mode → Create an event destination → Your account →
-   payload format **Snapshot** → events `checkout.session.completed` and `checkout.session.async_payment_succeeded` →
+   payload format **Snapshot** → events `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `charge.refunded` →
    Webhook endpoint → URL `<site>/api/stripe/webhook` (the final address, one that does not redirect, e.g. with `www` if the site uses it).
 3. Reveal the signing secret (`whsec_…`) → `STRIPE_WEBHOOK_SECRET`, **Production only**. With a live key the publish
    button stays off until this is set, so nobody can pay without their guide going live.
@@ -54,10 +54,12 @@ Other settings:
 - Settings → Emails: turn on successful payment receipts. Checkout also creates a Stripe invoice for each payment.
 - Checkout offers card only. Apple Pay and Google Pay count as card: to hide them, turn them off in Settings →
   Payment methods (separately in the sandbox and in live mode).
+- Refunds: terms say none after publishing. If you refund a payment in full in Stripe anyway, that year is taken back
+  and the guide goes offline if no paid time is left. Partial refunds change nothing in the app.
 - VAT: none is charged (the seller is not in the VAT system), so leave Stripe Tax off.
 - Optional `STRIPE_PRICE_ID`: charge a one-time Stripe Price instead; it must match `VITE_PRICE_EUR`.
 - Use a separate Neon branch for Preview, so test payments never mark real guides as paid.
-- If publishing fails after a payment, the admin gets a Telegram ping, the owner sees "payment received", and
+- If publishing fails after a payment, the admin gets an email, the owner sees "payment received", and
   Stripe retries for up to three days (or press Resend on the event in Stripe).
 - Expiry reminders: a daily Vercel Cron (`/api/cron/expiry`, 07:00 UTC, production only) emails owners
   30 and 7 days before their year ends and pauses the guide when it has ended. Optional: set

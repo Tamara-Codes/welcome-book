@@ -1,14 +1,15 @@
 import type { IncomingMessage } from 'node:http'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import type Stripe from 'stripe'
-import { applyPayment } from '../_lib/payments.js'
+import { applyPayment, applyRefund } from '../_lib/payments.js'
 import { stripe } from '../_lib/stripe.js'
 
 /* ============================================================================
  *  💳  STRIPE WEBHOOK — puts guides live even if the owner closes the tab
  * ----------------------------------------------------------------------------
  *  Stripe → Developers → Webhooks → endpoint <site>/api/stripe/webhook with:
- *    checkout.session.completed, checkout.session.async_payment_succeeded
+ *    checkout.session.completed, checkout.session.async_payment_succeeded,
+ *    charge.refunded
  *  Its signing secret goes in STRIPE_WEBHOOK_SECRET.
  *
  *  Each paid Checkout session adds one year. Nothing renews automatically;
@@ -39,6 +40,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
       await applyPayment(event.data.object)
+    } else if (event.type === 'charge.refunded') {
+      await applyRefund(event.data.object)
     }
   } catch (err) {
     console.error('webhook handling failed', event.type, err)

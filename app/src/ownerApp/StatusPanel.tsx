@@ -112,7 +112,7 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
   return (
     <div className={`card mt-4 space-y-3 p-5 ${paused ? 'border-amber-200' : ''}`}>
       <h2 className="font-display text-lg font-bold text-sea-800">{paused ? t('pausedTitle') : t('payTitle')}</h2>
-      <p className="text-sm text-slate-600">{paused ? t('pausedLead') : t('payLead')}</p>
+      <p className="text-sm text-slate-600">{row.subStatus === 'refunded' ? t('refundedLead') : paused ? t('pausedLead') : t('payLead')}</p>
       <button className="btn-ink w-full" disabled={busy || dirty || row.paymentsEnabled === false} onClick={pay}>
         {paused ? t('renewButton') : t('payButton')}
       </button>

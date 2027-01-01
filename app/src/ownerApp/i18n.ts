@@ -112,6 +112,10 @@ const strings = {
     hr: 'Plaćena godina je istekla pa gosti trenutno ne vide vodič. Platite iduću godinu i vodič se odmah vraća.',
     en: 'The paid year has ended, so guests can’t see the guide. Pay for the next year and it comes straight back.',
   },
+  refundedLead: {
+    hr: 'Uplata je vraćena pa gosti ne vide vodič. Ako ga ponovno želite objaviti, platite godinu dana i odmah se vraća.',
+    en: 'The payment was refunded, so guests can’t see the guide. To publish it again, pay for one year and it comes straight back.',
+  },
   renewButton: { hr: `Plati iduću godinu (${PRICE_EUR} €)`, en: `Pay for the next year (€${PRICE_EUR})` },
   openGuide: { hr: 'Otvori vodič', en: 'Open guide' },
 

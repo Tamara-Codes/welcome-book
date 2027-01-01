@@ -263,10 +263,10 @@ export const pricing = {
     included: [
       'Jedan vodič za sve Vaše apartmane',
       'Vodič na 9 jezika: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački',
+      'Nježan podsjetnik za recenziju',
       'Radi na svakom mobitelu, bez aplikacije',
       'QR kod koji možete sami ispisati',
       'Besplatan magnet za hladnjak s QR kodom za svaki apartman, dostava u BOX NOW paketomat',
-      'Nježan podsjetnik za recenziju',
     ] as string[],
   },
 }

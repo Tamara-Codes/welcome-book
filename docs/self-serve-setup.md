@@ -52,6 +52,8 @@ payment. Each payment buys one year; nothing renews automatically.
 Other settings:
 
 - Settings → Emails: turn on successful payment receipts. Checkout also creates a Stripe invoice for each payment.
+- Checkout offers card only. Apple Pay and Google Pay count as card: to hide them, turn them off in Settings →
+  Payment methods (separately in the sandbox and in live mode).
 - VAT: none is charged (the seller is not in the VAT system), so leave Stripe Tax off.
 - Optional `STRIPE_PRICE_ID`: charge a one-time Stripe Price instead; it must match `VITE_PRICE_EUR`.
 - Use a separate Neon branch for Preview, so test payments never mark real guides as paid.

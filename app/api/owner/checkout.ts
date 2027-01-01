@@ -32,6 +32,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const params: Stripe.Checkout.SessionCreateParams = {
     mode: 'payment',
     line_items: [yearLineItem()],
+    // Card only. Link has its own switch; Apple Pay and Google Pay count as card and are
+    // turned off in Stripe → Settings → Payment methods.
+    allowed_payment_method_types: ['card'],
+    wallet_options: { link: { display: 'never' } },
     client_reference_id: row.id,
     metadata: { propertyId: row.id, slug: row.slug },
     payment_intent_data: { metadata: { propertyId: row.id, slug: row.slug } },

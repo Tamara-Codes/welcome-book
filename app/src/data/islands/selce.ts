@@ -39,6 +39,8 @@ void localActivity
 
 export const selce: IslandContent = {
   name: 'Selce',
+  /** Where the weather forecast is taken from. */
+  coords: { lat: 45.153, lon: 14.724 },
 
   restaurants: [
     ...mapsOnly(select(crikvenica.restaurants, ['ulika', 'riva-selce', 'kantunic'])),

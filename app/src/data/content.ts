@@ -214,6 +214,8 @@ export interface ArrivalInfo {
 export interface IslandContent {
   /** Display name, e.g. "Krk". */
   name: string
+  /** Location for the weather forecast. */
+  coords: { lat: number; lon: number }
   restaurants: PlaceCard[]
   beaches: PlaceCard[]
   activities: PlaceCard[]
@@ -321,6 +323,7 @@ export interface PropertyContent {
   contacts: Contact[]
   arrivalLinks: ArrivalLink[]
   arrival?: ArrivalInfo
+  coords: { lat: number; lon: number }
 }
 
 /* ---------- Registries ---------- */
@@ -412,5 +415,6 @@ export function resolveFrom(slug: string, property: Property): PropertyContent {
     contacts: customise(island.contacts, extra?.contacts),
     arrivalLinks: island.arrivalLinks,
     arrival: island.arrival,
+    coords: island.coords,
   }
 }

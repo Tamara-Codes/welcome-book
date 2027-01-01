@@ -30,6 +30,7 @@ export function NewGuide() {
   const [slug, setSlug] = useState('')
   const [slugEdited, setSlugEdited] = useState(false)
   const [slugState, setSlugState] = useState<'ok' | 'taken' | 'invalid' | 'checking' | null>(null)
+  const [apartments, setApartments] = useState(1)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const timer = useRef<number>()
@@ -57,7 +58,7 @@ export function NewGuide() {
     setBusy(true)
     setError(null)
     try {
-      const { id } = await api.createProperty({ name, island, slug: effectiveSlug })
+      const { id } = await api.createProperty({ name, island, slug: effectiveSlug, apartments })
       navigate(`guide/${id}`)
     } catch (err) {
       if (err instanceof ApiError && err.code.startsWith('slug_')) setSlugState(err.code === 'slug_taken' ? 'taken' : 'invalid')
@@ -78,10 +79,10 @@ export function NewGuide() {
   return (
     <Shell signedIn>
       <ol className="flex items-center gap-1.5" aria-hidden>
-        {[0, 1, 2, 3, 4, 5].map((i) => <li key={i} className={`h-1.5 flex-1 rounded-full ${i === 0 ? 'bg-ink' : 'bg-slate-200'}`} />)}
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => <li key={i} className={`h-1.5 flex-1 rounded-full ${i === 0 ? 'bg-ink' : 'bg-slate-200'}`} />)}
       </ol>
       <p className="mb-4 mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        {t('stepOf')} 1/6 · <span className="text-ink">{t('stepStart')}</span>
+        {t('stepOf')} 1/7 · <span className="text-ink">{t('stepStart')}</span>
       </p>
       <div className="card p-6">
         <h1 className="section-title text-2xl">{t('newGuideTitle')}</h1>
@@ -91,6 +92,9 @@ export function NewGuide() {
           </Field>
           <Field label={t('town')} help={t('townHelp')}>
             <Select value={island} onChange={setIsland} placeholder={t('townPick')} ariaLabel={t('town')} options={TOWNS.map((town) => ({ value: town.id, label: town.name }))} />
+          </Field>
+          <Field label={t('apartmentCount')} help={t('apartmentCountHelp')}>
+            <input className="input w-28" type="number" inputMode="numeric" min={1} max={30} value={apartments} onChange={(e) => setApartments(Math.min(30, Math.max(1, Number(e.target.value) || 1)))} />
           </Field>
           <Field label={t('address')} help={slugHelp}>
             <div className="flex items-center gap-1">

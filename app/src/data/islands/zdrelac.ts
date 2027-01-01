@@ -16,6 +16,8 @@ import type { IslandContent } from '../content'
 
 export const zdrelac: IslandContent = {
   name: 'Zdrelac, Pašman',
+  /** Where the weather forecast is taken from. */
+  coords: { lat: 43.975, lon: 15.3 },
 
   restaurants: [],
   beaches: [],

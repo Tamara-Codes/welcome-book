@@ -90,10 +90,6 @@ const strings = {
     en: 'When you are happy with the preview, pay for one year and your guide goes live straight away. One payment, nothing renews automatically. Print the QR code right away, and we also send you a free QR fridge magnet for each apartment.',
   },
   payButton: { hr: `Objavi: ${PRICE_EUR} € za godinu dana`, en: `Publish: €${PRICE_EUR} for one year` },
-  paySoon: {
-    hr: 'Online plaćanje uskoro. Do tada nam se javite na hello@welcomebook.eu i objavit ćemo vodič za Vas.',
-    en: 'Online payment is coming soon. Until then, email hello@welcomebook.eu and we will publish the guide for you.',
-  },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },
   payDelayed: {
@@ -126,6 +122,12 @@ const strings = {
   },
   qrPdfA4: { hr: 'PDF za ispis (A4, 4 kartice)', en: 'Print PDF (A4, 4 cards)' },
   qrPdfA6: { hr: 'PDF kartica (A6)', en: 'PDF card (A6)' },
+  apartmentCount: { hr: 'Koliko apartmana ima Vaš objekt?', en: 'How many apartments does your property have?' },
+  apartmentCountHelp: { hr: 'Za svaki apartman šaljemo besplatan QR magnet za hladnjak.', en: 'We send a free QR fridge magnet for every apartment.' },
+  magnetsLead: { hr: 'Besplatno Vam šaljemo QR magnete za hladnjak, po jedan za svaki apartman. Gosti ih skeniraju i otvore Vaš vodič.', en: 'We send you free QR fridge magnets, one per apartment. Guests scan them to open your guide.' },
+  boxNowLabel: { hr: 'BOX NOW paketomat za dostavu', en: 'BOX NOW locker for delivery' },
+  boxNowRequired: { hr: 'Upišite paketomat na koji da pošaljemo magnete.', en: 'Enter the locker we should send the magnets to.' },
+  boxNowHelp: { hr: 'Upišite naziv ili adresu paketomata koji Vam je najbliži, npr. "BOX NOW Njivice, Konzum". Magnete šaljemo kad objavite vodič.', en: 'Enter the name or address of the locker closest to you, e.g. "BOX NOW Njivice, Konzum". We ship the magnets once you publish.' },
   cardTitle: { hr: 'Besplatni QR magneti za hladnjak', en: 'Free QR fridge magnets' },
   cardLead: {
     hr: 'Uz plaćenu godinu besplatno šaljemo magnet s QR kodom za svaki apartman. Stiže poštom ili u Box Now paketomat za nekoliko dana.',
@@ -143,6 +145,7 @@ const strings = {
   stepHost: { hr: 'Domaćin', en: 'Host' },
   stepStay: { hr: 'Smještaj', en: 'Your place' },
   stepSections: { hr: 'Preporuke', en: 'Recommendations' },
+  stepMagnets: { hr: 'Besplatni magneti', en: 'Free magnets' },
   stepPublish: { hr: 'Pregled i objava', en: 'Preview & publish' },
   stepOf: { hr: 'Korak', en: 'Step' },
   next: { hr: 'Dalje', en: 'Next' },

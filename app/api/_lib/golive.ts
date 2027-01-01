@@ -20,6 +20,11 @@ export async function goLive(row: Row, extra: Partial<Row> = {}): Promise<void> 
     .update(schema.property)
     .set({ ...extra, data, status: 'live', publishedAt: new Date(), updatedAt: new Date() })
     .where(eq(schema.property.id, row.id))
+  // Magnets: the locker was entered while building, so the order goes out now.
+  if (row.cardStatus === 'none' && row.cardDelivery) {
+    await db.update(schema.property).set({ cardStatus: 'requested' }).where(eq(schema.property.id, row.id))
+    await notifyAdmin(`🧲 ${row.cardQuantity} QR magnet(s) for /${row.slug}, BOX NOW:\n${row.cardDelivery}`)
+  }
   if (firstTime) await notifyAdmin(`🎉 New guide live: ${(data.property as { name?: string })?.name ?? row.slug} → /${row.slug}`)
 }
 

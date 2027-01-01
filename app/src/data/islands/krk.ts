@@ -24,6 +24,8 @@ import type { IslandContent } from '../content'
 
 export const krk: IslandContent = {
   name: 'Krk',
+  /** Where the weather forecast is taken from. */
+  coords: { lat: 45.15, lon: 14.54 },
 
   /* ---------- Restaurants & bars ---------- */
   restaurants: [

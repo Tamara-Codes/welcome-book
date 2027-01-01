@@ -7,17 +7,40 @@ import { telHref, whatsappHref } from '../lib/links'
 import type { Localized } from '../i18n/types'
 
 /** A copyable value (used for Wi-Fi network & password). */
+/** Copy text to the clipboard. The modern API needs a secure page and some
+ *  in-app browsers refuse it, so fall back to the old select-and-copy trick. */
+async function copyText(value: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(value)
+    return true
+  } catch {
+    /* fall through to the fallback */
+  }
+  try {
+    const box = document.createElement('textarea')
+    box.value = value
+    box.setAttribute('readonly', '')
+    box.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'
+    document.body.appendChild(box)
+    box.focus()
+    box.select()
+    box.setSelectionRange(0, value.length)
+    const ok = document.execCommand('copy')
+    document.body.removeChild(box)
+    return ok
+  } catch {
+    return false
+  }
+}
+
 function CopyField({ label, value }: { label: string; value: string }) {
   const { t } = useLang()
   const [copied, setCopied] = useState(false)
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(value)
+    if (await copyText(value)) {
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
-    } catch {
-      /* clipboard not available — ignore */
     }
   }
 
@@ -28,11 +51,11 @@ function CopyField({ label, value }: { label: string; value: string }) {
       className="flex w-full items-center justify-between gap-3 rounded-xl bg-sand-50 px-4 py-3 text-left active:scale-[0.98]"
       title={t('info.tapToCopy')}
     >
-      <span>
+      <span className="min-w-0">
         <span className="block text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</span>
-        <span className="block font-bold text-slate-800">{value}</span>
+        <span className="block break-all font-bold text-slate-800">{value}</span>
       </span>
-      <span className={`text-xs font-bold ${copied ? 'text-sea-600' : 'text-sea-400'}`}>
+      <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${copied ? 'bg-emerald-100 text-emerald-700' : 'bg-sea-100 text-sea-700'}`}>
         {copied ? t('common.copied') : t('common.copy')}
       </span>
     </button>

@@ -29,7 +29,7 @@ time; set `VITE_GUIDE_DATA_URL` only to override it.
 
 ## 4. Payments (Stripe)
 
-No product or price needs to be created in Stripe: Checkout charges `VITE_PRICE_EUR` (55) as a one-time
+No product or price needs to be created in Stripe: Checkout charges `VITE_PRICE_EUR` (69) as a one-time
 payment. Each payment buys one year; nothing renews automatically.
 
 **Test first (Preview):**

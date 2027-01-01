@@ -23,7 +23,7 @@ export function paymentsEnabled(): boolean {
  *  shows (VITE_PRICE_EUR, default as in src/product.ts), unless STRIPE_PRICE_ID is set. */
 export function yearLineItem(): Stripe.Checkout.SessionCreateParams.LineItem {
   if (process.env.STRIPE_PRICE_ID) return { price: process.env.STRIPE_PRICE_ID, quantity: 1 }
-  const eur = Number(process.env.VITE_PRICE_EUR?.trim() || 55)
+  const eur = Number(process.env.VITE_PRICE_EUR?.trim() || 69)
   const name = process.env.VITE_PRODUCT_NAME?.trim() || 'Welcome Book'
   return {
     quantity: 1,

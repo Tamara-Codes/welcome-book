@@ -4,7 +4,7 @@ Setup steps: `docs/self-serve-setup.md`.
 
 ## Goal
 
-Owners do everything themselves: sign up, build their guide, pay 55 EUR/year
+Owners do everything themselves: sign up, build their guide, pay 69 EUR/year
 through Stripe, and go live with a QR code. The admin page is for visibility and
 QR magnet orders.
 
@@ -15,7 +15,7 @@ Owner flow:
    today: Krk, Crikvenica, Selce, Ždrelac) and a web address (slug).
 3. Fills in settings: which sections to show, host contact, Wi-Fi, check-in/out, house
    rules. Sees a **private preview** of their real guide.
-4. Clicks **Pay and go live** → Stripe Checkout, 55 EUR for one year (one-time payment, no auto-renewal, no trial).
+4. Clicks **Pay and go live** → Stripe Checkout, 69 EUR for one year (one-time payment, no auto-renewal, no trial).
 5. Payment confirmed by Stripe's webhook → the guide is public at `/<slug>`, the owner
    downloads a printable QR PDF, and can order free QR fridge magnets (one per apartment).
 
@@ -98,7 +98,7 @@ emails via Resend's free tier) and "Continue with Google". Runs only on `/app` a
 
 ## 4. Payment (Stripe Checkout, automatic)
 
-- One one-time payment of `VITE_PRICE_EUR` (55) for a year. One payment per guide (building),
+- One one-time payment of `VITE_PRICE_EUR` (69) for a year. One payment per guide (building),
   whatever the number of apartments. Nothing renews automatically, so there is nothing to cancel.
 - **Pay and go live** creates a Checkout Session (`mode: payment`, invoice created) and redirects.
 - The payment is applied by whichever comes first: the signature-verified webhook `/api/stripe/webhook`, or

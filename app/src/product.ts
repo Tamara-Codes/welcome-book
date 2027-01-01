@@ -22,7 +22,7 @@ export const GUIDE_DATA_URL = (import.meta.env.VITE_GUIDE_DATA_URL as string | u
 
 /** Yearly price in EUR, shown in the owner app. Stripe charges the same
  *  amount (api/_lib/stripe.ts), unless STRIPE_PRICE_ID is set. */
-export const PRICE_EUR = Number((import.meta.env.VITE_PRICE_EUR as string | undefined)?.trim() || 55)
+export const PRICE_EUR = Number((import.meta.env.VITE_PRICE_EUR as string | undefined)?.trim() || 69)
 
 /** Public URL of one guide — what its QR code points at. */
 export function guideUrl(slug: string): string {

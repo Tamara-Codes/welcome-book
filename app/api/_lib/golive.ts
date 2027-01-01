@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import { db, schema } from './db.js'
 import { isLang } from './languages.js'
 import { pauseGuide, publishGuide } from './publish.js'
@@ -22,8 +22,13 @@ export async function goLive(row: Row, extra: Partial<Row> = {}): Promise<void> 
     .where(eq(schema.property.id, row.id))
   // Magnets: the locker was entered while building, so the order goes out now.
   if (row.cardStatus === 'none' && row.cardDelivery) {
-    await db.update(schema.property).set({ cardStatus: 'requested' }).where(eq(schema.property.id, row.id))
-    await notifyAdmin(`🧲 ${row.cardQuantity} QR magnet(s) for /${row.slug}, BOX NOW:\n${row.cardDelivery}`)
+    // Once only, even if the webhook and the owner's return from Stripe publish at the same moment.
+    const [ordered] = await db
+      .update(schema.property)
+      .set({ cardStatus: 'requested' })
+      .where(and(eq(schema.property.id, row.id), eq(schema.property.cardStatus, 'none')))
+      .returning({ id: schema.property.id })
+    if (ordered) await notifyAdmin(`🧲 ${row.cardQuantity} QR magnet(s) for /${row.slug}, BOX NOW:\n${row.cardDelivery}`)
   }
   if (firstTime) await notifyAdmin(`🎉 New guide live: ${(data.property as { name?: string })?.name ?? row.slug} → /${row.slug}`)
 }

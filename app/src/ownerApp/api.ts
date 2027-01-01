@@ -48,7 +48,7 @@ const justCreated = new Map<string, OwnerPropertyDetail>()
 
 export const api = {
   listProperties: () => call<{ properties: OwnerProperty[] }>('owner/properties').then((r) => r.properties),
-  createProperty: (input: { name: string; island: string; slug: string }) =>
+  createProperty: (input: { name: string; island: string; slug: string; apartments: number }) =>
     call<OwnerPropertyDetail>('owner/properties', { method: 'POST', body: JSON.stringify(input) }).then((r) => {
       justCreated.set(r.id, r) // the editor opens with this: no second round trip
       return r
@@ -61,10 +61,10 @@ export const api = {
     }
     return call<OwnerPropertyDetail>(`owner/property?id=${id}`)
   },
-  saveProperty: (id: string, data: Property, sourceLang: Lang) =>
+  saveProperty: (id: string, data: Property, sourceLang: Lang, magnets?: { apartments: number; boxNow: string }) =>
     call<OwnerPropertyDetail & { translationPending: boolean; published: boolean }>(`owner/property?id=${id}`, {
       method: 'PUT',
-      body: JSON.stringify({ data, sourceLang }),
+      body: JSON.stringify({ data, sourceLang, ...magnets }),
     }),
   checkout: (id: string) => call<{ url: string }>('owner/checkout', { method: 'POST', body: JSON.stringify({ id }) }),
   requestCard: (id: string, quantity: number, delivery: string) =>

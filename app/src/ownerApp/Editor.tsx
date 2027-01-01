@@ -35,12 +35,13 @@ import { ownerLang, t, type StringKey } from './i18n'
  *  auto-translates and (if live) republishes.
  * ========================================================================== */
 
-type Step = 'welcome' | 'host' | 'stay' | 'sections' | 'publish'
+type Step = 'welcome' | 'host' | 'stay' | 'sections' | 'magnets' | 'publish'
 const STEPS: { key: Step; label: StringKey }[] = [
   { key: 'welcome', label: 'stepWelcome' },
   { key: 'host', label: 'stepHost' },
   { key: 'stay', label: 'stepStay' },
   { key: 'sections', label: 'stepSections' },
+  { key: 'magnets', label: 'stepMagnets' },
   { key: 'publish', label: 'stepPublish' },
 ]
 
@@ -51,6 +52,9 @@ export function Editor({ id }: { id: string }) {
   const [source, setSource] = useState<Lang>('hr')
   const [step, setStep] = useState<Step>('welcome')
   const [sectionPage, setSectionPage] = useState(0)
+  const [apartments, setApartments] = useState(1)
+  const [boxNow, setBoxNow] = useState('')
+  const [boxTouched, setBoxTouched] = useState(false)
   const [phoneRaw, setPhoneRaw] = useState('')
   const [phoneTouched, setPhoneTouched] = useState(false)
   const [dirty, setDirty] = useState(false)
@@ -65,6 +69,8 @@ export function Editor({ id }: { id: string }) {
         setRow(r)
         setData(r.data)
         setSource(r.sourceLang)
+        setApartments(r.cardQuantity || 1)
+        setBoxNow(r.cardDelivery ?? '')
         setPhoneRaw(r.data.host.whatsapp ? `+${r.data.host.whatsapp}` : r.data.host.phone)
         // Live guides open on the status step (link, QR, paid until).
         if (r.status !== 'draft') setStep('publish')
@@ -94,6 +100,8 @@ export function Editor({ id }: { id: string }) {
   const dataRef = useRef<Property | null>(null)
   const sourceRef = useRef<Lang>('hr')
   dataRef.current = data
+  const magnetsRef = useRef({ apartments: 1, boxNow: '' })
+  magnetsRef.current = { apartments, boxNow }
   sourceRef.current = source
   const inFlight = useRef<Promise<boolean> | null>(null)
   const again = useRef(false)
@@ -124,7 +132,7 @@ export function Editor({ id }: { id: string }) {
       setSaving(true)
       setNotice(null)
       try {
-        const r = await api.saveProperty(id, draft, sourceRef.current)
+        const r = await api.saveProperty(id, draft, sourceRef.current, row?.cardStatus === 'none' ? magnetsRef.current : undefined)
         setRow(r)
         if (version.current === v) {
           setData(r.data) // now with all translations
@@ -186,6 +194,11 @@ export function Editor({ id }: { id: string }) {
       setPhoneTouched(true)
       return
     }
+    // Magnets need a locker before moving on (unless already ordered).
+    if (step === 'magnets' && forward && row?.cardStatus === 'none' && boxNow.trim().length < 5) {
+      setBoxTouched(true)
+      return
+    }
     setStep(next)
     window.scrollTo(0, 0)
     if (dirty) void save() // in the background: the next step shows at once
@@ -236,6 +249,24 @@ export function Editor({ id }: { id: string }) {
         {step === 'host' && <><p className="text-sm text-slate-600">{t('hostLead')}</p><Host data={data} edit={edit} raw={phoneRaw} setRaw={setPhoneRaw} showError={phoneTouched} /></>}
         {step === 'stay' && <><p className="text-sm text-slate-600">{t('stayLead')}</p><Info data={data} edit={edit} source={source} /></>}
         {step === 'sections' && <Sections data={data} edit={edit} page={sectionPage} source={source} />}
+        {step === 'magnets' && (
+          <>
+            <p className="text-sm text-slate-600">{t('magnetsLead')}</p>
+            {row?.cardStatus === 'none' ? (
+              <>
+                <Field label={t('cardQuantity')}>
+                  <input className="input w-28" type="number" inputMode="numeric" min={1} max={30} value={apartments} onChange={(e) => { version.current++; setApartments(Math.min(30, Math.max(1, Number(e.target.value) || 1))); setDirty(true) }} />
+                </Field>
+                <Field label={t('boxNowLabel')} help={t('boxNowHelp')}>
+                  <input className="input" maxLength={200} value={boxNow} onChange={(e) => { version.current++; setBoxNow(e.target.value); setDirty(true) }} />
+                </Field>
+                {boxTouched && boxNow.trim().length < 5 && <p className="-mt-2 text-sm text-red-600">{t('boxNowRequired')}</p>}
+              </>
+            ) : (
+              <p className="text-sm text-emerald-700">✓ {t('cardRequested')}</p>
+            )}
+          </>
+        )}
         {step === 'publish' && (
           <>
             <p className="text-sm text-slate-600">{t('publishLead')}</p>

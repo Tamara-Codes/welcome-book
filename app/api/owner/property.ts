@@ -13,7 +13,13 @@ import { fillTranslations, isFullyTranslated } from '../_lib/translate.js'
  * PUT /api/owner/property?id=…  { data, sourceLang } → save (auto-translates;
  *     republishes the public file if the guide is live) */
 
-const SaveBody = z.object({ data: PropertyInput, sourceLang: z.enum(LANGS) })
+const SaveBody = z.object({
+  data: PropertyInput,
+  sourceLang: z.enum(LANGS),
+  /** Apartments (= free magnets) and the BOX NOW locker to deliver them to. */
+  apartments: z.number().int().min(1).max(30).optional(),
+  boxNow: z.string().trim().max(200).optional(),
+})
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const user = await requireUser(req, res)
@@ -30,7 +36,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'PUT') {
     const parsed = SaveBody.safeParse(req.body)
     if (!parsed.success) return res.status(400).json({ error: 'invalid', issues: parsed.error.issues.slice(0, 10) })
-    const { data, sourceLang } = parsed.data
+    const { data, sourceLang, apartments, boxNow } = parsed.data
 
     let translationPending = false
     try {
@@ -42,7 +48,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const [saved] = await db
       .update(schema.property)
-      .set({ data, sourceLang, updatedAt: new Date() })
+      .set({
+        data,
+        sourceLang,
+        updatedAt: new Date(),
+        // Magnet details can change until the order has been placed.
+        ...(row.cardStatus === 'none' && apartments !== undefined ? { cardQuantity: apartments } : {}),
+        ...(row.cardStatus === 'none' && boxNow !== undefined ? { cardDelivery: boxNow || null } : {}),
+      })
       .where(mine)
       .returning()
 

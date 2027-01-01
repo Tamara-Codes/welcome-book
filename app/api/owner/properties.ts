@@ -15,6 +15,8 @@ const CreateBody = z.object({
   name: z.string().trim().min(2).max(80),
   island: z.string().refine((id) => TOWNS.some((t) => t.id === id), 'unknown town'),
   slug: z.string().trim().toLowerCase(),
+  /** How many apartments the property has (one free magnet each). */
+  apartments: z.number().int().min(1).max(30).default(1),
 })
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -41,7 +43,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'POST') {
     const parsed = CreateBody.safeParse(req.body)
     if (!parsed.success) return res.status(400).json({ error: 'invalid', issues: parsed.error.issues })
-    const { name, island, slug } = parsed.data
+    const { name, island, slug, apartments } = parsed.data
 
     // Only the cheap checks here: the unique index catches a taken address on insert.
     const check = checkSlugRules(slug)
@@ -51,7 +53,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     try {
       const [row] = await db
         .insert(schema.property)
-        .values({ ownerId: user.id, slug, data })
+        .values({ ownerId: user.id, slug, data, cardQuantity: apartments })
         .returning()
       return res.status(201).json(toClient(row))
     } catch {

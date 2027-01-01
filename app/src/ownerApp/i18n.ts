@@ -91,8 +91,8 @@ const strings = {
   },
   payButton: { hr: `Objavi: ${PRICE_EUR} € za godinu dana`, en: `Publish: €${PRICE_EUR} for one year` },
   paySoon: {
-    hr: 'Online plaćanje uskoro. Do tada nam se javite na welcomebook@nosastra.co i objavit ćemo vodič za Vas.',
-    en: 'Online payment is coming soon. Until then, email welcomebook@nosastra.co and we will publish the guide for you.',
+    hr: 'Online plaćanje uskoro. Do tada nam se javite na hello@welcomebook.eu i objavit ćemo vodič za Vas.',
+    en: 'Online payment is coming soon. Until then, email hello@welcomebook.eu and we will publish the guide for you.',
   },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },

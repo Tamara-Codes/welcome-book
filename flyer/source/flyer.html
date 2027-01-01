@@ -236,17 +236,22 @@
   .front .mid { margin-bottom: 3mm !important; }
 
   /* blue hero on the front */
-  .front .hero {
+  .front .hero, .back .hero {
     margin: calc(-1 * var(--safe)) calc(-1 * var(--safe)) 0;
     padding: var(--safe) var(--safe) 12mm;
     background: linear-gradient(160deg, #0284c7 0%, #0c4a6e 100%);
     color: #fff;
   }
-  .front .hero .product-name { color: #fff; }
-  .front .hero .eyebrow { color: #bae6fd; }
-  .front .hero .logo-svg { border-radius: 2.2mm; box-shadow: 0 0 0 0.5mm #fff; }
+  .front .hero .product-name, .back .hero .product-name { color: #fff; }
+  .front .hero .eyebrow, .back .hero .eyebrow { color: #bae6fd; }
+  .front .hero .logo-svg, .back .hero .logo-svg { border-radius: 2.2mm; box-shadow: 0 0 0 0.5mm #fff; }
   .front .hero h1 { color: #fff; margin-top: 14mm; }
   .front .hero h1 em { color: #fde68a; }
+
+  .back .hero { padding-bottom: 7mm; }
+  .back .hero h2 { color: #fff; margin-top: 7mm; }
+  .back .hero h2 em { color: #fde68a; }
+  .back .steps { margin-top: 6mm; }
 </style>
 </head>
 <body>
@@ -299,12 +304,14 @@
 <!-- ============================== BACK ============================== -->
 <section class="page back">
 
+  <div class="hero">
   <div class="top">
     <div class="brand"><svg class="logo-svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0284c7"/><path d="M6 42c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3v8H6z" fill="#bae6fd"/><path d="M6 50c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3v6H6z" fill="#f5e6c8"/><circle cx="48" cy="18" r="7" fill="#fde68a"/></svg><span class="product-name"></span></div>
     <span class="eyebrow">Kako funkcionira</span>
   </div>
 
   <h2>Od Vaših podataka do gotovog vodiča u <em>tri koraka.</em></h2>
+  </div>
 
   <ol class="steps">
     <li><div class="num">1</div><div><h3>Upišete svoju Wi-Fi lozinku</h3><p>Plaže, restorani, trgovine i korisni kontakti već su ispunjeni za Vas. Promijenite samo ono što želite.</p></div></li>

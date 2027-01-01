@@ -7,7 +7,7 @@ import { notifyAdmin } from '../_lib/notify.js'
 
 /* POST /api/owner/card { id, quantity, delivery } → order free QR fridge
  * magnets (one per apartment) for a live guide. Shows up on /admin; the admin
- * gets a Telegram ping. */
+ * gets an email. */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST'])
   const user = await requireUser(req, res)

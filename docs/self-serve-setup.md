@@ -66,9 +66,8 @@ Test card on Preview: `4242 4242 4242 4242`, any future date, any CVC.
 ## 5. Translation, notifications, admin
 
 - `GEMINI_API_KEY` (already used by the analytics report).
-- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (already set) — pings on new live
-  guides and QR magnet orders.
-- `ADMIN_EMAILS`: the admin's email. Sign up at `/app` with it once, then open `/admin`.
+- `ADMIN_EMAILS`: the admin's email. It also receives an email for every new live
+  guide, QR magnet order and expiry (needs `RESEND_API_KEY`; without it they are only logged). Sign up at `/app` with it once, then open `/admin`.
 
 ## 6. Name and domain
 

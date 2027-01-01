@@ -259,6 +259,7 @@ export function Editor({ id }: { id: string }) {
                 <Field label={t('cardQuantity')}>
                   <input className="input w-28" type="number" inputMode="numeric" min={1} max={30} value={apartments} onChange={(e) => { version.current++; setApartments(Math.min(30, Math.max(1, Number(e.target.value) || 1))); setDirty(true) }} />
                 </Field>
+                <a className="btn-sand w-full" href="https://boxnow.hr/locker-finder" target="_blank" rel="noreferrer">{t('boxNowFind')}</a>
                 <Field label={t('boxNowLabel')} help={t('boxNowHelp')}>
                   <input className="input" maxLength={200} value={boxNow} onChange={(e) => { version.current++; setBoxNow(e.target.value); setDirty(true) }} />
                 </Field>

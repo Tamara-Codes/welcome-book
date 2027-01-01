@@ -1,9 +1,7 @@
 import Stripe from 'stripe'
 
 /* Stripe client. STRIPE_SECRET_KEY: sk_test_… on previews, sk_live_… in
- * production. STRIPE_PRICE_ID: a ONE-TIME Price of 55 EUR (not recurring;
- * keep VITE_PRICE_EUR in sync). Each payment buys one year; nothing renews
- * automatically. */
+ * production. Each payment buys one year; nothing renews automatically. */
 let client: Stripe | null = null
 
 export function stripe(): Stripe {
@@ -13,27 +11,32 @@ export function stripe(): Stripe {
   return client
 }
 
-/** True once STRIPE_SECRET_KEY and STRIPE_PRICE_ID are set; the owner app's publish button turns on by itself. */
+/** Turns on the owner app's publish button. Live keys also need the webhook
+ *  secret: without it, someone who pays and closes the tab would not go live. */
 export function paymentsEnabled(): boolean {
-  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID)
+  const key = process.env.STRIPE_SECRET_KEY
+  if (!key) return false
+  return !key.includes('_live_') || Boolean(process.env.STRIPE_WEBHOOK_SECRET)
 }
 
-export function priceId(): string {
-  const id = process.env.STRIPE_PRICE_ID
-  if (!id) throw new Error('STRIPE_PRICE_ID is not set')
-  return id
+/** What Checkout sells: one year, one-time. The amount is the one the owner app
+ *  shows (VITE_PRICE_EUR, default as in src/product.ts), unless STRIPE_PRICE_ID is set. */
+export function yearLineItem(): Stripe.Checkout.SessionCreateParams.LineItem {
+  if (process.env.STRIPE_PRICE_ID) return { price: process.env.STRIPE_PRICE_ID, quantity: 1 }
+  const eur = Number(process.env.VITE_PRICE_EUR?.trim() || 55)
+  const name = process.env.VITE_PRODUCT_NAME?.trim() || 'Welcome Book'
+  return {
+    quantity: 1,
+    price_data: {
+      currency: 'eur',
+      unit_amount: Math.round(eur * 100),
+      product_data: { name: `${name}: digitalni vodič za goste, 1 godina` },
+    },
+  }
 }
 
 /** Owners may buy the next year once the current one has this many days left. */
 export const RENEW_WINDOW_DAYS = 60
-
-/** One year after the later of now and the current paid-until date. */
-export function addYear(paidUntil: Date | null, now = new Date()): Date {
-  const from = paidUntil && paidUntil > now ? paidUntil : now
-  const next = new Date(from)
-  next.setFullYear(next.getFullYear() + 1)
-  return next
-}
 
 /** True when a guide may be paid for now (not paid, or inside the renewal window). */
 export function canPay(paidUntil: Date | null, now = new Date()): boolean {

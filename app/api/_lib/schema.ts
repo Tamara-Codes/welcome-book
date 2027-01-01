@@ -86,7 +86,7 @@ export const property = pgTable('property', {
   stripeCustomerId: text('stripe_customer_id'),
   /** Unused since payments became one-time (kept so old rows still load). */
   stripeSubscriptionId: text('stripe_subscription_id'),
-  /** none | paid (Stripe) | manual (activated from /admin). */
+  /** none | publishing (paid, guide not public yet) | paid (Stripe) | manual (activated from /admin). */
   subStatus: text('sub_status').notNull().default('none'),
   /** End of the paid year. Each payment adds one year from max(now, paidUntil). */
   paidUntil: timestamp('paid_until', { withTimezone: true }),

@@ -96,6 +96,10 @@ const strings = {
   },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },
+  payDelayed: {
+    hr: 'Plaćanje je primljeno, ali objava traje dulje nego inače. Ne trebate ponovno platiti. Ako vodič ne bude objavljen do sutra, javite nam se na hello@welcomebook.eu.',
+    en: 'We received your payment, but publishing is taking longer than usual. You don’t need to pay again. If your guide is not live by tomorrow, email hello@welcomebook.eu.',
+  },
   liveTitle: { hr: 'Vaš vodič je objavljen', en: 'Your guide is live' },
   liveUntil: { hr: 'Plaćeno do', en: 'Paid until' },
   noAutoRenew: {

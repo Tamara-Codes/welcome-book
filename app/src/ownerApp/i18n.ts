@@ -90,10 +90,6 @@ const strings = {
     en: 'When you are happy with the preview, pay for one year and your guide goes live straight away. One payment, nothing renews automatically. Print the QR code right away, and we also send you a free QR fridge magnet for each apartment.',
   },
   payButton: { hr: `Objavi: ${PRICE_EUR} € za godinu dana`, en: `Publish: €${PRICE_EUR} for one year` },
-  paySoon: {
-    hr: 'Online plaćanje uskoro. Do tada nam se javite na hello@welcomebook.eu i objavit ćemo vodič za Vas.',
-    en: 'Online payment is coming soon. Until then, email hello@welcomebook.eu and we will publish the guide for you.',
-  },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },
   liveTitle: { hr: 'Vaš vodič je objavljen', en: 'Your guide is live' },

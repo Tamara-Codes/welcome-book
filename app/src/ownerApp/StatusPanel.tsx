@@ -107,7 +107,6 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
       <button className="btn-ink w-full" disabled={busy || dirty || row.paymentsEnabled === false} onClick={pay}>
         {paused ? t('renewButton') : t('payButton')}
       </button>
-      {row.paymentsEnabled === false && <p className="text-xs text-slate-600">{t('paySoon')}</p>}
       {dirty && row.paymentsEnabled !== false && <p className="text-xs text-slate-500">{t('payFirstSave')}</p>}
       <ErrorNote text={error} />
     </div>

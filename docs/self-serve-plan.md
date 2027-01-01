@@ -4,7 +4,7 @@ Setup steps: `docs/self-serve-setup.md`.
 
 ## Goal
 
-Owners do everything themselves: sign up, build their guide, pay 55 EUR/year
+Owners do everything themselves: sign up, build their guide, pay 69 EUR/year
 through Stripe, and go live with a QR code. The admin page is for visibility and
 QR magnet orders.
 
@@ -15,7 +15,7 @@ Owner flow:
    today: Krk, Crikvenica, Selce, Ždrelac) and a web address (slug).
 3. Fills in settings: which sections to show, host contact, Wi-Fi, check-in/out, house
    rules. Sees a **private preview** of their real guide.
-4. Clicks **Pay and go live** → Stripe Checkout, 55 EUR for one year (one-time payment, no auto-renewal, no trial).
+4. Clicks **Pay and go live** → Stripe Checkout, 69 EUR for one year (one-time payment, no auto-renewal, no trial).
 5. Payment confirmed by Stripe's webhook → the guide is public at `/<slug>`, the owner
    downloads a printable QR PDF, and can order free QR fridge magnets (one per apartment).
 
@@ -76,7 +76,7 @@ property
   data          jsonb      -- exactly the Property type, validated with zod
   source_lang   text       -- language the owner types in (usually hr)
   stripe_customer_id
-  sub_status    text       -- none | paid (Stripe) | manual (from /admin)
+  sub_status    text       -- none | publishing (paid, not public yet) | paid (Stripe) | manual (from /admin)
   paid_until    timestamptz -- end of the paid year
   last_payment_id text     -- last Checkout session applied (webhook retries add no extra year)
   reminder_sent text       -- expiry emails sent this year: null | 30 | 7 | expired
@@ -98,12 +98,12 @@ emails via Resend's free tier) and "Continue with Google". Runs only on `/app` a
 
 ## 4. Payment (Stripe Checkout, automatic)
 
-- One Stripe Product, one one-time Price: 55 EUR for a year. One payment per guide (building),
+- One one-time payment of `VITE_PRICE_EUR` (69) for a year. One payment per guide (building),
   whatever the number of apartments. Nothing renews automatically, so there is nothing to cancel.
 - **Pay and go live** creates a Checkout Session (`mode: payment`, invoice created) and redirects.
-- Webhook `/api/stripe/webhook` (signature-verified) handles `checkout.session.completed` /
-  `async_payment_succeeded`: adds one year from the later of today and `paid_until`, publishes
-  the guide, pings the admin on the first go-live. Each session is applied once.
+- The payment is applied by whichever comes first: the signature-verified webhook `/api/stripe/webhook`, or
+  `/api/owner/confirm` when the owner returns from Stripe. It adds one year from the later of today and
+  `paid_until`, once per session, then publishes the guide. A failed publish is retried without adding a year.
 - In the last 60 days of a year the owner app shows **Pay for another year**; the new year is
   added on top, so paying early loses nothing.
 - Daily cron `/api/cron/expiry`: reminder emails 30 and 7 days before the end (with the pay

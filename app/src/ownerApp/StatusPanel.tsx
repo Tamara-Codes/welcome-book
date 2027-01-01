@@ -9,11 +9,16 @@ import { ownerLang, t } from './i18n'
 /** Owners may buy the next year in the last 60 days (matches RENEW_WINDOW_DAYS in api/_lib/stripe.ts). */
 const RENEW_WINDOW_MS = 60 * 86_400_000
 
+/** Live, with more than the renewal window left: a payment just made has been applied. */
+function paidAndLive(row: OwnerPropertyDetail): boolean {
+  return row.status === 'live' && !!row.paidUntil && new Date(row.paidUntil).getTime() - Date.now() > RENEW_WINDOW_MS
+}
+
 /**
  * Top-of-editor card: pay for a year and go live (draft), guide link and
  * paid-until date (live, with "pay another year" near the end), or pay
- * again (paused). After Stripe Checkout returns with ?paid=1 it
- * polls until the webhook has published the guide.
+ * again (paused). After Stripe Checkout returns with ?paid=1 it confirms
+ * the payment with the server and polls until the guide is published.
  */
 export function StatusPanel({ row, dirty, onRefresh, children }: {
   row: OwnerPropertyDetail
@@ -28,24 +33,26 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
   // After paying, wait until the webhook has published the guide (or added the year).
   const [waiting, setWaiting] = useState(() => {
     if (!new URLSearchParams(window.location.search).has('paid')) return false
-    return row.status !== 'live' || !row.paidUntil || new Date(row.paidUntil).getTime() - Date.now() <= RENEW_WINDOW_MS
+    return !paidAndLive(row)
   })
-  const [startUntil] = useState(row.paidUntil)
 
   useEffect(() => {
     if (!waiting) return
+    const sessionId = new URLSearchParams(window.location.search).get('session_id')
+    // A failure here is fine: the webhook does the same, and polling picks it up.
+    if (sessionId) api.confirmPayment(row.id, sessionId).catch(() => {})
     let tries = 0
     const timer = window.setInterval(async () => {
       tries++
       const r = await onRefresh().catch(() => null)
-      if ((r?.status === 'live' && r.paidUntil !== startUntil) || tries > 20) {
+      if ((r && paidAndLive(r)) || tries > 20) {
         window.clearInterval(timer)
         setWaiting(false)
         window.history.replaceState(null, '', window.location.pathname)
       }
     }, 2000)
     return () => window.clearInterval(timer)
-  }, [waiting, onRefresh, startUntil])
+  }, [waiting, onRefresh, row.id])
 
   async function pay() {
     setBusy(true)
@@ -60,6 +67,8 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
   }
 
   if (waiting) return <div className="card mt-4 p-5 text-sm font-semibold text-sea-800">⏳ {t('payProcessing')}</div>
+  // Paid, but publishing is being retried: never offer to pay again.
+  if (row.subStatus === 'publishing') return <div className="card mt-4 p-5 text-sm font-semibold text-sea-800">⏳ {t('payDelayed')}</div>
 
   if (row.status === 'live') {
     const url = guideUrl(row.slug)
@@ -103,7 +112,7 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
   return (
     <div className={`card mt-4 space-y-3 p-5 ${paused ? 'border-amber-200' : ''}`}>
       <h2 className="font-display text-lg font-bold text-sea-800">{paused ? t('pausedTitle') : t('payTitle')}</h2>
-      <p className="text-sm text-slate-600">{paused ? t('pausedLead') : t('payLead')}</p>
+      <p className="text-sm text-slate-600">{row.subStatus === 'refunded' ? t('refundedLead') : paused ? t('pausedLead') : t('payLead')}</p>
       <button className="btn-ink w-full" disabled={busy || dirty || row.paymentsEnabled === false} onClick={pay}>
         {paused ? t('renewButton') : t('payButton')}
       </button>

@@ -73,7 +73,9 @@ export function Editor({ id }: { id: string }) {
         setBoxNow(r.cardDelivery ?? '')
         setPhoneRaw(r.data.host.whatsapp ? `+${r.data.host.whatsapp}` : r.data.host.phone)
         // Live guides open on the status step (link, QR, paid until).
-        if (r.status !== 'draft') setStep('publish')
+        // Also right after paying (?paid=1), or while a paid guide is still being published.
+        const paying = r.subStatus === 'publishing' || new URLSearchParams(window.location.search).has('paid')
+        if (r.status !== 'draft' || paying) setStep('publish')
       })
       .catch(() => setMissing(true))
   }, [id])

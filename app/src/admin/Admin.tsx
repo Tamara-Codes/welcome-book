@@ -110,7 +110,7 @@ export default function Admin() {
               <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.status === 'live' ? 'bg-emerald-50 text-emerald-700' : r.status === 'paused' ? 'bg-amber-50 text-amber-700' : 'bg-sand-100 text-slate-600'}`}>
                 {r.status}
               </span>
-              <div className="mt-1 text-xs text-slate-600">Payment: {{ paid: 'Stripe', manual: 'by hand', none: 'none' }[r.subStatus] ?? r.subStatus}</div>
+              <div className="mt-1 text-xs text-slate-600">Payment: {{ paid: 'Stripe', publishing: 'Stripe, publishing not finished', refunded: 'refunded', manual: 'by hand', none: 'none' }[r.subStatus] ?? r.subStatus}</div>
               <div className={`text-xs ${soon(r.paidUntil) ? 'font-semibold text-amber-700' : 'text-slate-600'}`}>Paid until: {date(r.paidUntil)}</div>
               {r.paymentNote && <div className="text-xs text-slate-500">Note: {r.paymentNote}</div>}
               <div className="mt-2 flex flex-wrap gap-1">

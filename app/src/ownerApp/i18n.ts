@@ -92,6 +92,10 @@ const strings = {
   payButton: { hr: `Objavi: ${PRICE_EUR} € za godinu dana`, en: `Publish: €${PRICE_EUR} for one year` },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },
+  payDelayed: {
+    hr: 'Plaćanje je primljeno, ali objava traje dulje nego inače. Ne trebate ponovno platiti. Ako vodič ne bude objavljen do sutra, javite nam se na hello@welcomebook.eu.',
+    en: 'We received your payment, but publishing is taking longer than usual. You don’t need to pay again. If your guide is not live by tomorrow, email hello@welcomebook.eu.',
+  },
   liveTitle: { hr: 'Vaš vodič je objavljen', en: 'Your guide is live' },
   liveUntil: { hr: 'Plaćeno do', en: 'Paid until' },
   noAutoRenew: {
@@ -107,6 +111,10 @@ const strings = {
   pausedLead: {
     hr: 'Plaćena godina je istekla pa gosti trenutno ne vide vodič. Platite iduću godinu i vodič se odmah vraća.',
     en: 'The paid year has ended, so guests can’t see the guide. Pay for the next year and it comes straight back.',
+  },
+  refundedLead: {
+    hr: 'Uplata je vraćena pa gosti ne vide vodič. Ako ga ponovno želite objaviti, platite godinu dana i odmah se vraća.',
+    en: 'The payment was refunded, so guests can’t see the guide. To publish it again, pay for one year and it comes straight back.',
   },
   renewButton: { hr: `Plati iduću godinu (${PRICE_EUR} €)`, en: `Pay for the next year (€${PRICE_EUR})` },
   openGuide: { hr: 'Otvori vodič', en: 'Open guide' },

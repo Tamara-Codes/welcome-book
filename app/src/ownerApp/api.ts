@@ -67,6 +67,8 @@ export const api = {
       body: JSON.stringify({ data, sourceLang, ...magnets }),
     }),
   checkout: (id: string) => call<{ url: string }>('owner/checkout', { method: 'POST', body: JSON.stringify({ id }) }),
+  confirmPayment: (id: string, sessionId: string) =>
+    call<{ paid: boolean }>('owner/confirm', { method: 'POST', body: JSON.stringify({ id, sessionId }) }),
   requestCard: (id: string, quantity: number, delivery: string) =>
     call<{ cardStatus: string }>('owner/card', { method: 'POST', body: JSON.stringify({ id, quantity, delivery }) }),
   checkSlug: (q: { slug?: string; name?: string }) =>

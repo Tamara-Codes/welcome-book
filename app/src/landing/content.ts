@@ -262,10 +262,10 @@ export const pricing = {
     included: [
       'Jedan vodič za sve Vaše apartmane',
       'Vodič na 9 jezika: hrvatski, engleski, njemački, talijanski, slovenski, poljski, češki, mađarski i slovački',
+      'Nježan podsjetnik za recenziju',
       'Radi na svakom mobitelu, bez aplikacije',
       'QR kod koji možete sami ispisati',
       'Besplatan magnet za hladnjak s QR kodom za svaki apartman, dostava u BOX NOW paketomat',
-      'Nježan podsjetnik za recenziju',
     ] as string[],
   },
 }
@@ -348,7 +348,7 @@ export const company = {
   /** Matični broj obrta (Obrtni registar). */
   registryNumber: '99335433',
   /** Public contact email, shown in the footer and on the legal pages. */
-  email: 'welcomebook@nosastra.co',
+  email: 'hello@welcomebook.eu',
 }
 
 /** Links in the footer's bottom row. Pages live in src/legal. */

@@ -134,7 +134,7 @@ export const guideContents = {
 export const howItWorks = {
   eyebrow: 'Kako funkcionira',
   title: 'Izradite, pogledajte, pa tek onda platite.',
-  ctaNote: 'Izrada i pregled su besplatni. Plaćate tek kad objavite: 55 € godišnje za sve Vaše apartmane.',
+  ctaNote: 'Izrada i pregled su besplatni. Plaćate tek kad objavite: 69 € godišnje za sve Vaše apartmane.',
   steps: [
     {
       icon: 'wifi' as IconName,
@@ -256,8 +256,8 @@ export const pricing = {
   intro: 'Ista godišnja cijena imate li jedan apartman ili deset.',
   offer: {
     label: 'Jedna cijena',
-    /** Written the Croatian way: "55 €". */
-    price: '55 €',
+    /** Written the Croatian way: "69 €". */
+    price: '69 €',
     unit: 'godišnje',
     forAll: 'za sve Vaše apartmane',
     included: [

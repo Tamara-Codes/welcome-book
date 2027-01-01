@@ -11,7 +11,7 @@ import { tx, type Lang } from '../i18n/types'
 import { ui, type UIKey } from '../i18n/ui'
 import { Icon, type IconName } from '../components/Icon'
 import { mapsHref } from '../lib/links'
-import { parsePhoneNumberFromString } from 'libphonenumber-js/min'
+import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/min'
 import { guideUrl } from '../product'
 import { api, type OwnerPropertyDetail } from './api'
 import { asLocalized, LocalizedField, TextField, type LocalizedDraft } from './fields'
@@ -19,7 +19,9 @@ import { navigate } from './nav'
 import { StatusPanel } from './StatusPanel'
 import { QrDownloads } from './QrDownloads'
 import { CardRequest } from './CardRequest'
-import { ErrorNote, Shell } from './Shell'
+import { ErrorNote, Field, Shell } from './Shell'
+import { Select } from './Select'
+import { OwnPlaces, type OwnSection } from './OwnPlaces'
 import { ownerLang, t, type StringKey } from './i18n'
 
 /* ============================================================================
@@ -235,7 +237,7 @@ export function Editor({ id }: { id: string }) {
         )}
         {step === 'host' && <><p className="text-sm text-slate-600">{t('hostLead')}</p><Host data={data} edit={edit} raw={phoneRaw} setRaw={setPhoneRaw} showError={phoneTouched} /></>}
         {step === 'stay' && <><p className="text-sm text-slate-600">{t('stayLead')}</p><Info data={data} edit={edit} source={source} /></>}
-        {step === 'sections' && <Sections data={data} edit={edit} page={sectionPage} />}
+        {step === 'sections' && <Sections data={data} edit={edit} page={sectionPage} source={source} />}
         {step === 'publish' && (
           <>
             <p className="text-sm text-slate-600">{t('publishLead')}</p>
@@ -291,25 +293,60 @@ function hostNumberOk(raw: string): boolean {
   return Boolean(parsePhone(raw))
 }
 
-/** One number for calls and WhatsApp: stored as `whatsapp` (digits) and `phone` (+digits),
- *  only once it is a valid number. */
+const TOP_COUNTRIES: CountryCode[] = ['HR', 'SI', 'AT', 'DE', 'IT', 'CZ', 'SK', 'PL', 'HU', 'GB', 'NL', 'FR', 'CH', 'BA', 'RS']
+
+/** Country options for the prefix drop-down: the usual guests' countries first. */
+const COUNTRY_OPTIONS = (() => {
+  const names = new Intl.DisplayNames([ownerLang === 'en' ? 'en' : 'hr'], { type: 'region' })
+  const all = getCountries().map((c) => ({ c, name: names.of(c) ?? c, code: getCountryCallingCode(c) }))
+  const top = TOP_COUNTRIES.map((c) => all.find((x) => x.c === c)!)
+  const rest = all.filter((x) => !TOP_COUNTRIES.includes(x.c)).sort((x, y) => x.name.localeCompare(y.name, 'hr'))
+  return [...top, ...rest].map((x) => ({ value: x.c, label: `${x.name} +${x.code}`, code: x.code }))
+})()
+
+/** One number for calls and WhatsApp: country prefix drop-down + number, stored as
+ *  `whatsapp` (digits) and `phone` (+digits), only once it is a valid number.
+ *  `raw` (kept by the wizard) is the full "+prefix number" text, or '' when empty. */
 function Host({ data, edit, raw, setRaw, showError }: Omit<EditProps, 'source'> & { raw: string; setRaw: (v: string) => void; showError: boolean }) {
+  const initial = parsePhone(raw)
+  const [country, setCountry] = useState<CountryCode>(initial?.country ?? 'HR')
+  const [national, setNational] = useState(initial ? initial.nationalNumber : '')
+  const code = getCountryCallingCode(country)
   const parsed = parsePhone(raw)
-  const error = !raw.trim() ? t('phoneRequired') : parsed ? null : t('phoneInvalid')
+  const error = !national.trim() ? t('phoneRequired') : parsed ? null : t('phoneInvalid')
+
+  function update(nextCountry: CountryCode, nextNational: string) {
+    const full = nextNational.trim() ? `+${getCountryCallingCode(nextCountry)}${nextNational.replace(/[^\d]/g, '')}` : ''
+    setRaw(full)
+    const p = parsePhone(full)
+    if (p) edit((d) => { d.host.whatsapp = p.number.replace(/^\+/, ''); d.host.phone = p.number })
+  }
+
   return (
     <>
       <TextField label={t('hostName')} value={data.host.name} onChange={(v) => edit((d) => { d.host.name = v })} />
-      <TextField
-        label={t('hostNumber')}
-        help={t('hostNumberHelp')}
-        type="tel"
-        value={raw}
-        onChange={(v) => {
-          setRaw(v)
-          const p = parsePhone(v)
-          if (p) edit((d) => { d.host.whatsapp = p.number.replace(/^\+/, ''); d.host.phone = p.number })
-        }}
-      />
+      <Field label={t('hostNumber')} help={t('hostNumberHelp')}>
+        <div className="flex gap-2">
+          <div className="w-28 shrink-0">
+            <Select
+              value={country}
+              display={`+${code}`}
+              ariaLabel={t('country')}
+              options={COUNTRY_OPTIONS}
+              onChange={(v) => { setCountry(v as CountryCode); update(v as CountryCode, national) }}
+            />
+          </div>
+          <input
+            className="input flex-1"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel-national"
+            placeholder={country === 'HR' ? '91 123 4567' : ''}
+            value={national}
+            onChange={(e) => { setNational(e.target.value); update(country, e.target.value) }}
+          />
+        </div>
+      </Field>
       {parsed && <p className="-mt-2 text-xs text-emerald-700">✓ {parsed.formatInternational()}</p>}
       {showError && error && <p className="-mt-2 text-sm text-red-600">{error}</p>}
     </>
@@ -379,7 +416,7 @@ const SECTION_ICON: Record<SectionPage, IconName> = {
 
 /** Recommendations, one category per page: each place shown like guests see it
  *  (logo, name, type, full description, price, map link), with an on/off switch. */
-function Sections({ data, edit, page }: Omit<EditProps, 'source'> & { page: number }) {
+function Sections({ data, edit, page, source }: EditProps & { page: number }) {
   const island = islands[data.island]
   const lang: Lang = ownerLang === 'en' ? 'en' : 'hr'
   const excluded = useMemo(() => new Set(data.exclude ?? []), [data.exclude])
@@ -391,7 +428,7 @@ function Sections({ data, edit, page }: Omit<EditProps, 'source'> & { page: numb
     : key === 'contacts'
       ? island.contacts.map((c: Contact) => ({
           id: c.id,
-          title: typeof c.label === 'object' ? tx(c.label, lang) : (c.label ?? ui[lang][`contacts.${c.labelKey}` as UIKey] ?? c.labelKey),
+          title: typeof c.label === 'object' ? tx(c.label, lang) : (c.label ?? ui[lang][c.labelKey as UIKey] ?? c.labelKey),
           heading: c.section ? tx(c.section, lang) : undefined,
           maps: c.maps,
         }))
@@ -444,6 +481,7 @@ function Sections({ data, edit, page }: Omit<EditProps, 'source'> & { page: numb
       {page === 0 && <p className="text-sm text-slate-600">{t('sectionsLead')}</p>}
       {key === 'ferry' && <p className="text-sm text-slate-600">{t('ferryNote')}</p>}
 
+      {on && key !== 'ferry' && <OwnPlaces section={key as OwnSection} data={data} edit={edit} source={source} />}
       {on && cards.length > 0 && (
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {cards.map((c) => {

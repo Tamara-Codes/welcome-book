@@ -20,6 +20,24 @@ const httpUrl = z
   .refine((u) => /^https:\/\//i.test(u) || /^http:\/\//i.test(u), 'must be an http(s) link')
 const time = z.string().trim().regex(/^([01]?\d|2[0-3]):[0-5]\d$/).or(z.literal(''))
 
+const mapsText = text(300).refine((v) => !/^[a-z][a-z0-9+.-]*:/i.test(v) || /^https?:\/\//i.test(v), 'must be an address or an http(s) link')
+const ownPlace = z.object({
+  id: text(40).min(1),
+  name: text(80).min(2),
+  category: text(30),
+  description: localized(600),
+  price: localized(80).optional(),
+  maps: mapsText.optional(),
+})
+const ownContact = z.object({
+  id: text(40).min(1),
+  labelKey: text(40),
+  label: text(80).min(2),
+  phone: text(40).optional(),
+  maps: mapsText.optional(),
+  icon: z.literal('phone'),
+})
+
 export const PropertyInput = z.object({
   island: z.string().refine((id) => TOWNS.some((t) => t.id === id), 'unknown town'),
   property: z.object({
@@ -56,6 +74,16 @@ export const PropertyInput = z.object({
   hiddenSections: z.array(z.enum(['restaurants', 'beaches', 'activities', 'shops', 'ferry'])).optional(),
   exclude: z.array(text(80)).max(500).optional(),
   hostFirst: z.boolean().optional(),
+  /** The owner's own places, shown after the town's. */
+  extra: z
+    .object({
+      restaurants: z.array(ownPlace).max(30).optional(),
+      beaches: z.array(ownPlace).max(30).optional(),
+      activities: z.array(ownPlace).max(30).optional(),
+      shops: z.array(ownPlace).max(30).optional(),
+      contacts: z.array(ownContact).max(30).optional(),
+    })
+    .optional(),
 })
 
 export type PropertyInput = z.infer<typeof PropertyInput>

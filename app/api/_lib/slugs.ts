@@ -26,9 +26,16 @@ export function isValidSlug(slug: string): boolean {
   return slug.length >= 3 && slug.length <= 40 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)
 }
 
-export async function checkSlug(slug: string): Promise<SlugCheck> {
+/** Format and reserved-name rules only (no database). */
+export function checkSlugRules(slug: string): SlugCheck {
   if (!isValidSlug(slug)) return { ok: false, reason: 'invalid' }
   if (RESERVED_SLUGS.includes(slug) || BUNDLED_SLUGS.includes(slug)) return { ok: false, reason: 'taken' }
+  return { ok: true }
+}
+
+export async function checkSlug(slug: string): Promise<SlugCheck> {
+  const rules = checkSlugRules(slug)
+  if (rules.ok === false) return rules
   const rows = await db.select({ id: schema.property.id }).from(schema.property).where(eq(schema.property.slug, slug)).limit(1)
   return rows.length ? { ok: false, reason: 'taken' } : { ok: true }
 }

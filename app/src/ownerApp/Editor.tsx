@@ -21,6 +21,7 @@ import { QrDownloads } from './QrDownloads'
 import { CardRequest } from './CardRequest'
 import { ErrorNote, Field, Shell } from './Shell'
 import { Select } from './Select'
+import { OwnPlaces, type OwnSection } from './OwnPlaces'
 import { ownerLang, t, type StringKey } from './i18n'
 
 /* ============================================================================
@@ -234,7 +235,7 @@ export function Editor({ id }: { id: string }) {
         )}
         {step === 'host' && <><p className="text-sm text-slate-600">{t('hostLead')}</p><Host data={data} edit={edit} raw={phoneRaw} setRaw={setPhoneRaw} showError={phoneTouched} /></>}
         {step === 'stay' && <><p className="text-sm text-slate-600">{t('stayLead')}</p><Info data={data} edit={edit} source={source} /></>}
-        {step === 'sections' && <Sections data={data} edit={edit} page={sectionPage} />}
+        {step === 'sections' && <Sections data={data} edit={edit} page={sectionPage} source={source} />}
         {step === 'publish' && (
           <>
             <p className="text-sm text-slate-600">{t('publishLead')}</p>
@@ -413,7 +414,7 @@ const SECTION_ICON: Record<SectionPage, IconName> = {
 
 /** Recommendations, one category per page: each place shown like guests see it
  *  (logo, name, type, full description, price, map link), with an on/off switch. */
-function Sections({ data, edit, page }: Omit<EditProps, 'source'> & { page: number }) {
+function Sections({ data, edit, page, source }: EditProps & { page: number }) {
   const island = islands[data.island]
   const lang: Lang = ownerLang === 'en' ? 'en' : 'hr'
   const excluded = useMemo(() => new Set(data.exclude ?? []), [data.exclude])
@@ -478,6 +479,7 @@ function Sections({ data, edit, page }: Omit<EditProps, 'source'> & { page: numb
       {page === 0 && <p className="text-sm text-slate-600">{t('sectionsLead')}</p>}
       {key === 'ferry' && <p className="text-sm text-slate-600">{t('ferryNote')}</p>}
 
+      {on && key !== 'ferry' && <OwnPlaces section={key as OwnSection} data={data} edit={edit} source={source} />}
       {on && cards.length > 0 && (
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {cards.map((c) => {

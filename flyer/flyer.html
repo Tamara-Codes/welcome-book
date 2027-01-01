@@ -346,52 +346,58 @@
     html, body { background: #fff; margin: 0; }
     /* force all colour backgrounds/photos to render */
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    .page { width: 148mm; height: 210mm; position: relative; overflow: hidden; }
+    .page { width: 148mm; height: 210mm; overflow: hidden; }
 
     .flyer {
       width: 148mm; height: 210mm;
       margin: 0; border-radius: 0; box-shadow: none;
       transform: none !important;
       display: grid;
-      grid-template-columns: 46% 54%;
+      grid-template-columns: 40% 60%;
       grid-template-rows: auto minmax(0, 1fr) auto auto;
       grid-template-areas:
         "hero  hero"
         "phone info"
         "price price"
         "cta   cta";
-      align-items: start;
+      align-items: stretch;
+      overflow: hidden;
     }
 
-    .hero { grid-area: hero; padding: 9mm 11mm 9mm; }
-    .hero h1 { font-size: 25px; max-width: 100%; }
+    .hero { grid-area: hero; padding: 7mm 10mm; }
+    .brand { margin-bottom: 10px; }
+    .hero h1 { font-size: 24px; max-width: 100%; }
     .hero .lede { display: none; }          /* phone + benefits convey this — keep the band clean */
 
-    /* Scale the phone down for print. transform: scale() is visual-only and
-       does NOT shrink the layout box, so we ALSO give the wrap an explicit
-       (already-scaled) width/height — otherwise the full-size phone overflows
-       its row and covers the price band. */
+    /* The phone is laid out at 179px and scaled 0.68 with a transform, which is
+       visual-only: the wrapper carries the already-scaled 122 x 393 box so the
+       phone cannot bleed into the price band below. */
     .phone-wrap {
       grid-area: phone;
       margin: 0;
-      width: 179px; height: 346px;
+      width: 115px; height: 370px;
       align-self: center; justify-self: center;
     }
-    .phone-wrap .phone { transform: scale(0.76); transform-origin: top left; }
+    .phone-wrap .phone { width: 179px; transform: scale(0.64); transform-origin: top left; }
 
-    .info { grid-area: info; align-self: center; padding-right: 6mm; }
+    .info { grid-area: info; align-self: center; padding: 0 7mm 0 4mm; }
     .info .sub { display: none; }            /* phone already shows this — save space */
-    .info .proof { margin: 0 0 10px; font-size: 11.5px; }
-    .info .section-label { text-align: left; padding: 0 0 8px 4px; }
+    .info .proof { margin: 0 0 8px; font-size: 11px; }
+    .info .section-label { text-align: left; padding: 0 0 7px 2px; }
     .info .grid { padding: 0; gap: 8px; }
-    .info .card { padding: 11px 11px; }
-    .info .strip { margin: 12px 0 0; }
+    .info .card { padding: 9px 10px; }
+    .info .card span { font-size: 12px; }
+    .info .strip { margin: 10px 0 0; padding: 10px 12px; font-size: 12px; }
 
-    .price { grid-area: price; margin: 0 11mm; align-self: end; }
-    .cta   { grid-area: cta; margin: 5mm 11mm 8mm; align-self: end; }
-    .cta .qr { flex: 0 0 168px; width: 168px; height: 168px; }   /* ~44mm — big & easy to scan in print */
+    .price { grid-area: price; margin: 0 10mm; padding: 12px 16px; align-self: end; }
+    .price strong { font-size: 21px; }
+    .cta   { grid-area: cta; margin: 4mm 10mm 5mm; align-self: end; }
+    .cta .qr { flex: 0 0 160px; width: 160px; height: 160px; }   /* ~42mm — big & easy to scan in print */
 
     .print-hint { display: none; }
+  }
+
+  .print-hint { display: none; }
   }
 
   .print-hint {

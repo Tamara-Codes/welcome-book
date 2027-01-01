@@ -12,27 +12,10 @@
  * ========================================================================== */
 
 /* ---------- Where inquiries are sent ----------
- *
- *  Two ways to receive inquiries — set EITHER one:
- *
- *  1. ENDPOINT (preferred for production): set the env var
- *     VITE_INQUIRY_FORM_ENDPOINT to a URL that accepts a POST with JSON.
- *     e.g. a Formspree / Formspark / Basin / Google Apps Script endpoint.
- *     Create a `.env` file in the project root:
- *         VITE_INQUIRY_FORM_ENDPOINT=https://formspree.io/f/xxxxxxx
- *
- *  2. EMAIL FALLBACK: if no endpoint is set, submitting opens the owner's
- *     email app with a pre-filled message to the address below.
- *     👉 PUT YOUR EMAIL HERE (or set VITE_INQUIRY_EMAIL in .env):
+ *  Same delivery as every other form in the app (Web3Forms, see
+ *  src/lib/forms.ts): one access key, one inbox, configured in one place.
  */
-const FALLBACK_EMAIL = 'tamara@algorise.co.uk' // TODO: change to the address that should receive inquiries
-
-export const inquiryConfig = {
-  /** POST endpoint; empty string ⇒ use the mailto fallback. */
-  endpoint: (import.meta.env.VITE_INQUIRY_FORM_ENDPOINT as string | undefined)?.trim() ?? '',
-  /** Recipient for the mailto fallback. */
-  email: (import.meta.env.VITE_INQUIRY_EMAIL as string | undefined)?.trim() || FALLBACK_EMAIL,
-}
+export { formDelivery as inquiryConfig } from '../lib/forms'
 
 /* ---------- Intro banner & CTA copy ---------- */
 
@@ -49,7 +32,7 @@ export const ownerCopy = {
     submit: 'Pošalji upit',
     submitting: 'Šaljem…',
     close: 'Zatvori',
-    success: 'Hvala! Upit je poslan. Javit ću vam se uskoro s prijedlogom i cijenom.',
+    success: 'Hvala! Upit je poslan. Javit ću vam se uskoro.',
     error: 'Nešto je pošlo po zlu. Pokušajte ponovno ili nam pišite izravno na e‑mail.',
   },
 }

@@ -3,6 +3,7 @@ import { useNav, type View } from '../navigation'
 import type { UIKey } from '../i18n/ui'
 import { isViewShown, useProperty } from '../property'
 import { Icon, type IconName } from '../components/Icon'
+import { Weather } from '../components/Weather'
 
 interface QuickButton {
   view: View
@@ -65,6 +66,8 @@ export function Home() {
           </p>
         </div>
       </section>
+
+      <Weather />
 
       {/* Quick access grid */}
       <h3 className="mb-3 mt-7 px-1 font-display text-lg font-bold text-sea-800">{t('home.quickAccess')}</h3>

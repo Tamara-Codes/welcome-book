@@ -234,23 +234,39 @@
 
   .front h1 { font-size: 31pt; margin-top: 20mm; line-height: 1.05; letter-spacing: -0.5pt; }
   .front .mid { margin-bottom: 3mm !important; }
+
+  /* blue hero on the front */
+  .front .hero, .back .hero {
+    margin: calc(-1 * var(--safe)) calc(-1 * var(--safe)) 0;
+    padding: var(--safe) var(--safe) 12mm;
+    background: linear-gradient(160deg, #0284c7 0%, #0c4a6e 100%);
+    color: #fff;
+  }
+  .front .hero .product-name, .back .hero .product-name { color: #fff; }
+  .front .hero .eyebrow, .back .hero .eyebrow { color: #bae6fd; }
+  .front .hero .logo-svg, .back .hero .logo-svg { border-radius: 2.2mm; box-shadow: 0 0 0 0.5mm #fff; }
+  .front .hero h1 { color: #fff; margin-top: 14mm; }
+  .front .hero h1 em { color: #fde68a; }
+
+  .back .hero { padding-bottom: 7mm; }
+  .back .hero h2 { color: #fff; margin-top: 7mm; }
+  .back .hero h2 em { color: #fde68a; }
+  .back .steps { margin-top: 6mm; }
 </style>
 </head>
 <body>
 
 <!-- ============================== FRONT ============================== -->
 <section class="page front">
-  <div class="wash"></div>
-  <svg class="waves" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-    <path d="M4 12c12-9 24-9 36 0s24 9 36 0 24-9 36 0"/><path d="M4 32c12-9 24-9 36 0s24 9 36 0 24-9 36 0"/><path d="M4 52c12-9 24-9 36 0s24 9 36 0 24-9 36 0"/>
-  </svg>
 
+  <div class="hero">
   <div class="top">
     <div class="brand"><svg class="logo-svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0284c7"/><path d="M6 42c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3v8H6z" fill="#bae6fd"/><path d="M6 50c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3v6H6z" fill="#f5e6c8"/><circle cx="48" cy="18" r="7" fill="#fde68a"/></svg><span class="product-name"></span></div>
     <span class="eyebrow">Za iznajmljivače na Krku</span>
   </div>
 
   <h1>Manje pitanja od gostiju.<em>Više mira za Vas.</em></h1>
+  </div>
 
   <div class="mid">
     <div class="phone">
@@ -287,17 +303,15 @@
 
 <!-- ============================== BACK ============================== -->
 <section class="page back">
-  <div class="wash"></div>
-  <svg class="waves" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-    <path d="M4 12c12-9 24-9 36 0s24 9 36 0 24-9 36 0"/><path d="M4 32c12-9 24-9 36 0s24 9 36 0 24-9 36 0"/><path d="M4 52c12-9 24-9 36 0s24 9 36 0 24-9 36 0"/>
-  </svg>
 
+  <div class="hero">
   <div class="top">
     <div class="brand"><svg class="logo-svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0284c7"/><path d="M6 42c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3v8H6z" fill="#bae6fd"/><path d="M6 50c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3v6H6z" fill="#f5e6c8"/><circle cx="48" cy="18" r="7" fill="#fde68a"/></svg><span class="product-name"></span></div>
     <span class="eyebrow">Kako funkcionira</span>
   </div>
 
-  <h2>Od Vaših podataka do gotovog vodiča u <em>tri koraka.</em></h2>
+  <h2>Od Wi-Fi lozinke do zadovoljnih gostiju u <em>tri koraka.</em></h2>
+  </div>
 
   <ol class="steps">
     <li><div class="num">1</div><div><h3>Upišete svoju Wi-Fi lozinku</h3><p>Plaže, restorani, trgovine i korisni kontakti već su ispunjeni za Vas. Promijenite samo ono što želite.</p></div></li>
@@ -317,7 +331,7 @@
       
     </div>
   </div>
-  <div class="contactline"><span>Pišite nam: <b>welcomebook@nosastra.co</b></span><span><b>welcomebook.eu</b></span></div>
+  <div class="contactline"><span>Pišite nam: <b>hello@welcomebook.eu</b></span><span><b>welcomebook.eu</b></span></div>
 </section>
 
 <script>

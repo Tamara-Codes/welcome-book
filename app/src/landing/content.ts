@@ -349,7 +349,7 @@ export const company = {
   /** Matični broj obrta (Obrtni registar). */
   registryNumber: '99335433',
   /** Public contact email, shown in the footer and on the legal pages. */
-  email: 'welcomebook@nosastra.co',
+  email: 'hello@welcomebook.eu',
 }
 
 /** Links in the footer's bottom row. Pages live in src/legal. */

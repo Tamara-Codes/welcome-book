@@ -359,6 +359,8 @@ export const legalLinks = [
 ]
 
 export const footer = {
+  /** Copyright year: the year the product launched (fixed, not the current year). */
+  year: 2026,
   tagline: 'Digitalni vodiči za privatni smještaj.',
   copyright: 'Sva prava pridržana.',
 }

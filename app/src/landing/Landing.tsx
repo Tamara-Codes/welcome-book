@@ -544,7 +544,6 @@ function Contact() {
 /* ---------- Footer ---------- */
 
 function Footer() {
-  const year = new Date().getFullYear()
   return (
     <footer className="border-t border-shell/10 bg-ink pb-10 pt-12">
       <Container>
@@ -566,7 +565,7 @@ function Footer() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p>
-                © {year} {company.name}. {footer.copyright}
+                © {footer.year} {company.name}. {footer.copyright}
               </p>
               <p>
                 <a href={`mailto:${company.email}`} className="transition-colors hover:text-shell">

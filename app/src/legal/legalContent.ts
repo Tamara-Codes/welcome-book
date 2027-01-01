@@ -1,21 +1,19 @@
 /* ============================================================================
  *  ⚖️  LEGAL PAGES — Politika privatnosti (/privatnost) i Uvjeti korištenja (/uvjeti)
  * ----------------------------------------------------------------------------
- *  ⚠️  NACRT. Plain-language drafts written to match how the site actually
- *  works today (no cookies, Vercel Web Analytics without cookies, Web3Forms
- *  form delivery, Vercel hosting). They are not legal advice: have them checked before launch.
+ *  Plain-language texts written to match how the site actually works today
+ *  (no cookies, Vercel Web Analytics without cookies, Web3Forms form delivery,
+ *  Vercel hosting, Stripe payment). Not reviewed by a lawyer.
  *
- *  Text in [UGLATIM ZAGRADAMA] still needs a decision. Company details come
- *  from `company` in ../landing/content.ts.
- *  When everything is filled in and checked, set LEGAL_DRAFT to false to hide
- *  the "nacrt" notice on both pages.
+ *  Company details come from `company` in ../landing/content.ts. Set
+ *  LEGAL_DRAFT to true to show a "nacrt" notice on both pages again.
  * ========================================================================== */
 
 import { brand, company, pricing } from '../landing/content'
 
-export const LEGAL_DRAFT = true
+export const LEGAL_DRAFT = false
 
-export const LAST_UPDATED = '15. prosinca 2026.'
+export const LAST_UPDATED = '1. siječnja 2027.'
 
 export interface LegalSection {
   title: string
@@ -85,7 +83,7 @@ export const privacy: LegalDoc = {
     {
       title: 'Koliko dugo čuvamo podatke',
       bullets: [
-        'Podatke iz obrasca čuvamo dok Vam se ne javimo o dostupnosti Vaše lokacije, a najdulje [24 mjeseca], osim ako postanete korisnik usluge. Možete zatražiti brisanje u bilo kojem trenutku.',
+        'Podatke iz obrasca čuvamo dok Vam se ne javimo o dostupnosti Vaše lokacije, a najdulje 24 mjeseca, osim ako postanete korisnik usluge. Možete zatražiti brisanje u bilo kojem trenutku.',
         'Statistika je anonimna i čuva se u zbirnom obliku.',
       ],
     },
@@ -122,7 +120,7 @@ export const terms: LegalDoc = {
       title: 'Cijena i plaćanje',
       bullets: [
         `Cijena je ${pricing.offer.price} ${pricing.offer.unit}, ${pricing.offer.forAll}, bez obzira na broj apartmana.`,
-        'Nismo u sustavu PDV-a, pa PDV nije obračunat (čl. 90. Zakona o PDV-u). Za svaku uplatu dobivate račun. [PROVJERITI TOČAN NAVOD NA RAČUNU S KNJIGOVOĐOM]',
+        'Nismo u sustavu PDV-a, pa PDV nije obračunat. Za svaku uplatu dobivate račun.',
         'Plaća se jednokratno, karticom, preko sigurne Stripe stranice za plaćanje pri kupnji. Podatke o kartici ne vidimo i ne spremamo. Uplatu na račun (virman) možemo dogovoriti e-mailom.',
         'Uz uslugu dobivate jedan besplatan magnet za hladnjak s QR kodom po apartmanu. QR kod možete i sami ispisati.',
       ],
@@ -134,7 +132,7 @@ export const terms: LegalDoc = {
         'Kad kliknete "Objavi" i platite, vodič postaje dostupan gostima. Usluga traje godinu dana od dana objave.',
         'Usluga se ne obnavlja automatski i ništa ne trebate otkazivati. Prije isteka poslat ćemo Vam podsjetnik e-mailom. Ako želite nastaviti, jednostavno je kupite ponovno za iduću godinu.',
         'Ako je ne kupite ponovno, vodič se nakon isteka isključuje.',
-        'Budući da vodič prije plaćanja vidite u cijelosti, uplata se nakon objave ne vraća. [PROVJERITI: pravo na odustanak potrošača]',
+        'Budući da vodič prije plaćanja vidite u cijelosti, uplata se nakon objave ne vraća. Ako imate bilo kakvih pitanja o uplati, javite nam se na e-mail.',
       ],
     },
     {
@@ -159,7 +157,7 @@ export const terms: LegalDoc = {
     {
       title: 'Odgovornost',
       paragraphs: [
-        'U granicama koje dopušta zakon, ne odgovaramo za neizravnu štetu nastalu korištenjem vodiča. [OGRANIČENJE ODGOVORNOSTI: provjeriti s pravnikom]',
+        'U granicama koje dopušta zakon, ne odgovaramo za neizravnu štetu nastalu korištenjem vodiča.',
       ],
     },
     {
@@ -168,7 +166,7 @@ export const terms: LegalDoc = {
     },
     {
       title: 'Mjerodavno pravo',
-      paragraphs: ['Na ove uvjete primjenjuje se pravo Republike Hrvatske. [NADLEŽNI SUD]'],
+      paragraphs: ['Na ove uvjete primjenjuje se pravo Republike Hrvatske. Sporove nastojimo riješiti sporazumno. Ako to nije moguće, nadležan je sud prema sjedištu pružatelja usluge, uz prava koja potrošačima pripadaju po zakonu.'],
     },
   ],
 }

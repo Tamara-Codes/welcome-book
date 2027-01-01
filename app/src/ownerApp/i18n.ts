@@ -188,7 +188,7 @@ const strings = {
   },
   notTranslatedYet: { hr: 'Bit će prevedeno kod spremanja', en: 'Will be translated when you save' },
   propNameShort: { hr: 'Naziv', en: 'Name' },
-  tagline: { hr: 'Pozdravna poruka', en: 'Welcome line' },
+  tagline: { hr: 'Poruka dobrodošlice', en: 'Welcome line' },
   hostSection: { hr: 'Domaćin', en: 'Host' },
   hostName: { hr: 'Ime domaćina', en: 'Host name' },
   hostPhone: { hr: 'Telefon', en: 'Phone' },

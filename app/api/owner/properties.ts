@@ -4,7 +4,8 @@ import { z } from 'zod'
 import { db, schema } from '../_lib/db.js'
 import { methodNotAllowed, requireUser } from '../_lib/http.js'
 import { TOWNS } from '../_lib/registry.js'
-import { checkSlug } from '../_lib/slugs.js'
+import { checkSlugRules } from '../_lib/slugs.js'
+import { toClient } from '../_lib/clientRow.js'
 import { starterProperty } from '../_lib/starter.js'
 
 /* GET  /api/owner/properties  → the signed-in owner's guides
@@ -42,7 +43,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!parsed.success) return res.status(400).json({ error: 'invalid', issues: parsed.error.issues })
     const { name, island, slug } = parsed.data
 
-    const check = await checkSlug(slug)
+    // Only the cheap checks here: the unique index catches a taken address on insert.
+    const check = checkSlugRules(slug)
     if (check.ok === false) return res.status(409).json({ error: `slug_${check.reason}` })
 
     const data = starterProperty({ name, island, hostName: user.isAnonymous ? '' : user.name, hostEmail: user.isAnonymous ? '' : user.email })
@@ -50,8 +52,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const [row] = await db
         .insert(schema.property)
         .values({ ownerId: user.id, slug, data })
-        .returning({ id: schema.property.id, slug: schema.property.slug })
-      return res.status(201).json(row)
+        .returning()
+      return res.status(201).json(toClient(row))
     } catch {
       // Unique violation from a race on the same slug.
       return res.status(409).json({ error: 'slug_taken' })

@@ -44,11 +44,23 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T
 }
 
+const justCreated = new Map<string, OwnerPropertyDetail>()
+
 export const api = {
   listProperties: () => call<{ properties: OwnerProperty[] }>('owner/properties').then((r) => r.properties),
   createProperty: (input: { name: string; island: string; slug: string }) =>
-    call<{ id: string; slug: string }>('owner/properties', { method: 'POST', body: JSON.stringify(input) }),
-  getProperty: (id: string) => call<OwnerPropertyDetail>(`owner/property?id=${id}`),
+    call<OwnerPropertyDetail>('owner/properties', { method: 'POST', body: JSON.stringify(input) }).then((r) => {
+      justCreated.set(r.id, r) // the editor opens with this: no second round trip
+      return r
+    }),
+  getProperty: (id: string) => {
+    const fresh = justCreated.get(id)
+    if (fresh) {
+      justCreated.delete(id)
+      return Promise.resolve(fresh)
+    }
+    return call<OwnerPropertyDetail>(`owner/property?id=${id}`)
+  },
   saveProperty: (id: string, data: Property, sourceLang: Lang) =>
     call<OwnerPropertyDetail & { translationPending: boolean; published: boolean }>(`owner/property?id=${id}`, {
       method: 'PUT',

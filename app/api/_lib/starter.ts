@@ -28,7 +28,7 @@ export function starterProperty(input: { name: string; island: string; hostName:
       name: input.name,
       tagline: L(
         'Welcome! Everything you need for your stay, in one place.',
-        'Dobro došli! Sve što vam treba za boravak, na jednom mjestu.',
+        'Dobro došli! Sve što vam treba za Vaš odmor, na jednom mjestu.',
         'Willkommen! Alles für Ihren Aufenthalt an einem Ort.',
         'Benvenuti! Tutto ciò che serve per il soggiorno, in un unico posto.',
         'Dobrodošli! Vse, kar potrebujete za bivanje, na enem mestu.',

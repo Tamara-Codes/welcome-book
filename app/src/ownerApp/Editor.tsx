@@ -425,7 +425,7 @@ function Sections({ data, edit, page }: Omit<EditProps, 'source'> & { page: numb
     : key === 'contacts'
       ? island.contacts.map((c: Contact) => ({
           id: c.id,
-          title: typeof c.label === 'object' ? tx(c.label, lang) : (c.label ?? ui[lang][`contacts.${c.labelKey}` as UIKey] ?? c.labelKey),
+          title: typeof c.label === 'object' ? tx(c.label, lang) : (c.label ?? ui[lang][c.labelKey as UIKey] ?? c.labelKey),
           heading: c.section ? tx(c.section, lang) : undefined,
           maps: c.maps,
         }))

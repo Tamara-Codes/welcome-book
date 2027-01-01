@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { brand, company } from '../landing/content'
+import { brand, company, footer } from '../landing/content'
 import { LAST_UPDATED, LEGAL_DRAFT, legalDocs, privacy, terms, type LegalDoc } from './legalContent'
 
 /** Simple, readable page for the privacy policy and the terms of use. */
@@ -56,7 +56,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
       <footer className="border-t border-ink/10">
         <div className="mx-auto flex max-w-3xl flex-wrap gap-x-6 gap-y-2 px-5 py-6 text-sm text-ink/50 sm:px-8">
           <span>
-            © {new Date().getFullYear()} {company.name}
+            © {footer.year} {company.name}
           </span>
           {legalDocs.map((d) => (
             <a key={d.path} href={d.path} className="hover:text-ink">

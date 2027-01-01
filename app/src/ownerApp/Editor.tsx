@@ -11,7 +11,7 @@ import { tx, type Lang } from '../i18n/types'
 import { ui, type UIKey } from '../i18n/ui'
 import { Icon, type IconName } from '../components/Icon'
 import { mapsHref } from '../lib/links'
-import { parsePhoneNumberFromString } from 'libphonenumber-js/min'
+import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/min'
 import { guideUrl } from '../product'
 import { api, type OwnerPropertyDetail } from './api'
 import { asLocalized, LocalizedField, TextField, type LocalizedDraft } from './fields'
@@ -19,7 +19,8 @@ import { navigate } from './nav'
 import { StatusPanel } from './StatusPanel'
 import { QrDownloads } from './QrDownloads'
 import { CardRequest } from './CardRequest'
-import { ErrorNote, Shell } from './Shell'
+import { ErrorNote, Field, Shell } from './Shell'
+import { Select } from './Select'
 import { ownerLang, t, type StringKey } from './i18n'
 
 /* ============================================================================
@@ -289,25 +290,60 @@ function hostNumberOk(raw: string): boolean {
   return Boolean(parsePhone(raw))
 }
 
-/** One number for calls and WhatsApp: stored as `whatsapp` (digits) and `phone` (+digits),
- *  only once it is a valid number. */
+const TOP_COUNTRIES: CountryCode[] = ['HR', 'SI', 'AT', 'DE', 'IT', 'CZ', 'SK', 'PL', 'HU', 'GB', 'NL', 'FR', 'CH', 'BA', 'RS']
+
+/** Country options for the prefix drop-down: the usual guests' countries first. */
+const COUNTRY_OPTIONS = (() => {
+  const names = new Intl.DisplayNames([ownerLang === 'en' ? 'en' : 'hr'], { type: 'region' })
+  const all = getCountries().map((c) => ({ c, name: names.of(c) ?? c, code: getCountryCallingCode(c) }))
+  const top = TOP_COUNTRIES.map((c) => all.find((x) => x.c === c)!)
+  const rest = all.filter((x) => !TOP_COUNTRIES.includes(x.c)).sort((x, y) => x.name.localeCompare(y.name, 'hr'))
+  return [...top, ...rest].map((x) => ({ value: x.c, label: `${x.name} +${x.code}`, code: x.code }))
+})()
+
+/** One number for calls and WhatsApp: country prefix drop-down + number, stored as
+ *  `whatsapp` (digits) and `phone` (+digits), only once it is a valid number.
+ *  `raw` (kept by the wizard) is the full "+prefix number" text, or '' when empty. */
 function Host({ data, edit, raw, setRaw, showError }: Omit<EditProps, 'source'> & { raw: string; setRaw: (v: string) => void; showError: boolean }) {
+  const initial = parsePhone(raw)
+  const [country, setCountry] = useState<CountryCode>(initial?.country ?? 'HR')
+  const [national, setNational] = useState(initial ? initial.nationalNumber : '')
+  const code = getCountryCallingCode(country)
   const parsed = parsePhone(raw)
-  const error = !raw.trim() ? t('phoneRequired') : parsed ? null : t('phoneInvalid')
+  const error = !national.trim() ? t('phoneRequired') : parsed ? null : t('phoneInvalid')
+
+  function update(nextCountry: CountryCode, nextNational: string) {
+    const full = nextNational.trim() ? `+${getCountryCallingCode(nextCountry)}${nextNational.replace(/[^\d]/g, '')}` : ''
+    setRaw(full)
+    const p = parsePhone(full)
+    if (p) edit((d) => { d.host.whatsapp = p.number.replace(/^\+/, ''); d.host.phone = p.number })
+  }
+
   return (
     <>
       <TextField label={t('hostName')} value={data.host.name} onChange={(v) => edit((d) => { d.host.name = v })} />
-      <TextField
-        label={t('hostNumber')}
-        help={t('hostNumberHelp')}
-        type="tel"
-        value={raw}
-        onChange={(v) => {
-          setRaw(v)
-          const p = parsePhone(v)
-          if (p) edit((d) => { d.host.whatsapp = p.number.replace(/^\+/, ''); d.host.phone = p.number })
-        }}
-      />
+      <Field label={t('hostNumber')} help={t('hostNumberHelp')}>
+        <div className="flex gap-2">
+          <div className="w-28 shrink-0">
+            <Select
+              value={country}
+              display={`+${code}`}
+              ariaLabel={t('country')}
+              options={COUNTRY_OPTIONS}
+              onChange={(v) => { setCountry(v as CountryCode); update(v as CountryCode, national) }}
+            />
+          </div>
+          <input
+            className="input flex-1"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel-national"
+            placeholder={country === 'HR' ? '91 123 4567' : ''}
+            value={national}
+            onChange={(e) => { setNational(e.target.value); update(country, e.target.value) }}
+          />
+        </div>
+      </Field>
       {parsed && <p className="-mt-2 text-xs text-emerald-700">✓ {parsed.formatInternational()}</p>}
       {showError && error && <p className="-mt-2 text-sm text-red-600">{error}</p>}
     </>

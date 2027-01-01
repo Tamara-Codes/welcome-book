@@ -147,9 +147,10 @@ const strings = {
   hostLead: { hr: 'Kome se gosti javljaju kad nešto trebaju?', en: 'Who do guests contact when they need something?' },
   hostNumber: { hr: 'Broj mobitela (WhatsApp)', en: 'Mobile number (WhatsApp)' },
   hostNumberHelp: {
-    hr: 'Npr. 091 123 4567, a strani broj s pozivnim (+43…). Gosti Vas mogu nazvati ili Vam pisati na WhatsApp.',
-    en: 'E.g. 091 123 4567, or a foreign number with its country code (+43…). Guests can call you or message you on WhatsApp.',
+    hr: 'Odaberite državu i upišite broj. Gosti Vas mogu nazvati ili Vam pisati na WhatsApp.',
+    en: 'Pick the country and enter the number. Guests can call you or message you on WhatsApp.',
   },
+  country: { hr: 'Država', en: 'Country' },
   phoneInvalid: { hr: 'Ovaj broj ne izgleda ispravno. Provjerite ga, npr. 091 123 4567.', en: 'This number doesn’t look right. Please check it, e.g. 091 123 4567.' },
   phoneRequired: { hr: 'Upišite broj na koji Vas gosti mogu dobiti.', en: 'Enter a number guests can reach you on.' },
   stayLead: { hr: 'Wi-Fi, dolazak i odlazak te kućni red.', en: 'Wi-Fi, check-in and check-out, and house rules.' },

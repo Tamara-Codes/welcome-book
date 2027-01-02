@@ -286,6 +286,8 @@ export interface Property {
    *  src/guideData.ts) and this file is only a backup. Leave unset for guides
    *  that are still edited here. */
   cloud?: boolean
+  /** Set when the guide was built in the owner app: the home page then shows only the owner's own welcome message. */
+  ownerApp?: boolean
 
   /* -- Customisation. All optional: omit them and the owner sees the whole
         island exactly as before. Usually written from a /pick/<slug> submission. -- */
@@ -314,6 +316,7 @@ export interface PropertyContent {
   apartments: Apartment[]
   reviews?: ReviewLink[]
   demo?: boolean
+  ownerApp?: boolean
   hostFirst?: boolean
   hiddenSections?: OptionalSection[]
   restaurants: PlaceCard[]
@@ -406,6 +409,7 @@ export function resolveFrom(slug: string, property: Property): PropertyContent {
     apartments: property.apartments,
     reviews: property.reviews,
     demo: property.demo,
+    ownerApp: property.ownerApp,
     hostFirst: property.hostFirst,
     hiddenSections: property.hiddenSections,
     restaurants: customise(island.restaurants, extra?.restaurants),

@@ -16,7 +16,7 @@ export function Preview({ id }: { id: string }) {
       .getProperty(id)
       .then((r) => {
         if (!islands[r.data.island]) throw new Error('unknown island')
-        setContent(resolveFrom(r.slug, r.data))
+        setContent(resolveFrom(r.slug, { ...r.data, ownerApp: true }))
       })
       .catch(() => setError(true))
   }, [id])

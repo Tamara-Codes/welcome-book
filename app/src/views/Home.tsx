@@ -59,12 +59,15 @@ export function Home() {
         <h2 className="font-display text-3xl font-bold leading-tight drop-shadow-sm">{property.name}</h2>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-sea-50">{tc(property.tagline)}</p>
 
-        <div className="mt-5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-sm">
-          <p className="max-w-prose text-sm leading-relaxed text-white/90">
-            <span className="font-bold text-white">{t('home.welcome')} </span>
-            {property.intro ? tc(property.intro) : t('home.intro')}
-          </p>
-        </div>
+        {/* Guides built in the owner app show only the owner's own welcome message above. */}
+        {(!content.ownerApp || property.intro) && (
+          <div className="mt-5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-sm">
+            <p className="max-w-prose text-sm leading-relaxed text-white/90">
+              <span className="font-bold text-white">{t('home.welcome')} </span>
+              {property.intro ? tc(property.intro) : t('home.intro')}
+            </p>
+          </div>
+        )}
       </section>
 
       <Weather />

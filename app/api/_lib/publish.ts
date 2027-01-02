@@ -49,7 +49,7 @@ async function write(snapshot: GuideSnapshot): Promise<string> {
 
 /** Make a guide public (or update it). Returns the file's public URL. */
 export function publishGuide(slug: string, property: unknown): Promise<string> {
-  return write({ v: 1, slug, status: 'live', publishedAt: new Date().toISOString(), property })
+  return write({ v: 1, slug, status: 'live', publishedAt: new Date().toISOString(), property: { ...(property as object), ownerApp: true } })
 }
 
 /** Take a guide offline: guests see "unavailable, contact your host". */

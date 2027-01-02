@@ -452,6 +452,8 @@ function Sections({ data, edit, page, source }: EditProps & { page: number }) {
   const excluded = useMemo(() => new Set(data.exclude ?? []), [data.exclude])
   const hidden = new Set(data.hiddenSections ?? [])
   const key = SECTION_PAGES[page]
+  /** Guest-guide text in the owner's language, falling back to English like the guest page does. */
+  const u = (k: string) => ui[lang][k as UIKey] ?? ui.en[k as UIKey] ?? k
 
   const cards: CardView[] = !island || key === 'ferry'
     ? []
@@ -509,7 +511,22 @@ function Sections({ data, edit, page, source }: EditProps & { page: number }) {
         )}
       </div>
       {page === 0 && <p className="text-sm text-slate-600">{t('sectionsLead')}</p>}
-      {key === 'ferry' && <p className="text-sm text-slate-600">{t('ferryNote')}</p>}
+      {key === 'ferry' && island && on && (
+        <article className="max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 className="font-display text-lg font-bold text-sea-800">{u('ferry.title')}</h3>
+          <p className="text-sm text-slate-500">{island.arrival ? tx(island.arrival.subtitle, lang) : u('ferry.subtitle')}</p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">{island.arrival ? tx(island.arrival.description, lang) : u('ferry.description')}</p>
+          <div className="mt-4 space-y-2">
+            {island.arrivalLinks.map((l) => (
+              <a key={l.id} href={l.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-ink hover:bg-sea-50">
+                <span className="flex items-center gap-2"><Icon name={l.icon ?? 'ferry'} className="h-5 w-5 text-sea-500" />{l.label ? tx(l.label, lang) : u(l.labelKey as UIKey)}</span>
+                <span aria-hidden>↗</span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-4 rounded-xl bg-shell-100 px-4 py-3 text-xs leading-relaxed text-slate-600">{island.arrival?.note ? tx(island.arrival.note, lang) : u('ferry.checkNote')}</p>
+        </article>
+      )}
 
       {on && key !== 'ferry' && <OwnPlaces section={key as OwnSection} data={data} edit={edit} source={source} />}
       {on && cards.length > 0 && (

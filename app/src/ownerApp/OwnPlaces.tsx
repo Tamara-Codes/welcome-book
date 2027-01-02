@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Contact, PlaceCard, Property } from '../data/content'
+import { islands, type Contact, type PlaceCard, type Property } from '../data/content'
 import type { Lang, Localized } from '../i18n/types'
 import { ui, type UIKey } from '../i18n/ui'
 import { mapsHref } from '../lib/links'
@@ -10,12 +10,17 @@ import { ownerLang, t } from './i18n'
 /** Sections where owners can add their own places. */
 export type OwnSection = 'restaurants' | 'beaches' | 'activities' | 'shops' | 'contacts'
 
-/** Place types an owner can pick per section (beaches have none). */
-const CATEGORIES: Record<Exclude<OwnSection, 'contacts' | 'beaches'>, string[]> = {
-  restaurants: ['restaurant', 'barCafe'],
-  activities: ['bikeRental', 'scooterRental', 'waterRental', 'boatRental', 'diving', 'excursion'],
-  shops: ['supermarket', 'grocery', 'bakery', 'butcher', 'crafts'],
-}
+/** Place types an owner can pick per section: exactly the types the towns' own cards use
+ *  (most common first), so owners see e.g. playground, petrol station and EV charging too. */
+const CATEGORIES = (() => {
+  const out: Record<'restaurants' | 'activities' | 'shops', string[]> = { restaurants: [], activities: [], shops: [] }
+  for (const key of Object.keys(out) as (keyof typeof out)[]) {
+    const count = new Map<string, number>()
+    for (const island of Object.values(islands)) for (const c of island[key]) count.set(c.category, (count.get(c.category) ?? 0) + 1)
+    out[key] = [...count.entries()].sort((x, y) => y[1] - x[1]).map(([c]) => c)
+  }
+  return out
+})()
 
 type Draft = { id: string | null; name: string; category: string; description: string; maps: string; phone: string }
 

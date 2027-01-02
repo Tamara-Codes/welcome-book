@@ -31,12 +31,16 @@ export function NewGuide() {
   const [slugEdited, setSlugEdited] = useState(false)
   const [slugState, setSlugState] = useState<'ok' | 'taken' | 'invalid' | 'checking' | null>(null)
   const [apartments, setApartments] = useState(1)
+  const [takenSuggestion, setTakenSuggestion] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const timer = useRef<number>()
 
+  // When the address from the name is taken, the next free one is used automatically.
+  const [suggested, setSuggested] = useState<{ for: string; slug: string } | null>(null)
   // The address follows the name on every keystroke until the owner edits it.
-  const effectiveSlug = slugEdited ? slug : slugify(name)
+  const base = slugify(name)
+  const effectiveSlug = slugEdited ? slug : suggested?.for === base ? suggested.slug : base
   // Availability: checked shortly after typing stops.
   useEffect(() => {
     window.clearTimeout(timer.current)
@@ -46,6 +50,13 @@ export function NewGuide() {
     timer.current = window.setTimeout(async () => {
       try {
         const r = await api.checkSlug({ slug: effectiveSlug })
+        if (r.ok === false && r.reason === 'taken' && r.suggestion) {
+          if (!slugEdited) {
+            setSuggested({ for: base, slug: r.suggestion }) // switch to the free address
+            return
+          }
+          setTakenSuggestion(r.suggestion)
+        } else setTakenSuggestion(null)
         setSlugState(r.ok ? 'ok' : (r.reason ?? 'invalid'))
       } catch {
         setSlugState(null)
@@ -70,9 +81,21 @@ export function NewGuide() {
 
   const host = SITE_URL.replace(/^https?:\/\//, '')
   const slugHelp =
-    slugState === 'taken' ? <span className="text-red-600">{t('slugTaken')}</span>
+    slugState === 'taken' ? (
+      <span className="text-red-600">
+        {t('slugTaken')}
+        {takenSuggestion && (
+          <>
+            {' '}
+            <button type="button" className="font-semibold underline" onClick={() => { setSlug(takenSuggestion); setSlugEdited(true) }}>
+              {t('slugUse')} {takenSuggestion}
+            </button>
+          </>
+        )}
+      </span>
+    )
     : slugState === 'invalid' ? <span className="text-red-600">{t('slugInvalid')}</span>
-    : slugState === 'ok' ? <span className="text-emerald-700">✓ {t('slugOk')}</span>
+    : slugState === 'ok' ? <span className="text-emerald-700">✓ {suggested && !slugEdited && suggested.for === base && suggested.slug === effectiveSlug ? t('slugAuto') : t('slugOk')}</span>
     : slugState === 'checking' ? <span className="text-slate-400">{t('slugChecking')}</span>
     : null
 

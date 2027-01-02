@@ -70,7 +70,7 @@ export const api = {
   requestCard: (id: string, quantity: number, delivery: string) =>
     call<{ cardStatus: string }>('owner/card', { method: 'POST', body: JSON.stringify({ id, quantity, delivery }) }),
   checkSlug: (q: { slug?: string; name?: string }) =>
-    call<{ slug: string; ok: boolean; reason?: 'invalid' | 'taken' }>(
+    call<{ slug: string; ok: boolean; reason?: 'invalid' | 'taken'; suggestion?: string }>(
       `owner/slug?${new URLSearchParams(q as Record<string, string>).toString()}`,
     ),
 }

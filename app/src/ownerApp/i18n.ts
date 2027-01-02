@@ -79,6 +79,8 @@ const strings = {
     en: 'Lowercase letters, numbers and dashes only (3–40 characters).',
   },
   slugChecking: { hr: 'Provjeravam…', en: 'Checking…' },
+  slugUse: { hr: 'Koristi', en: 'Use' },
+  slugAuto: { hr: 'Ta je adresa bila zauzeta, pa smo Vam dali slobodnu. Možete je promijeniti.', en: 'That address was taken, so we picked a free one. You can change it.' },
   slugOk: { hr: 'Adresa je slobodna.', en: 'Address is available.' },
   create: { hr: 'Dalje →', en: 'Next →' },
   loading: { hr: 'Učitavanje…', en: 'Loading…' },

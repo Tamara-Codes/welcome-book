@@ -39,3 +39,13 @@ export async function checkSlug(slug: string): Promise<SlugCheck> {
   const rows = await db.select({ id: schema.property.id }).from(schema.property).where(eq(schema.property.slug, slug)).limit(1)
   return rows.length ? { ok: false, reason: 'taken' } : { ok: true }
 }
+
+/** The first free address like `base`, `base-2`, `base-3`… (for when a name is already taken). */
+export async function suggestSlug(base: string): Promise<string | null> {
+  for (let n = 2; n <= 60; n++) {
+    const suffix = `-${n}`
+    const candidate = `${base.slice(0, 40 - suffix.length).replace(/-+$/g, '')}${suffix}`
+    if ((await checkSlug(candidate)).ok) return candidate
+  }
+  return null
+}

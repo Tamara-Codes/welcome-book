@@ -12,22 +12,25 @@ export type OwnSection = 'restaurants' | 'beaches' | 'activities' | 'shops' | 'c
 
 /** Place types an owner can pick per section (beaches have none). */
 const CATEGORIES: Record<Exclude<OwnSection, 'contacts' | 'beaches'>, string[]> = {
-  restaurants: ['restaurant', 'pizzeria', 'barCafe', 'seafood', 'konoba'],
+  restaurants: ['restaurant', 'barCafe'],
   activities: ['bikeRental', 'scooterRental', 'waterRental', 'boatRental', 'diving', 'excursion'],
   shops: ['supermarket', 'grocery', 'bakery', 'butcher', 'crafts'],
 }
 
-type Draft = { id: string | null; name: string; category: string; description: string; price: string; maps: string; phone: string }
+type Draft = { id: string | null; name: string; category: string; description: string; maps: string; phone: string }
 
 const emptyDraft = (section: OwnSection): Draft => ({
   id: null,
   name: '',
   category: section === 'beaches' ? 'barCafe' : section === 'contacts' ? '' : CATEGORIES[section][0],
   description: '',
-  price: '',
   maps: '',
   phone: '',
 })
+
+/** Only Google Maps links are accepted (full link, share link or short link). */
+const GOOGLE_MAPS = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|g\.page)(\/|\?|$)/i
+const isMapsLink = (v: string) => GOOGLE_MAPS.test(v.trim())
 
 const newId = () => `own-${Math.random().toString(36).slice(2, 9)}`
 const catLabel = (c: string) => ui[ownerLang === 'en' ? 'en' : 'hr'][`cat.${c}` as UIKey] ?? c
@@ -52,14 +55,13 @@ export function OwnPlaces({ section, data, edit, source }: { section: OwnSection
       name: isContact ? String(contact.label ?? '') : typeof place.name === 'string' ? place.name : (place.name[source] ?? ''),
       category: isContact ? '' : place.category,
       description: isContact ? '' : (place.description?.[source] ?? ''),
-      price: isContact ? '' : (place.price?.[source] ?? ''),
       maps: item.maps ?? '',
       phone: item.phone ?? '',
     })
   }
 
   function save() {
-    if (!form || form.name.trim().length < 2) return
+    if (!form || !formOk) return
     const maps = form.maps.trim()
     const old = list.find((x) => x.id === form.id)
     let item: PlaceCard | Contact
@@ -75,14 +77,15 @@ export function OwnPlaces({ section, data, edit, source }: { section: OwnSection
         category: form.category,
         gradient: '',
         description: same(oldPlace?.description, form.description),
-        price: form.price.trim() ? same(oldPlace?.price, form.price) : undefined,
-        maps: maps || undefined,
+        maps,
       }
     }
     put(old ? list.map((x) => (x.id === item.id ? item : x)) : [...list, item])
     setForm(null)
   }
 
+  const mapsOk = isMapsLink(form?.maps ?? '')
+  const formOk = !!form && form.name.trim().length >= 2 && (isContact ? (!form.maps.trim() || mapsOk) : mapsOk && form.description.trim().length > 0)
   const title = (x: PlaceCard | Contact) => (isContact ? String((x as Contact).label ?? '') : typeof (x as PlaceCard).name === 'string' ? ((x as PlaceCard).name as string) : ((x as PlaceCard).name as Localized)[source] ?? '')
 
   return (
@@ -102,7 +105,6 @@ export function OwnPlaces({ section, data, edit, source }: { section: OwnSection
                 <span className="shrink-0 rounded-full bg-sea-100 px-2 py-0.5 text-[11px] font-semibold text-sea-700">{t('yours')}</span>
               </div>
               {!isContact && p.description?.[source] && <p className="mt-3 text-sm leading-relaxed text-slate-600">{p.description[source]}</p>}
-              {!isContact && p.price?.[source] && <p className="mt-2 text-xs font-semibold text-sea-700">{p.price[source]}</p>}
               {isContact && x.phone && <p className="mt-2 text-sm text-slate-600">{x.phone}</p>}
               {x.maps && (
                 <a href={mapsHref(x.maps)} target="_blank" rel="noreferrer" className="mt-2 text-xs font-semibold text-sea-700 hover:underline">📍 {t('onMap')}</a>
@@ -131,21 +133,17 @@ export function OwnPlaces({ section, data, edit, source }: { section: OwnSection
               <textarea className="input" rows={3} maxLength={600} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </Field>
           )}
-          {!isContact && (
-            <Field label={t('ownPrice')} help={t('optional')}>
-              <input className="input" maxLength={80} value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
-            </Field>
-          )}
           {isContact && (
             <Field label={t('ownPhone')}>
               <input className="input" type="tel" maxLength={40} placeholder="+385 91 123 4567" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             </Field>
           )}
-          <Field label={t('ownMaps')} help={t('ownMapsHelp')}>
-            <input className="input" maxLength={300} value={form.maps} onChange={(e) => setForm({ ...form, maps: e.target.value })} />
+          <Field label={t('ownMaps')} help={t(isContact ? 'optional' : 'ownMapsHelp')}>
+            <input className="input" type="url" maxLength={500} placeholder="https://maps.app.goo.gl/…" value={form.maps} onChange={(e) => setForm({ ...form, maps: e.target.value })} />
           </Field>
+          {form.maps.trim() && !mapsOk && <p className="-mt-2 text-sm text-red-600">{t('ownMapsInvalid')}</p>}
           <div className="flex gap-2">
-            <button type="button" className="btn-primary" disabled={form.name.trim().length < 2} onClick={save}>{t('ownSave')}</button>
+            <button type="button" className="btn-primary" disabled={!formOk} onClick={save}>{t('ownSave')}</button>
             <button type="button" className="btn-sand" onClick={() => setForm(null)}>{t('cancel')}</button>
           </div>
         </div>

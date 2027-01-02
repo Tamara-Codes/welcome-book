@@ -20,21 +20,23 @@ const httpUrl = z
   .refine((u) => /^https:\/\//i.test(u) || /^http:\/\//i.test(u), 'must be an http(s) link')
 const time = z.string().trim().regex(/^([01]?\d|2[0-3]):[0-5]\d$/).or(z.literal(''))
 
-const mapsText = text(300).refine((v) => !/^[a-z][a-z0-9+.-]*:/i.test(v) || /^https?:\/\//i.test(v), 'must be an address or an http(s) link')
+/** A link to Google Maps (full link, share link or goo.gl short link). */
+const GOOGLE_MAPS = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|g\.page)(\/|\?|$)/i
+// The owner app only accepts Google Maps links; plain addresses saved earlier still pass.
+const mapsLink = text(500).refine((v) => GOOGLE_MAPS.test(v) || !/^[a-z][a-z0-9+.-]*:/i.test(v), 'must be a Google Maps link')
 const ownPlace = z.object({
   id: text(40).min(1),
   name: text(80).min(2),
   category: text(30),
   description: localized(600),
-  price: localized(80).optional(),
-  maps: mapsText.optional(),
+  maps: mapsLink.optional(),
 })
 const ownContact = z.object({
   id: text(40).min(1),
   labelKey: text(40),
   label: text(80).min(2),
   phone: text(40).optional(),
-  maps: mapsText.optional(),
+  maps: mapsLink.optional(),
   icon: z.literal('phone'),
 })
 

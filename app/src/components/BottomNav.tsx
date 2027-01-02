@@ -1,7 +1,6 @@
 import { useLang } from '../i18n/LanguageContext'
 import { useNav, type View } from '../navigation'
 import type { UIKey } from '../i18n/ui'
-import { useProperty } from '../property'
 import { Icon, type IconName } from './Icon'
 
 interface NavItem {
@@ -15,7 +14,6 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { view: 'home', labelKey: 'nav.home', icon: 'home' },
   { view: 'info', labelKey: 'nav.info', icon: 'info' },
-  { view: 'apartments', labelKey: 'nav.prices', icon: 'bed' },
   { view: 'explore', labelKey: 'nav.explore', icon: 'compass', related: ['restaurants', 'beaches', 'activities', 'ferry'] },
   { view: 'contacts', labelKey: 'nav.contacts', icon: 'phone' },
 ]
@@ -24,11 +22,7 @@ const NAV_ITEMS: NavItem[] = [
 export function BottomNav() {
   const { view, go } = useNav()
   const { t } = useLang()
-  const { apartments } = useProperty()
-
-  // Hide the Prices/Apartments tab for properties with no apartments listed
-  // (e.g. owners who opt out of showing prices).
-  const items = NAV_ITEMS.filter((item) => item.view !== 'apartments' || apartments.length > 0)
+  const items = NAV_ITEMS
 
   return (
     <nav

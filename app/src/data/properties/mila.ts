@@ -141,87 +141,9 @@ export const mila: Property = {
     ] as Localized[],
   },
 
-  /* ---------- Apartments & prices ---------- */
-  apartments: [
-    {
-      id: 'lavanda',
-      name: 'Lavanda',
-      capacity: 2,
-      bedrooms: 1,
-      amenities: ['wifi', 'ac', 'seaView', 'terrace', 'kitchen', 'parking', 'tv'],
-      description: {
-        en: 'A cosy apartment for two with a sunny terrace and a lovely view over the bay — perfect for couples.',
-        hr: 'Ugodan apartman za dvoje sa sunčanom terasom i prekrasnim pogledom na uvalu — savršen za parove.',
-        de: 'Ein gemütliches Apartment für zwei mit sonniger Terrasse und schönem Blick über die Bucht — ideal für Paare.',
-        hu: 'Egy hangulatos apartman két fő számára, napos terasszal és gyönyörű kilátással az öbölre — tökéletes pároknak.',
-        sk: 'Útulný apartmán pre dvoch so slnečnou terasou a nádherným výhľadom na zátoku — ideálny pre páry.',
-        it: 'Un accogliente appartamento per due con una terrazza soleggiata e una splendida vista sulla baia — perfetto per le coppie.',
-        sl: 'Prijeten apartma za dve osebi s sončno teraso in čudovitim razgledom na zaliv — popoln za pare.',
-        pl: 'Przytulny apartament dla dwojga ze słonecznym tarasem i pięknym widokiem na zatokę — idealny dla par.',
-        cs: 'Útulný apartmán pro dva se slunnou terasou a nádherným výhledem na zátoku — ideální pro páry.',
-      },
-      prices: [
-        { season: 'mayJune', pricePerNight: 75 },
-        { season: 'julyAugust', pricePerNight: 115 },
-        { season: 'september', pricePerNight: 85 },
-      ],
-      cleaningFee: 40,
-      image: '/properties/mila/apartment-a.png',
-      gradient: 'from-sea-300 to-sea-500',
-    },
-    {
-      id: 'maslina',
-      name: 'Maslina',
-      capacity: 4,
-      bedrooms: 2,
-      amenities: ['wifi', 'ac', 'terrace', 'kitchen', 'parking', 'tv', 'washingMachine'],
-      description: {
-        en: 'A comfortable two-bedroom apartment for families or small groups, with a fully equipped kitchen and a shaded terrace.',
-        hr: 'Udoban apartman s dvije spavaće sobe za obitelji ili manje grupe, s potpuno opremljenom kuhinjom i natkrivenom terasom.',
-        de: 'Ein komfortables Apartment mit zwei Schlafzimmern für Familien oder kleine Gruppen, mit voll ausgestatteter Küche und schattiger Terrasse.',
-        hu: 'Kényelmes, két hálószobás apartman családok vagy kisebb csoportok számára, teljesen felszerelt konyhával és árnyékos terasszal.',
-        sk: 'Pohodlný apartmán s dvomi spálňami pre rodiny alebo menšie skupiny, s plne vybavenou kuchyňou a zatienenou terasou.',
-        it: 'Un comodo appartamento con due camere da letto per famiglie o piccoli gruppi, con cucina completamente attrezzata e terrazza ombreggiata.',
-        sl: 'Udoben apartma z dvema spalnicama za družine ali manjše skupine, s popolnoma opremljeno kuhinjo in senčno teraso.',
-        pl: 'Komfortowy apartament z dwiema sypialniami dla rodzin lub małych grup, z w pełni wyposażoną kuchnią i zacienionym tarasem.',
-        cs: 'Pohodlný apartmán se dvěma ložnicemi pro rodiny nebo menší skupiny, s plně vybavenou kuchyní a zastíněnou terasou.',
-      },
-      prices: [
-        { season: 'mayJune', pricePerNight: 85 },
-        { season: 'julyAugust', pricePerNight: 135 },
-        { season: 'september', pricePerNight: 95 },
-      ],
-      cleaningFee: 45,
-      image: '/properties/mila/apartment-b.png',
-      gradient: 'from-sea-400 to-sea-600',
-    },
-    {
-      id: 'more',
-      name: 'More',
-      capacity: 6,
-      bedrooms: 3,
-      amenities: ['wifi', 'ac', 'seaView', 'balcony', 'kitchen', 'parking', 'tv', 'washingMachine', 'dishwasher'],
-      description: {
-        en: 'Our largest apartment with three bedrooms and a balcony overlooking the sea — plenty of space for the whole family.',
-        hr: 'Naš najveći apartman s tri spavaće sobe i balkonom s pogledom na more — dovoljno prostora za cijelu obitelj.',
-        de: 'Unser größtes Apartment mit drei Schlafzimmern und Balkon mit Meerblick — viel Platz für die ganze Familie.',
-        hu: 'Legnagyobb apartmanunk három hálószobával és tengerre néző erkéllyel — bőséges hely az egész családnak.',
-        sk: 'Náš najväčší apartmán s tromi spálňami a balkónom s výhľadom na more — dostatok priestoru pre celú rodinu.',
-        it: 'Il nostro appartamento più grande con tre camere da letto e un balcone affacciato sul mare — tanto spazio per tutta la famiglia.',
-        sl: 'Naš največji apartma s tremi spalnicami in balkonom s pogledom na morje — dovolj prostora za vso družino.',
-        pl: 'Nasz największy apartament z trzema sypialniami i balkonem z widokiem na morze — mnóstwo miejsca dla całej rodziny.',
-        cs: 'Náš největší apartmán se třemi ložnicemi a balkonem s výhledem na moře — dostatek prostoru pro celou rodinu.',
-      },
-      prices: [
-        { season: 'mayJune', pricePerNight: 105 },
-        { season: 'julyAugust', pricePerNight: 165 },
-        { season: 'september', pricePerNight: 125 },
-      ],
-      cleaningFee: 50,
-      image: '/properties/mila/apartment-c.png',
-      gradient: 'from-sea-500 to-sea-700',
-    },
-  ],
+  /* No apartments list in the demo: guests are already on site, so the
+   *  Apartments tab and its photos are hidden (empty list hides them). */
+  apartments: [],
 
   /* ---------- Review links ----------
      Shown as a gentle "leave a review" reminder on the home screen. Replace

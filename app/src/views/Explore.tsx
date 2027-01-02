@@ -3,6 +3,7 @@ import { useNav, type View } from '../navigation'
 import { SectionHeader } from '../components/SectionHeader'
 import { Icon, type IconName } from '../components/Icon'
 import type { UIKey } from '../i18n/ui'
+import { isViewShown, useProperty } from '../property'
 
 interface ExploreItem {
   view: View
@@ -23,12 +24,13 @@ const ITEMS: ExploreItem[] = [
 export function Explore() {
   const { t } = useLang()
   const { go } = useNav()
+  const content = useProperty()
 
   return (
     <div>
       <SectionHeader icon="compass" title={t('explore.title')} subtitle={t('explore.subtitle')} />
       <div className="space-y-3">
-        {ITEMS.map((item) => (
+        {ITEMS.filter((item) => isViewShown(content, item.view)).map((item) => (
           <button
             key={item.view}
             type="button"

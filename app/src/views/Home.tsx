@@ -1,8 +1,9 @@
 import { useLang } from '../i18n/LanguageContext'
 import { useNav, type View } from '../navigation'
 import type { UIKey } from '../i18n/ui'
-import { useProperty } from '../property'
+import { isViewShown, useProperty } from '../property'
 import { Icon, type IconName } from '../components/Icon'
+import { Weather } from '../components/Weather'
 
 interface QuickButton {
   view: View
@@ -15,7 +16,6 @@ interface QuickButton {
 const QUICK_BUTTONS: QuickButton[] = [
   { view: 'info', labelKey: 'quick.wifi', icon: 'wifi', section: 'info-wifi' },
   { view: 'info', labelKey: 'quick.houseRules', icon: 'rules', section: 'info-houseRules' },
-  { view: 'apartments', labelKey: 'quick.prices', icon: 'bed' },
   { view: 'beaches', labelKey: 'quick.beaches', icon: 'beach' },
   { view: 'restaurants', labelKey: 'quick.restaurants', icon: 'restaurant' },
   { view: 'activities', labelKey: 'quick.activities', icon: 'bike' },
@@ -27,10 +27,11 @@ const QUICK_BUTTONS: QuickButton[] = [
 export function Home() {
   const { t, tc } = useLang()
   const { go } = useNav()
-  const { property, reviews, apartments } = useProperty()
+  const content = useProperty()
+  const { property, reviews } = content
 
-  // Drop the "Prices" tile for properties with no apartments listed.
-  const quickButtons = QUICK_BUTTONS.filter((b) => b.view !== 'apartments' || apartments.length > 0)
+  // Drop tiles for sections the owner switched off.
+  const quickButtons = QUICK_BUTTONS.filter((b) => isViewShown(content, b.view))
 
   function open(b: QuickButton) {
     // If the tile targets a specific section, scroll to it once the view renders
@@ -58,13 +59,18 @@ export function Home() {
         <h2 className="font-display text-3xl font-bold leading-tight drop-shadow-sm">{property.name}</h2>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-sea-50">{tc(property.tagline)}</p>
 
-        <div className="mt-5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-sm">
-          <p className="max-w-prose text-sm leading-relaxed text-white/90">
-            <span className="font-bold text-white">{t('home.welcome')} </span>
-            {property.intro ? tc(property.intro) : t('home.intro')}
-          </p>
-        </div>
+        {/* Guides built in the owner app show only the owner's own welcome message above. */}
+        {(!content.ownerApp || property.intro) && (
+          <div className="mt-5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-sm">
+            <p className="max-w-prose text-sm leading-relaxed text-white/90">
+              <span className="font-bold text-white">{t('home.welcome')} </span>
+              {property.intro ? tc(property.intro) : t('home.intro')}
+            </p>
+          </div>
+        )}
       </section>
+
+      <Weather />
 
       {/* Quick access grid */}
       <h3 className="mb-3 mt-7 px-1 font-display text-lg font-bold text-sea-800">{t('home.quickAccess')}</h3>

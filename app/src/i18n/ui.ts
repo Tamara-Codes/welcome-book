@@ -33,6 +33,7 @@ const en = {
   'home.welcome': 'Welcome!',
   'home.intro':
     'We are glad to have you. Everything you need for a relaxed stay in Njivice is right here.',
+  'home.weather': 'Weather',
   'home.quickAccess': 'Quick access',
   'home.exploreTitle': 'Discover the islands',
   'home.review.title': 'Enjoyed your stay?',
@@ -210,6 +211,7 @@ const hr: Partial<Record<UIKey, string>> = {
   'home.welcome': 'Dobrodošli!',
   'home.intro':
     'Drago nam je što ste kod nas. Sve što vam treba za opušten boravak u Njivicama nalazi se ovdje.',
+  'home.weather': 'Vrijeme',
   'home.quickAccess': 'Brzi pristup',
   'home.exploreTitle': 'Otkrijte otoke',
   'home.review.title': 'Je li vam se svidio boravak?',
@@ -357,6 +359,7 @@ const de: Partial<Record<UIKey, string>> = {
   'home.welcome': 'Herzlich willkommen!',
   'home.intro':
     'Schön, dass Sie da sind. Alles für einen entspannten Aufenthalt in Njivice finden Sie hier.',
+  'home.weather': 'Wetter',
   'home.quickAccess': 'Schnellzugriff',
   'home.exploreTitle': 'Entdecken Sie die Inseln',
   'home.review.title': 'Hat Ihnen Ihr Aufenthalt gefallen?',
@@ -504,6 +507,7 @@ const it: Partial<Record<UIKey, string>> = {
   'home.welcome': 'Benvenuti!',
   'home.intro':
     'Siamo felici di avervi qui. Tutto ciò che serve per un soggiorno rilassante a Njivice è qui.',
+  'home.weather': 'Meteo',
   'home.quickAccess': 'Accesso rapido',
   'home.exploreTitle': 'Scopri le isole',
   'home.review.title': 'Vi è piaciuto il soggiorno?',
@@ -651,6 +655,7 @@ const sl: Partial<Record<UIKey, string>> = {
   'home.welcome': 'Dobrodošli!',
   'home.intro':
     'Veseli smo, da ste pri nas. Vse za sproščen oddih v Njivicah je tukaj.',
+  'home.weather': 'Vreme',
   'home.quickAccess': 'Hitri dostop',
   'home.exploreTitle': 'Odkrijte otoke',
   'home.review.title': 'Vam je bilo pri nas lepo?',
@@ -798,6 +803,7 @@ const pl: Partial<Record<UIKey, string>> = {
   'home.welcome': 'Witamy!',
   'home.intro':
     'Cieszymy się, że jesteście. Wszystko, czego potrzebujecie na spokojny pobyt w Njivicach, jest tutaj.',
+  'home.weather': 'Pogoda',
   'home.quickAccess': 'Szybki dostęp',
   'home.exploreTitle': 'Odkryj wyspy',
   'home.review.title': 'Podobał się pobyt?',
@@ -945,6 +951,7 @@ const cs: Partial<Record<UIKey, string>> = {
   'home.welcome': 'Vítejte!',
   'home.intro':
     'Jsme rádi, že jste u nás. Vše pro klidný pobyt v Njivicích najdete zde.',
+  'home.weather': 'Počasí',
   'home.quickAccess': 'Rychlý přístup',
   'home.exploreTitle': 'Objevte ostrovy',
   'home.review.title': 'Líbil se vám pobyt?',
@@ -1092,6 +1099,7 @@ const hu: Partial<Record<UIKey, string>> = {
   'home.welcome': 'Üdvözöljük!',
   'home.intro':
     'Örülünk, hogy nálunk vannak. Minden, amire szüksége van egy kellemes njivicei tartózkodáshoz, itt megtalálható.',
+  'home.weather': 'Időjárás',
   'home.quickAccess': 'Gyors elérés',
   'home.exploreTitle': 'Fedezze fel a szigeteket',
   'home.review.title': 'Jól érezte magát nálunk?',
@@ -1239,6 +1247,7 @@ const sk: Partial<Record<UIKey, string>> = {
   'home.welcome': 'Vitajte!',
   'home.intro':
     'Sme radi, že ste u nás. Všetko, čo potrebujete na pokojný pobyt v Njiviciach, nájdete tu.',
+  'home.weather': 'Počasie',
   'home.quickAccess': 'Rýchly prístup',
   'home.exploreTitle': 'Objavte ostrovy',
   'home.review.title': 'Páčil sa vám pobyt?',

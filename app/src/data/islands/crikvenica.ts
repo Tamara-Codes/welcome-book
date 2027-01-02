@@ -23,6 +23,8 @@ import type { IslandContent } from '../content'
 
 export const crikvenica: IslandContent = {
   name: 'Crikvenica Riviera',
+  /** Where the weather forecast is taken from. */
+  coords: { lat: 45.177, lon: 14.692 },
 
   /* ---------- Restaurants & bars ---------- */
   restaurants: [

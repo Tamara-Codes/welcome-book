@@ -40,7 +40,7 @@
 
   /* Big, thumb-friendly action button */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold text-sm px-4 py-3 transition-transform active:scale-[0.97] select-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold text-sm px-4 py-3 transition-transform active:scale-[0.97] select-none disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
   }
 
   .btn-primary {
@@ -56,6 +56,25 @@
   }
 
   /* Warm amber CTA, used on the owner-facing landing page. */
+  .btn-ink {
+    @apply btn rounded-full bg-ink text-white shadow-[0_12px_24px_-12px_rgba(12,74,110,0.6)] hover:bg-ink-700;
+  }
+  /* Owner app (/app, /admin): landing-page look instead of the guest guide's sand tones. */
+  .owner-app .card {
+    @apply border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(12,74,110,0.18)];
+  }
+  .owner-app .input {
+    @apply border-slate-200 shadow-sm focus:border-sea-500 focus:ring-sea-100;
+  }
+  .owner-app .btn-primary {
+    @apply rounded-full bg-ink text-white hover:bg-ink-700;
+  }
+  .owner-app .btn-sand {
+    @apply rounded-full bg-shell-100 text-ink hover:bg-shell-200;
+  }
+  .owner-app .section-title {
+    @apply font-fraunces font-medium tracking-tight text-ink;
+  }
   .btn-accent {
     @apply btn bg-amber-500 text-white shadow-sm hover:bg-amber-600;
   }
@@ -112,6 +131,7 @@
     transform: none;
   }
 
+
   /* Slow drift for the hero photo — adds quiet life without distraction */
   .lp-kenburns {
     animation: lp-kenburns 24s ease-in-out infinite alternate;
@@ -142,4 +162,9 @@
       animation: none !important;
     }
   }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
 }

@@ -50,7 +50,11 @@ export function Editor({ id }: { id: string }) {
   const [row, setRow] = useState<OwnerPropertyDetail | null>(null)
   const [data, setData] = useState<Property | null>(null)
   const [source, setSource] = useState<Lang>('hr')
-  const [step, setStep] = useState<Step>('welcome')
+  const [step, setStep] = useState<Step>(() => {
+    // Coming back from saving the guide to an account: resume where the owner was.
+    const saved = sessionStorage.getItem(`wb-step-${id}`)
+    return STEPS.some((x) => x.key === saved) ? (saved as Step) : 'welcome'
+  })
   const [sectionPage, setSectionPage] = useState(0)
   const [apartments, setApartments] = useState(1)
   const [boxNow, setBoxNow] = useState('')
@@ -77,6 +81,10 @@ export function Editor({ id }: { id: string }) {
       })
       .catch(() => setMissing(true))
   }, [id])
+
+  useEffect(() => {
+    sessionStorage.setItem(`wb-step-${id}`, step)
+  }, [id, step])
 
   /** Re-read status after payment (keeps unsaved edits out of it). */
   const refresh = useCallback(async () => {

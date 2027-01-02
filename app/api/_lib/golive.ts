@@ -47,14 +47,36 @@ async function emailOwner(row: Row, data: Record<string, unknown>): Promise<void
   const name = (data.property as { name?: string })?.name ?? row.slug
   const guide = `${site}/${row.slug}`
   const app = `${site}/app/guide/${row.id}`
-  const magnets = row.cardStatus === 'none' && row.cardDelivery ? '\nVaš besplatni QR magnet šaljemo na odabrani BOX NOW paketomat.\n' : ''
+  const magnets = row.cardDelivery
+    ? `\nNa BOX NOW paketomat ${row.cardDelivery} šaljemo Vam ${magnetCount(row.cardQuantity || 1)}. Zalijepite ${(row.cardQuantity || 1) === 1 ? 'ga na hladnjak' : 'po jedan na hladnjak u svakom apartmanu'}, a gosti ga samo skeniraju mobitelom.\n`
+    : ''
   await sendEmail(
     owner.email,
     `Vaš vodič je objavljen: ${name}`,
-    `Hvala na uplati! Vaš vodič "${name}" je objavljen.
+    `Pozdrav!
 
-Vodič za goste: ${guide}
-Uredite vodič i preuzmite QR kod za ispis: ${app}
-${magnets}`,
+Hvala Vam na povjerenju. Vaš vodič "${name}" od sada je dostupan gostima.
+
+Vodič za goste:
+${guide}
+
+Uređivanje vodiča i QR kod za ispis:
+${app}
+${magnets}
+Ako imate bilo kakvih pitanja, tu smo. Pišite nam na hello@welcomebook.eu.
+
+Želimo Vam uspješnu sezonu i zadovoljne goste!
+
+Vaš Welcome Book tim
+`,
   )
+}
+
+/** Croatian plural for "n free QR magnets". */
+function magnetCount(n: number): string {
+  const ones = n % 10
+  const teen = n % 100 >= 11 && n % 100 <= 14
+  if (ones === 1 && !teen) return `${n} besplatni QR magnet`
+  if (ones >= 2 && ones <= 4 && !teen) return `${n} besplatna QR magneta`
+  return `${n} besplatnih QR magneta`
 }

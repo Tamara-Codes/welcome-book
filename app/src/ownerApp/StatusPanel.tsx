@@ -91,8 +91,12 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
     return (
       <div className="card mt-4 space-y-3 p-5">
         <h2 className="font-display text-lg font-bold text-sea-800">{t('payTitle')}</h2>
-        <p className="text-sm text-slate-600">{t('payLead')}</p>
-        <p className="rounded-lg bg-shell-100 p-3 text-sm text-slate-700">{t('tempBanner')}</p>
+        <ul className="space-y-1.5 text-sm text-slate-700">
+          {(['payPerk1', 'payPerk2', 'payPerk3'] as const).map((k) => (
+            <li key={k} className="flex items-center gap-2"><span className="text-sea-600">✓</span>{t(k)}</li>
+          ))}
+        </ul>
+        <p className="text-xs text-slate-500">{t('payLead')}</p>
         <button className="btn-primary w-full" onClick={() => navigate(`save?back=${encodeURIComponent(window.location.pathname)}`)}>
           {t('saveAccount')}
         </button>
@@ -103,7 +107,16 @@ export function StatusPanel({ row, dirty, onRefresh, children }: {
   return (
     <div className={`card mt-4 space-y-3 p-5 ${paused ? 'border-amber-200' : ''}`}>
       <h2 className="font-display text-lg font-bold text-sea-800">{paused ? t('pausedTitle') : t('payTitle')}</h2>
-      <p className="text-sm text-slate-600">{paused ? t('pausedLead') : t('payLead')}</p>
+      {paused ? <p className="text-sm text-slate-600">{t('pausedLead')}</p> : (
+        <>
+        <ul className="space-y-1.5 text-sm text-slate-700">
+          {(['payPerk1', 'payPerk2', 'payPerk3'] as const).map((k) => (
+            <li key={k} className="flex items-center gap-2"><span className="text-sea-600">✓</span>{t(k)}</li>
+          ))}
+        </ul>
+        <p className="text-xs text-slate-500">{t('payLead')}</p>
+        </>
+      )}
       <button className="btn-ink w-full" disabled={busy || dirty || row.paymentsEnabled === false} onClick={pay}>
         {paused ? t('renewButton') : t('payButton')}
       </button>

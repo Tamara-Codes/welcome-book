@@ -44,11 +44,8 @@ const strings = {
     hr: 'Ostavite ime, e-mail i lozinku da vodič ne izgubite i da ga možete objaviti. Sve što ste napravili ostaje.',
     en: 'Leave your name, email and password so you don’t lose your guide and can publish it. Everything you made stays.',
   },
-  tempBanner: {
-    hr: 'Vodič još nije spremljen na Vaš račun. Napravite račun kad želite, sve ostaje.',
-    en: 'This guide isn’t saved to an account yet. Create one whenever you like; everything stays.',
-  },
-  claimToPublish: { hr: 'Za objavu najprije spremite vodič (e-mail i lozinka).', en: 'To publish, first save the guide (email and password).' },
+  tempBanner: { hr: 'Vodič još nije spremljen na Vaš račun.', en: 'This guide isn’t saved to an account yet.' },
+  claimToPublish: { hr: 'Za objavu prvo spremite vodič.', en: 'Save your guide first to publish.' },
   starting: { hr: 'Pripremamo vodič…', en: 'Getting your guide ready…' },
   genericError: { hr: 'Nešto nije u redu. Pokušajte ponovno.', en: 'Something went wrong. Please try again.' },
   badLogin: { hr: 'Pogrešan e-mail ili lozinka.', en: 'Wrong email or password.' },
@@ -87,10 +84,10 @@ const strings = {
 
   // Payment / status
   payTitle: { hr: 'Objavite vodič', en: 'Publish your guide' },
-  payLead: {
-    hr: 'Kad ste zadovoljni pregledom, platite godinu dana i vodič je odmah javno dostupan. Jednokratno plaćanje, bez automatske obnove. QR kod možete odmah ispisati, a besplatno vam šaljemo i QR magnet za svaki apartman.',
-    en: 'When you are happy with the preview, pay for one year and your guide goes live straight away. One payment, nothing renews automatically. Print the QR code right away, and we also send you a free QR fridge magnet for each apartment.',
-  },
+  payLead: { hr: 'Jednokratno, bez automatske obnove.', en: 'One payment, no auto-renewal.' },
+  payPerk1: { hr: 'Vodič je odmah javno dostupan', en: 'Guide goes live right away' },
+  payPerk2: { hr: 'QR kod za ispis', en: 'Printable QR code' },
+  payPerk3: { hr: 'Besplatan QR magnet za svaki apartman', en: 'Free QR magnet for every apartment' },
   payButton: { hr: `Objavi: ${PRICE_EUR} € za godinu dana`, en: `Publish: €${PRICE_EUR} for one year` },
   payFirstSave: { hr: 'Najprije spremite promjene.', en: 'Save your changes first.' },
   payProcessing: { hr: 'Plaćanje primljeno. Objavljujemo vaš vodič…', en: 'Payment received. Publishing your guide…' },
@@ -164,7 +161,7 @@ const strings = {
     hr: 'Ovo su preporuke za Vaše mjesto. Isključite što ne želite pokazati gostima.',
     en: 'These are the recommendations for your town. Switch off anything you don’t want guests to see.',
   },
-  publishLead: { hr: 'Pogledajte vodič točno kako će ga vidjeti gosti, pa ga objavite.', en: 'See the guide exactly as guests will, then publish it.' },
+  publishLead: { hr: 'Pogledajte vodič kako ga vide gosti.', en: 'See the guide as your guests will.' },
   openPreview: { hr: 'Otvori pregled vodiča', en: 'Open guide preview' },
   ferryNote: { hr: 'Vozni red trajekta dodajemo automatski za Vaše mjesto.', en: 'The ferry timetable is added automatically for your town.' },
   ownPlaces: { hr: 'Vaša mjesta', en: 'Your own places' },

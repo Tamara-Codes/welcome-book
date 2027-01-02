@@ -50,12 +50,6 @@ export function PlaceCardView({
       <p className="mt-3 text-sm leading-relaxed text-slate-600">{tc(place.description)}</p>
 
 
-      {place.price && (
-        <p className="mt-3 text-sm font-bold text-sea-700">
-          {t('activities.price')}: <span className="font-semibold text-slate-700">{tc(place.price)}</span>
-        </p>
-      )}
-
       <div className="mt-4">
         <ActionButtons
           phone={place.phone}

@@ -429,7 +429,7 @@ const SECTION_LABEL: Record<SectionPage, StringKey> = {
   contacts: 'secContacts',
 }
 
-type CardView = { id: string; title: string; category?: string; description?: string; heading?: string; price?: string; image?: string; maps?: string }
+type CardView = { id: string; title: string; category?: string; description?: string; heading?: string; image?: string; maps?: string }
 
 /** Pages of the recommendations step: one category per page. */
 export const SECTION_PAGES = [...OPTIONAL_SECTIONS, 'contacts'] as const
@@ -445,7 +445,7 @@ const SECTION_ICON: Record<SectionPage, IconName> = {
 }
 
 /** Recommendations, one category per page: each place shown like guests see it
- *  (logo, name, type, full description, price, map link), with an on/off switch. */
+ *  (logo, name, type, full description, map link), with an on/off switch. */
 function Sections({ data, edit, page, source }: EditProps & { page: number }) {
   const island = islands[data.island]
   const lang: Lang = ownerLang === 'en' ? 'en' : 'hr'
@@ -468,7 +468,6 @@ function Sections({ data, edit, page, source }: EditProps & { page: number }) {
           category: ui[lang][`cat.${c.category}` as UIKey],
           description: tx(c.description, lang),
           heading: c.section ? tx(c.section, lang) : undefined,
-          price: c.price ? tx(c.price, lang) : undefined,
           image: c.image,
           maps: c.maps,
         }))
@@ -532,7 +531,6 @@ function Sections({ data, edit, page, source }: EditProps & { page: number }) {
                   <Switch on={inc} onChange={() => toggleCard(c.id)} label={inc ? t('included') : t('excluded')} />
                 </div>
                 {c.description && <p className="mt-3 text-sm leading-relaxed text-slate-600">{c.description}</p>}
-                {c.price && <p className="mt-2 text-xs font-semibold text-sea-700">{c.price}</p>}
                 {c.maps && (
                   <a href={mapsHref(c.maps)} target="_blank" rel="noreferrer" className="mt-auto pt-3 text-xs font-semibold text-sea-700 hover:underline">
                     📍 {t('onMap')}

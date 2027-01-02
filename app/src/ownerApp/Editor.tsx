@@ -465,7 +465,8 @@ function Sections({ data, edit, page, source }: EditProps & { page: number }) {
       : (island[key] as PlaceCard[]).map((c) => ({
           id: c.id,
           title: typeof c.name === 'string' ? c.name : tx(c.name, lang),
-          category: ui[lang][`cat.${c.category}` as UIKey],
+          // Beach cards carry a leftover type in the data; guests never see it, so neither does the owner.
+          category: key === 'beaches' ? undefined : ui[lang][`cat.${c.category}` as UIKey],
           description: tx(c.description, lang),
           heading: c.section ? tx(c.section, lang) : undefined,
           image: c.image,

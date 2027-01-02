@@ -123,10 +123,10 @@ const strings = {
   apartmentCount: { hr: 'Koliko apartmana ima Vaš objekt?', en: 'How many apartments does your property have?' },
   apartmentCountHelp: { hr: 'Za svaki apartman šaljemo besplatan QR magnet za hladnjak.', en: 'We send a free QR fridge magnet for every apartment.' },
   magnetsLead: { hr: 'Besplatno Vam šaljemo QR magnete za hladnjak, po jedan za svaki apartman. Gosti ih skeniraju i otvore Vaš vodič.', en: 'We send you free QR fridge magnets, one per apartment. Guests scan them to open your guide.' },
-  boxNowLabel: { hr: 'BOX NOW paketomat (naziv ili ID)', en: 'BOX NOW locker (name or ID)' },
+  boxNowLabel: { hr: 'ID paketomata', en: 'Locker ID' },
   boxNowFind: { hr: 'Pronađite paketomat na BOX NOW karti ↗', en: 'Find a locker on the BOX NOW map ↗' },
-  boxNowRequired: { hr: 'Upišite paketomat na koji da pošaljemo magnete.', en: 'Enter the locker we should send the magnets to.' },
-  boxNowHelp: { hr: 'Otvorite kartu, odaberite paketomat koji Vam je najbliži i ovdje upišite njegov naziv i adresu (ili ID ako ga vidite). Magnete šaljemo kad objavite vodič.', en: 'Open the map, pick the locker closest to you and enter its name and address here (or its ID if shown). We ship the magnets once you publish.' },
+  boxNowRequired: { hr: 'Upišite ID paketomata (broj koji BOX NOW prikaže kad kliknete paketomat).', en: 'Enter the locker ID (the number BOX NOW shows when you click a locker).' },
+  boxNowHelp: { hr: 'Na BOX NOW karti kliknite paketomat koji Vam odgovara. Prikazat će se okvir s "ID Paketomata" (npr. 11164) i adresom. Kopirajte taj ID, a ako želite i adresu, i zalijepite ovdje. Magnete šaljemo kad objavite vodič.', en: 'On the BOX NOW map, click the locker you want. A box shows "ID Paketomata" (e.g. 11164) and the address. Copy that ID, and the address if you like, and paste it here. We ship the magnets once you publish.' },
   cardTitle: { hr: 'Besplatni QR magneti za hladnjak', en: 'Free QR fridge magnets' },
   cardLead: {
     hr: 'Uz plaćenu godinu besplatno šaljemo magnet s QR kodom za svaki apartman. Stiže poštom ili u Box Now paketomat za nekoliko dana.',

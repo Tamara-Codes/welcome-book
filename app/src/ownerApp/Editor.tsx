@@ -259,7 +259,7 @@ export function Editor({ id }: { id: string }) {
                 </Field>
                 <a className="btn-sand w-full" href="https://boxnow.hr/locker-finder" target="_blank" rel="noreferrer">{t('boxNowFind')}</a>
                 <Field label={t('boxNowLabel')} help={t('boxNowHelp')}>
-                  <input className="input" maxLength={200} value={boxNow} onChange={(e) => { version.current++; setBoxNow(e.target.value); setDirty(true) }} />
+                  <input className="input" maxLength={200} placeholder="11164" value={boxNow} onChange={(e) => { version.current++; setBoxNow(e.target.value); setDirty(true) }} />
                 </Field>
                 {boxTouched && boxNow.trim().length < 5 && <p className="-mt-2 text-sm text-red-600">{t('boxNowRequired')}</p>}
               </>
